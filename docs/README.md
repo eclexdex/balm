@@ -10,6 +10,7 @@
 | --- | --- |
 | Compare reports and check a FHIR export | [First run](start.md) |
 | Explore image contrast | [Imaging exercise](start.md#explore-the-image) |
+| Request records, correct an error or draft a complaint | [Patient advocacy and sample letter](advocacy.md) |
 | Inspect or rebuild the download | [Example source](../examples/README.md) |
 | See what the person using BALM sees | [Portal walkthrough](screenshots/README.md) |
 | Find the frontend, services or research code | [Architecture and source map](architecture.md) |

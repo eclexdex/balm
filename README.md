@@ -34,6 +34,24 @@ The strip shows planes **144, 156 and 174**. Open **Imaging** to step through al
 
 These images come from the T1-weighted anatomical scan in **OpenNeuro ds000114** (Gorgolewski et al., CC0). BALM’s [imaging code](portal/static/lanes/imaging/lut.js) renders the slices. [Source and processing](examples/mri/README.md) · [Full portal view](docs/screenshots/README.md#imaging)
 
+## Advocate for yourself
+
+**You got the MRI report, but not the images.** Your next specialist needs the scan. In **Care → Advocacy**, you can ask the imaging center for the full image series in DICOM format and keep a record of the reply.
+
+BALM helps you exercise your rights as a patient by drafting formal letters and documents that cite U.S. federal rules. You choose the records, the recipient and how you want the copies delivered.
+
+[![BALM’s Advocacy editor with a fictional HIPAA request for MRI images and controls to download or print the letter.](docs/art/advocacy.png)](docs/art/advocacy.png)
+
+*Fictional example from BALM’s letter editor.* [Read the full sample letter](docs/advocacy.md#sample-records-request) · [Enlarge the editor](docs/art/advocacy.png)
+
+- **Get your records.** Draft a HIPAA access request, track what arrives and prepare a second request if something is still missing.
+- **Challenge an error.** Ask for an amendment to your chart. If the office denies it, write a statement of disagreement in your own words.
+- **Escalate a concern.** Use your dated notes and correspondence to prepare a complaint to the U.S. Department of Health and Human Services’ Office for Civil Rights.
+
+**You decide what goes out.** Review and edit the wording, then download or print the document. BALM never signs, sends or files it for you.
+
+[Walk through a request and follow-up →](docs/advocacy.md)
+
 ## What changed since June?
 
 In this fictional lab case, glucose rose 7.7% and A1c rose 5.2%. Open **Labs** to compare June with September, then mark June as unconfirmed. Lens pauses the comparison instead of showing a misleading number.
