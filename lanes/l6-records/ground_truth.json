@@ -1,0 +1,356 @@
+{
+ "synthetic": true,
+ "docs": {
+  "doc1_lab_cbc_cea.pdf": {
+   "type": "table",
+   "pages": 1,
+   "table_rows": [
+    {
+     "name": "White Blood Cell Count",
+     "value": "8.9",
+     "unit": "10*3/uL",
+     "ref": "4-11",
+     "flag": ""
+    },
+    {
+     "name": "Hemoglobin",
+     "value": "11.2",
+     "unit": "g/dL",
+     "ref": "12-15.5",
+     "flag": "L"
+    },
+    {
+     "name": "Hematocrit",
+     "value": "34.1",
+     "unit": "%",
+     "ref": "36-45",
+     "flag": "L"
+    },
+    {
+     "name": "Platelet Count",
+     "value": "412",
+     "unit": "10*3/uL",
+     "ref": "150-400",
+     "flag": "H"
+    },
+    {
+     "name": "Neutrophils, Absolute",
+     "value": "5.1",
+     "unit": "10*3/uL",
+     "ref": "1.8-7.7",
+     "flag": ""
+    },
+    {
+     "name": "Lymphocytes, Absolute",
+     "value": "2.3",
+     "unit": "10*3/uL",
+     "ref": "1-3.3",
+     "flag": ""
+    },
+    {
+     "name": "Carcinoembryonic Antigen (CEA)",
+     "value": "9.4",
+     "unit": "ng/mL",
+     "ref": "0-3",
+     "flag": "H"
+    }
+   ]
+  },
+  "doc4_lab_cmp.pdf": {
+   "type": "table",
+   "pages": 1,
+   "table_rows": [
+    {
+     "name": "Sodium",
+     "value": "139",
+     "unit": "mmol/L",
+     "ref": "135-145",
+     "flag": ""
+    },
+    {
+     "name": "Potassium",
+     "value": "4.1",
+     "unit": "mmol/L",
+     "ref": "3.4-4.7",
+     "flag": ""
+    },
+    {
+     "name": "Chloride",
+     "value": "103",
+     "unit": "mmol/L",
+     "ref": "98-107",
+     "flag": ""
+    },
+    {
+     "name": "Carbon Dioxide, Total",
+     "value": "26",
+     "unit": "mg/dL",
+     "ref": "22-29",
+     "flag": ""
+    },
+    {
+     "name": "Urea Nitrogen (BUN)",
+     "value": "14",
+     "unit": "mg/dL",
+     "ref": "7-20",
+     "flag": ""
+    },
+    {
+     "name": "Creatinine",
+     "value": "0.8",
+     "unit": "mg/dL",
+     "ref": "0.6-1.1",
+     "flag": ""
+    },
+    {
+     "name": "Glucose",
+     "value": "96",
+     "unit": "mg/dL",
+     "ref": "74-105",
+     "flag": ""
+    },
+    {
+     "name": "Calcium",
+     "value": "9.2",
+     "unit": "mg/dL",
+     "ref": "8.6-10.3",
+     "flag": ""
+    },
+    {
+     "name": "Total Protein",
+     "value": "6.8",
+     "unit": "g/dL",
+     "ref": "6-8.3",
+     "flag": ""
+    },
+    {
+     "name": "Albumin",
+     "value": "3.5",
+     "unit": "g/dL",
+     "ref": "3.5-5",
+     "flag": ""
+    },
+    {
+     "name": "Bilirubin, Total",
+     "value": "0.6",
+     "unit": "mg/dL",
+     "ref": "0.2-1.2",
+     "flag": ""
+    },
+    {
+     "name": "Alanine Aminotransferase (ALT)",
+     "value": "22",
+     "unit": "U/L",
+     "ref": "4-36",
+     "flag": ""
+    },
+    {
+     "name": "Aspartate Aminotransferase (AST)",
+     "value": "25",
+     "unit": "U/L",
+     "ref": "5-40",
+     "flag": ""
+    },
+    {
+     "name": "Alkaline Phosphatase",
+     "value": "78",
+     "unit": "U/L",
+     "ref": "35-105",
+     "flag": ""
+    }
+   ]
+  },
+  "doc2_pathology.pdf": {
+   "type": "narrative",
+   "pages": 1,
+   "headings": [
+    "SPECIMEN AND CLINICAL HISTORY",
+    "GROSS DESCRIPTION",
+    "MICROSCOPIC DESCRIPTION",
+    "SYNTHETIC DIAGNOSIS",
+    "NARRATIVE"
+   ]
+  },
+  "doc3_ct_report.pdf": {
+   "type": "narrative",
+   "pages": 1,
+   "headings": [
+    "EXAM",
+    "INDICATION",
+    "TECHNIQUE",
+    "FINDINGS",
+    "IMPRESSION"
+   ]
+  }
+ },
+ "expected_observations": [
+  {
+   "name": "White Blood Cell Count",
+   "value": 8.9,
+   "loinc": "6690-2",
+   "ucum": "10*3/uL",
+   "low": 4.0,
+   "high": 11.0
+  },
+  {
+   "name": "Hemoglobin",
+   "value": 11.2,
+   "loinc": "718-7",
+   "ucum": "g/dL",
+   "low": 12.0,
+   "high": 15.5
+  },
+  {
+   "name": "Hematocrit",
+   "value": 34.1,
+   "loinc": "4544-3",
+   "ucum": "%",
+   "low": 36.0,
+   "high": 45.0
+  },
+  {
+   "name": "Platelet Count",
+   "value": 412.0,
+   "loinc": "777-3",
+   "ucum": "10*3/uL",
+   "low": 150.0,
+   "high": 400.0
+  },
+  {
+   "name": "Neutrophils, Absolute",
+   "value": 5.1,
+   "loinc": "770-8",
+   "ucum": "10*3/uL",
+   "low": 1.8,
+   "high": 7.7
+  },
+  {
+   "name": "Lymphocytes, Absolute",
+   "value": 2.3,
+   "loinc": "731-2",
+   "ucum": "10*3/uL",
+   "low": 1.0,
+   "high": 3.3
+  },
+  {
+   "name": "Carcinoembryonic Antigen (CEA)",
+   "value": 9.4,
+   "loinc": "6964-9",
+   "ucum": "ng/mL",
+   "low": 0.0,
+   "high": 3.0
+  },
+  {
+   "name": "Sodium",
+   "value": 139.0,
+   "loinc": "2951-2",
+   "ucum": "mmol/L",
+   "low": 135.0,
+   "high": 145.0
+  },
+  {
+   "name": "Potassium",
+   "value": 4.1,
+   "loinc": "2823-3",
+   "ucum": "mmol/L",
+   "low": 3.4,
+   "high": 4.7
+  },
+  {
+   "name": "Chloride",
+   "value": 103.0,
+   "loinc": "2075-0",
+   "ucum": "mmol/L",
+   "low": 98.0,
+   "high": 107.0
+  },
+  {
+   "name": "Carbon Dioxide, Total",
+   "value": 26.0,
+   "loinc": "2028-9",
+   "ucum": "mg/dL",
+   "low": 22.0,
+   "high": 29.0
+  },
+  {
+   "name": "Urea Nitrogen (BUN)",
+   "value": 14.0,
+   "loinc": "30-0",
+   "ucum": "mg/dL",
+   "low": 7.0,
+   "high": 20.0
+  },
+  {
+   "name": "Creatinine",
+   "value": 0.8,
+   "loinc": "2160-0",
+   "ucum": "mg/dL",
+   "low": 0.6,
+   "high": 1.1
+  },
+  {
+   "name": "Glucose",
+   "value": 96.0,
+   "loinc": "2345-7",
+   "ucum": "mg/dL",
+   "low": 74.0,
+   "high": 105.0
+  },
+  {
+   "name": "Calcium",
+   "value": 9.2,
+   "loinc": "17861-6",
+   "ucum": "mg/dL",
+   "low": 8.6,
+   "high": 10.3
+  },
+  {
+   "name": "Total Protein",
+   "value": 6.8,
+   "loinc": "2885-2",
+   "ucum": "g/dL",
+   "low": 6.0,
+   "high": 8.3
+  },
+  {
+   "name": "Albumin",
+   "value": 3.5,
+   "loinc": "1751-7",
+   "ucum": "g/dL",
+   "low": 3.5,
+   "high": 5.0
+  },
+  {
+   "name": "Bilirubin, Total",
+   "value": 0.6,
+   "loinc": "1975-2",
+   "ucum": "mg/dL",
+   "low": 0.2,
+   "high": 1.2
+  },
+  {
+   "name": "Alanine Aminotransferase (ALT)",
+   "value": 22.0,
+   "loinc": "1742-7",
+   "ucum": "U/L",
+   "low": 4.0,
+   "high": 36.0
+  },
+  {
+   "name": "Aspartate Aminotransferase (AST)",
+   "value": 25.0,
+   "loinc": "1920-8",
+   "ucum": "U/L",
+   "low": 5.0,
+   "high": 40.0
+  },
+  {
+   "name": "Alkaline Phosphatase",
+   "value": 78.0,
+   "loinc": "6768-6",
+   "ucum": "U/L",
+   "low": 35.0,
+   "high": 105.0
+  }
+ ]
+}

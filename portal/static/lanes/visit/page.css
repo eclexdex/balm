@@ -1,0 +1,95 @@
+/* Visits page layout (E10: V4 brand via kit classes; this file only adds
+ * structural layout scoped under .lane-visit — no colors, fonts, radii,
+ * shadows or button restyling. v4.css owns the component look.) */
+
+.lane-visit .v-intro { max-width: 68ch; }
+
+/* list tools: Add visit on the left, search + year on the right, one row */
+.lane-visit .v-toolbar { justify-content: space-between; }
+.lane-visit .v-filters { flex: 1 1 18rem; justify-content: flex-end; flex-wrap: nowrap; }
+.lane-visit .v-filters .v-q { flex: 1 1 12rem; max-width: 22rem; width: auto; }
+.lane-visit .v-filters .v-year { flex: 0 0 8.5rem; width: auto; }
+
+.lane-visit .v-sub { margin: 0; }
+.lane-visit .v-filerow > .input { flex: 1 1 14rem; max-width: 26rem; }
+.lane-visit .v-fuprow { align-items: flex-end; }
+.lane-visit .v-fuprow > .field { flex: 0 1 11rem; }
+.lane-visit .v-fuprow > .v-fupfield-text { flex: 1 1 16rem; }
+.lane-visit .v-formerr { margin: 0; }
+
+/* the page's cards hold content directly (no card-head/card-body), so they
+ * carry the kit's card padding themselves */
+.lane-visit .card { padding: 14px 16px; }
+
+.lane-visit .v-row {
+  display: grid;
+  grid-template-columns: 7rem 1fr auto;
+  gap: 0.75rem;
+  align-items: start;
+  cursor: pointer;
+}
+
+.lane-visit .v-row:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.lane-visit .v-date {
+  white-space: nowrap;
+  padding-top: 0.15rem;
+}
+
+.lane-visit .v-main {
+  min-width: 0;
+}
+
+.lane-visit .v-main span,
+.lane-visit .v-main strong {
+  overflow-wrap: anywhere;
+}
+
+.lane-visit .v-yearhead {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.lane-visit .v-kvs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+}
+
+.lane-visit .v-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+}
+
+.lane-visit .v-kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.lane-visit .v-summary {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.lane-visit .v-fup {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.lane-visit .v-err {
+  margin: 0.15rem 0 0;
+}
+
+@media (max-width: 560px) {
+  .lane-visit .v-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .lane-visit .v-fuprow > .field { flex: 1 1 100%; }
+}

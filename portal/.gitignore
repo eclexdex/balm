@@ -1,0 +1,11 @@
+.venv/
+tmp/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+
+# full-tree review snapshots (kept on disk, not in git)
+review/production-freeze-*/
+review/production-baseline/
+review/motion-diagnostic/

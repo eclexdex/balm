@@ -1,0 +1,66 @@
+/* BALM Trials page.css — layout ONLY, scoped under .lane-trials (E10).
+ * Colors/fonts/buttons come from the kit (v4.css tokens); this file never
+ * restyles a kit class and invents no colors. */
+
+.lane-trials { display: grid; gap: 18px; }
+
+.lane-trials .honesty {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--muted);
+  border: 1px solid var(--line); border-radius: var(--r-2);
+  background: var(--raised); padding: 8px 12px;
+}
+.lane-trials .honesty .warn { color: var(--ink-strong); font-weight: 650; }
+
+.lane-trials .filters {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px; align-items: end;
+}
+.lane-trials .filters .span2 { grid-column: span 2; }
+@media (max-width: 640px) { .lane-trials .filters .span2 { grid-column: auto; } }
+
+.lane-trials .results { display: grid; gap: 10px; }
+.lane-trials .tcard { text-align: left; width: 100%; cursor: pointer; }
+.lane-trials .tcard .ttitle { font-weight: 650; color: var(--ink-strong); }
+.lane-trials .tcard[aria-current='true'] { border-color: var(--resin-line); }
+
+.lane-trials .detail { display: grid; gap: 14px; }
+.lane-trials .detail dl { display: grid; grid-template-columns: 170px 1fr;
+  gap: 4px 14px; margin: 0; }
+.lane-trials .detail dt { color: var(--muted); font-size: 13px; }
+.lane-trials .detail dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .lane-trials .detail dl { grid-template-columns: 1fr; gap: 0 0; }
+  .lane-trials .detail dt { margin-top: 8px; }
+}
+
+.lane-trials .gist li { margin: 2px 0; }
+.lane-trials .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.lane-trials .mylist { display: grid; gap: 10px; }
+.lane-trials .savedrow { display: grid; gap: 8px; }
+.lane-trials .savedrow .head { display: flex; flex-wrap: wrap; gap: 8px;
+  align-items: center; justify-content: space-between; }
+.lane-trials .caselist { display: grid; gap: 4px; }
+.lane-trials .caseform { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.lane-trials .caseform .field { flex: 1 1 160px; }
+.lane-trials .muted { color: var(--muted); }
+.lane-trials .mono { font-family: var(--font-mono, monospace); font-size: 13px; }
+
+/* QA 2026-11-09 */
+.lane-trials .page-head .sub { max-width: 72ch; }
+.lane-trials [hidden] { display: none !important; }
+.lane-trials .tcard dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; }
+.lane-trials .tcard dd { margin: 0; overflow-wrap: anywhere; }
+.lane-trials .tcard .ttitle { overflow-wrap: anywhere; margin-top: 4px; }
+.lane-trials .detail h3 { font-size: 15px; font-weight: 650; color: var(--ink-strong); margin: 6px 0 0; }
+.lane-trials .detail .card-head h2 { overflow-wrap: anywhere; }
+.lane-trials .caselist.cluster { display: flex; }
+.lane-trials .casepick { width: auto; max-width: 100%; appearance: auto; }
+.lane-trials .filters .select { appearance: auto; }
+.lane-trials .exportrow { margin-top: 4px; }
+@media (max-width: 560px) {
+  .lane-trials .tcard dl { grid-template-columns: 1fr; }
+  .lane-trials .tcard dt { margin-top: 4px; }
+  .lane-trials .tabs { flex-wrap: wrap; }
+}

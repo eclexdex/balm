@@ -1,0 +1,111 @@
+# Included inside http{}. Public TLS terminates HERE, not at an untrusted CDN.
+# Never trust inbound XFF/Forwarded or configure set_real_ip_from 0.0.0.0/0.
+limit_req_zone $binary_remote_addr zone=balm_auth:10m rate=5r/m;
+limit_req_status 429;
+
+# Only two constant auth route labels reach the log. Even $uri would disclose
+# /invite/<token> and /reset/<token>; queries, headers and bodies are NEVER logged.
+map $request_uri $balm_auth_route {
+    default "[redacted]";
+    ~^/api/auth/login(?:\?|$) "/api/auth/login";
+    ~^/api/auth/totp(?:\?|$)  "/api/auth/totp";
+}
+log_format balm_safe '$remote_addr [$time_local] "$balm_auth_route" $status';
+access_log /var/log/nginx/balm.access.log balm_safe;
+# nginx errors include the raw request line at ANY severity (including critical
+# upstream failures). Suppress at http + server level; never send to journald.
+error_log /dev/null;
+
+# Any other host name, and requests that name none (address scanners): the
+# connection is closed without an answer. Port 80 returns nothing (444). On 443
+# the TLS handshake is refused before a certificate is shown, so the site's
+# name is not given away to someone who only has the address; a request that
+# passes the handshake under the right name but asks for another host is
+# closed the same way. Nothing new is logged: these blocks inherit the access
+# log above (address, time, a constant label, status) and the discarded error
+# log. If `nginx -t` reports a duplicate default, another site on this host
+# already declares one for the port: remove that one (the distro's "default").
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+    error_log /dev/null;
+    return 444;
+}
+
+server {
+    listen 443 ssl http2 default_server;
+    listen [::]:443 ssl http2 default_server;
+    server_name _;
+    ssl_reject_handshake on;
+    error_log /dev/null;
+    return 444;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name @BALM_DOMAIN@;
+    error_log /dev/null;
+    location ^~ /.well-known/acme-challenge/ { root /var/www/html; }
+    # Fixed authority avoids Host-header redirects. URI is forwarded, not logged.
+    location / { return 308 https://@BALM_DOMAIN@$request_uri; }
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name @BALM_DOMAIN@;
+    ssl_certificate /etc/letsencrypt/live/@BALM_DOMAIN@/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/@BALM_DOMAIN@/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+    error_log /dev/null;
+    server_tokens off;
+    # App is canonical for security/cache headers. Do not duplicate them here.
+    client_max_body_size 513m;
+    client_body_buffer_size 128k;
+    proxy_request_buffering off;
+    proxy_buffering off;
+    proxy_max_temp_file_size 0;
+    proxy_connect_timeout 30s;
+    proxy_send_timeout 600s;
+    proxy_read_timeout 600s;
+    send_timeout 600s;
+    proxy_http_version 1.1;
+    proxy_set_header Host              @BALM_DOMAIN@;
+    proxy_set_header X-Real-IP         $remote_addr;
+    proxy_set_header X-Forwarded-For   $remote_addr;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-Host  @BALM_DOMAIN@;
+    proxy_set_header Forwarded "";
+    error_page 429 = /_balm/edge-rate-limit;
+    location = /_balm/edge-rate-limit {
+        internal;
+        proxy_method GET;
+        proxy_pass_request_body off;
+        # A location with any proxy_set_header does not inherit the server's
+        # header array, so repeat the normalization explicitly here.
+        proxy_set_header Host @BALM_DOMAIN@;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Host @BALM_DOMAIN@;
+        proxy_set_header Forwarded "";
+        proxy_set_header Content-Length "";
+        proxy_pass http://127.0.0.1:8700;
+    }
+    # XFF is a SINGLE socket-derived address. App trusts only an explicit
+    # BALM_FORWARDED_ALLOW_IPS=127.0.0.1; uvicorn proxy parsing stays disabled.
+    location /api/auth/ {
+        limit_req zone=balm_auth burst=10 nodelay;
+        proxy_pass http://127.0.0.1:8700;
+    }
+    location ~ ^/(invite|reset|password-reset)/ {
+        limit_req zone=balm_auth burst=10 nodelay;
+        proxy_pass http://127.0.0.1:8700;
+    }
+    location / {
+        proxy_pass http://127.0.0.1:8700;
+    }
+}

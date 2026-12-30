@@ -1,0 +1,16 @@
+{
+  "provenance":{"kind":"synthetic","source":"hand-authored reducer scenarios; no patient source","identifiers":"invented fixture.test-only markers"},
+  "name":"derived card order is offered, never forced; nudges are separate opt-in",
+  "events":[
+    {"at":"conditions","send":{"type":"answer","text":"kidney problems"}},
+    {"at":"medications","send":{"type":"answer","text":"none"}},
+    {"at":"history","send":{"type":"skip"}},
+    {"at":"worries","send":{"type":"answer","text":"memory"}},
+    {"at":"tone","send":{"type":"skip"}},
+    {"at":"reading","send":{"type":"skip"}},
+    {"at":"focus","send":{"type":"answer","choice":"no"}},
+    {"at":"reminder_date","send":{"type":"answer","text":"2027-04-30"}},
+    {"at":"reminder_repeat","send":{"type":"answer","choice":"yearly"},"next":"done"}
+  ],
+  "expected_profile":{"version":1,"conditions":["Kidney note"],"medications":[],"worries":["Memory worry"],"history_notes":[],"comfort":{"tone":"plain","reading_level":6},"focus_cards":[],"reminders":[{"title":"Sort my health notes","due":"2027-04-30","every":{"n":12,"unit":"m"},"category":"visit","card":"visit","worry":"Memory worry"}]}
+}

@@ -1,0 +1,72 @@
+/* Canonical BALM Brand identity. One scoped logo/hero layer.
+ * Full original PNG is never cropped, filtered, recolored, or painted over.
+ * Measured source pixels (1024px RGB master): forest (0,0) #00190e;
+ * oval gold (496,60) #eddea3. No V4 tokens or approved append bytes changed.
+ * No motion here: the welcome and sign-on openings animate in their own
+ * modules (static/shell/welcome_opening.js, signon_motion.js). */
+.balm-logo-auth {
+  --logo-forest: #00190e;
+  --logo-gold: #eddea3;
+  padding: clamp(20px, 4vw, 64px);
+}
+.balm-logo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 416px);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  width: min(100%, 960px);
+  min-width: 0;
+}
+.balm-logo-layout > .login-card { width: 100%; min-width: 0; }
+.balm-logo-layout.balm-logo-compact { grid-template-columns: minmax(0, 416px); width: min(100%, 416px); }
+.balm-logo-hero {
+  margin: 0;
+  min-width: 0;
+  background: var(--logo-forest);
+  border-block: 1px solid var(--logo-gold);
+}
+.balm-logo-hero img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.balm-logo-caption {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+.balm-logo-hero .balm-logo-caption { color: var(--logo-gold); }
+/* Long synthetic identities and recovery strings stay inside the unchanged V4 card. */
+.balm-logo-layout .who, .balm-logo-layout .rcodes { overflow-wrap: anywhere; }
+.balm-logo-layout .btn { min-height: 44px; }
+.oa-root.balm-logo-scene {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 480px);
+  height: auto;
+  min-height: 0;
+  margin-inline: auto;
+  background: transparent;
+  overflow: visible;
+}
+.oa-root.balm-logo-scene .oa-svg {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: #00190e;
+}
+/* Skip is outside the artwork, never over the original wording/flourish. */
+.oa-root.balm-logo-scene .oa-skip {
+  position: static;
+  align-self: flex-end;
+  margin-top: 12px;
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  .balm-logo-auth { padding: 20px 16px 28px; }
+  .balm-logo-layout { grid-template-columns: minmax(0, 416px); width: min(100%, 416px); gap: 24px; }
+  .balm-logo-hero { width: 100%; }
+}

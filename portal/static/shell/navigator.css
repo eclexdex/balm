@@ -1,0 +1,80 @@
+/* BALM navigator chrome (W1/W2): the redesigned top nav, the compact mobile
+ * bottom nav, and the command palette. Colours come from the kit theme tokens,
+ * so light and dark both work. Controls are at least 44px on touch. */
+
+/* ---------------- top nav (desktop) ---------------- */
+
+.balm-topnav { display: flex; gap: 2px; align-items: center; margin-left: 12px; }
+.balm-topnav .topnav-item {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  border-radius: 10px; text-decoration: none; font: inherit; font-weight: 600;
+  color: inherit; opacity: 0.85;
+}
+.balm-topnav .topnav-item:hover { opacity: 1; background: rgba(127, 127, 127, 0.12); }
+.balm-topnav .topnav-item[aria-current="page"] {
+  opacity: 1; background: rgba(127, 127, 127, 0.18);
+  text-decoration: underline; text-underline-offset: 6px;
+}
+.balm-topnav .topnav-item:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* ---------------- compact bottom nav (mobile) ---------------- */
+
+.bottom-nav { display: none; }
+@media (max-width: 719px) {
+  .bottom-nav {
+    position: fixed; right: 0; bottom: 0; left: 0; z-index: 40;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid rgba(127, 127, 127, 0.35);
+    background: var(--surface); color:var(--ink); padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .balm-topnav { display: none; }
+  .bottom-nav .bottom-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; min-height: 44px; padding: 6px 2px; text-decoration: none;
+    color: inherit; opacity: 0.75; font-size: 0.72rem; font-weight: 600;
+  }
+  .bottom-nav .bottom-item[aria-current="page"] { opacity: 1; box-shadow: inset 0 2px 0 currentColor; }
+  .bottom-nav .bottom-item:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  .bottom-nav .ic { width: 20px; height: 20px; }
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  body .balm-helper { bottom: 72px; margin-bottom: env(safe-area-inset-bottom, 0px); }
+  body .toast-region { bottom: 144px !important; margin-bottom: env(safe-area-inset-bottom, 0px); }
+  body .helper-panel { max-height: calc(100dvh - 174px - env(safe-area-inset-bottom, 0px)); }
+  .stage-portal { scroll-padding-block: 80px 145px; }
+  .stage-portal :is(button,input,select,textarea,a) { scroll-margin-block: 75px 125px; }
+}
+
+/* ---------------- command palette (Ctrl/Cmd-K) ---------------- */
+
+.cmdk-mount { position: fixed; inset: 0; z-index: 980; }
+.cmdk-mount[hidden] { display: none; }
+.cmdk-root { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; }
+.cmdk-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); }
+.cmdk-dialog {
+  position: relative; margin-top: 10vh; width: min(560px, calc(100vw - 24px));
+  border-radius: 14px; border: 1px solid rgba(127, 127, 127, 0.4);
+  background: var(--surface); color: var(--ink); box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+  padding: 10px;
+}
+.cmdk-box { padding: 4px 6px; }
+.cmdk-input {
+  width: 100%; min-height: 44px; border: 0; background: transparent; color: inherit;
+  font: inherit; font-size: 1.05rem;
+}
+.cmdk-input:focus { outline: none; }
+.cmdk-list { list-style: none; margin: 0; padding: 0; max-height: 50vh; overflow: auto; }
+.cmdk-opt {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  min-height: 44px; padding: 0 10px; border-radius: 10px; cursor: pointer;
+}
+.cmdk-opt[aria-selected="true"] { background: rgba(127, 127, 127, 0.2); }
+.cmdk-label { font-weight: 600; }
+.cmdk-here { opacity: 0.6; font-size: 0.8rem; }
+.cmdk-empty, .cmdk-hint { margin: 8px 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .cmdk-dialog { animation: none; }
+}
+
+/* The visible Search control in the top bar (mobile and desktop). */
+.cmdk-open { min-height: 44px; }
+.cmdk-kbd { border: 1px solid rgba(127, 127, 127, 0.5); border-radius: 6px; padding: 1px 6px; font-size: 0.75rem; opacity: 0.75; }

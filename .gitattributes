@@ -1,0 +1,17 @@
+# Keep upstream distributions separate in repository language summaries.
+portal/static/lanes/*/vendor/** linguist-vendored
+lanes/l2-pipelines/oncoanalyser/** linguist-vendored
+docs/anchor/** -text -diff
+docs/screenshots/*.png binary
+docs/art/*.png binary
+docs/art/*.jpg binary
+docs/art/*.gif binary
+# Keep the standalone example reproducible across Git checkout settings.
+examples/BALM.html -text -diff linguist-generated=true
+examples/tour.template.html text eol=lf
+examples/study.mjs text eol=lf
+portal/static/lanes/labs/lens-model.js text eol=lf
+portal/static/lanes/labs/vendor/lens-engines.js text eol=lf
+portal/static/lanes/labs/vendor/THIRD-PARTY.txt text eol=lf
+portal/static/lanes/imaging/lut.js text eol=lf
+LICENSE text eol=lf

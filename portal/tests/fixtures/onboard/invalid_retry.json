@@ -1,0 +1,26 @@
+{
+  "provenance":{"kind":"synthetic","source":"hand-authored reducer scenarios; no patient source","identifiers":"invented fixture.test-only markers"},
+  "name":"bad answers retry without changing the profile; calendar dates are real",
+  "events":[
+    {"at":"conditions","send":{"type":"answer","text":{"name":"SYN-secret"}},"outcome":"unclear","next":"conditions"},
+    {"at":"conditions","send":{"type":"answer","text":""},"outcome":"unclear"},
+    {"at":"conditions","send":{"type":"answer","text":"none","choice":"yes"},"outcome":"unclear"},
+    {"at":"conditions","send":{"type":"skip"}},
+    {"at":"medications","send":{"type":"skip"}},
+    {"at":"history","send":{"type":"answer","text":"surgery"}},
+    {"at":"history_date","send":{"type":"answer","text":"2023-02-29"},"outcome":"unclear"},
+    {"at":"history_date","send":{"type":"answer","text":"2024"}},
+    {"at":"worries","send":{"type":"answer","choice":"cancer"}},
+    {"at":"tone","send":{"type":"answer","choice":true},"outcome":"unclear"},
+    {"at":"tone","send":{"type":"answer","text":"clinical-ish"},"outcome":"unclear"},
+    {"at":"tone","send":{"type":"answer","choice":"clinical"}},
+    {"at":"reading","send":{"type":"answer","choice":7},"outcome":"unclear"},
+    {"at":"reading","send":{"type":"answer","choice":12}},
+    {"at":"focus","send":{"type":"answer","choice":"yes"}},
+    {"at":"reminder_date","send":{"type":"answer","text":"03/12/2027"},"outcome":"unclear"},
+    {"at":"reminder_date","send":{"type":"answer","text":"2027-03-12"}},
+    {"at":"reminder_repeat","send":{"type":"skip"},"next":"done"}
+  ],
+  "focus_prefix":["imaging","labs"],
+  "expected_profile":{"version":1,"conditions":[],"medications":[],"worries":["Cancer worry"],"history_notes":["Surgery note","Event year: 2024"],"comfort":{"tone":"clinical","reading_level":12},"focus_cards":["imaging","labs","records","timeline"],"reminders":[]}
+}

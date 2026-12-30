@@ -1,0 +1,23 @@
+[project]
+name = "balm"
+version = "0.0.1"
+description = "BALM Stage-1 MVP: evidence-grounded ACMG variant classification with deliberation + escalation arbiter"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-socket>=0.7"]
+benchmark = ["openpyxl>=3.1", "pyliftover>=0.4"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["balm"]
+
+[tool.setuptools.package-data]
+balm = ["reference/*.json"]

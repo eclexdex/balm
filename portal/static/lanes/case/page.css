@@ -1,0 +1,229 @@
+/* BALM Cases page — layout only, scoped under .lane-case (E10: every
+ * color, font and button comes from the kit's v4.css; nothing invented
+ * here). The print rules make the doctor sheet one calm page. */
+
+.lane-case .case-grid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .lane-case .case-grid { grid-template-columns: 1fr; }
+}
+
+.lane-case .case-rail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.lane-case .case-links { list-style: none; margin: 0; padding: 0; }
+.lane-case .case-links:empty { display: none; }
+.lane-case .case-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.lane-case .case-link-name { overflow-wrap: anywhere; }
+
+/* list page */
+.lane-case .case-new-h,
+.lane-case .case-list-h { font-size: 16px; }
+.lane-case .case-dates { font-size: 13px; }
+/* where a listed case stands: its step, and the one next thing */
+.lane-case .case-standing { gap: 4px; }
+.lane-case .case-standing-at { font-weight: 650; color: var(--ink-strong); }
+.lane-case .case-standing-note, .lane-case .case-standing-next { font-size: 14px; }
+.lane-case .case-how { font-size: 14px; }
+.lane-case .case-where { font-size: 14px; }
+
+/* halting: its own block under the buttons, not squeezed into their row */
+.lane-case .case-halt-form { border-top: 1px solid var(--line-subtle); padding-top: 10px; }
+
+/* an action that failed says so right where the person was working */
+.lane-case .case-action-err { margin-top: 2px; }
+
+/* link form: the step panel is narrow, so the kind and the name share a row
+ * and the ID gets a full row to itself (an ID must be readable end to end) */
+.lane-case .case-link-form { border-top: 1px solid var(--line-subtle); padding-top: 10px; }
+.lane-case .case-link-form h4 { font-size: 14.5px; }
+.lane-case .case-link-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  align-items: end;
+}
+.lane-case .case-link-fields > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+@media (max-width: 480px) {
+  .lane-case .case-link-fields { grid-template-columns: minmax(0, 1fr); }
+  .lane-case .case-link-fields > :nth-child(2) { grid-row: auto; }
+}
+.lane-case .case-stepnote-read { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lane-case .case-release-err:empty { display: none; }
+.lane-case .case-release-err { color: var(--fail-fg); font-weight: 600; }
+.lane-case .case-release-confirm .release-phrase { flex: 1 1 12rem; width: auto; }
+
+.lane-case .case-note { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+
+.lane-case .case-glance-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 0;
+}
+.lane-case .case-glance-facts dt { color: var(--muted); }
+.lane-case .case-glance-facts dd { margin: 0; }
+
+.lane-case .case-glance-path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.lane-case .case-glance-path li {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, auto) 1fr;
+  gap: 10px;
+}
+@media (max-width: 480px) {
+  .lane-case .case-glance-path li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+/* The sheet is paper: dark ink on a light page, in both themes. The frame's
+ * heading and muted colours are meant for the dark surface around it and
+ * would otherwise wash the title and the small print out to near-white. */
+.lane-case .dsheet h1 { color: var(--paper-ink); font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
+.lane-case .dsheet .muted { color: var(--paper-muted); }
+.lane-case .dsheet .txt { overflow-wrap: anywhere; }
+.lane-case .dsheet .case-cite { white-space: normal; }
+.lane-case .case-uncited li { color: var(--paper-muted); }
+.lane-case .case-questions { list-style: none; padding-left: 0; }
+.lane-case .case-questions li { display: flex; gap: 2px; align-items: baseline; }
+.lane-case .case-questions .chk { flex: none; }
+.lane-case .case-sheet-foot { justify-content: flex-start; }
+@media (max-width: 560px) {
+  .lane-case .dsheet { padding: 18px 16px; }
+  .lane-case .dsheet .cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+.lane-case .case-release-confirm { border: 1.5px solid var(--ink); }
+
+/* ---- the runtime: where the case stands, the next thing, the evidence ---- */
+.lane-case .case-standing-h { font-size: 20px; line-height: 1.25; color: var(--ink-strong); overflow-wrap: anywhere; }
+.lane-case .case-standing-detail { font-size: 15px; }
+.lane-case .case-status-line { font-size: 14px; }
+.lane-case .case-next {
+  border: 1.5px solid var(--resin-line);
+  background: var(--resin-tint);
+  border-radius: var(--r-3);
+  padding: 12px 14px;
+}
+.lane-case .case-next-h { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--resin-fg); }
+.lane-case .case-next-text { font-size: 16px; font-weight: 600; color: var(--ink-strong); overflow-wrap: anywhere; }
+.lane-case .case-consent-note { font-size: 14px; }
+.lane-case .case-changes { border-color: var(--resin-line); }
+.lane-case .case-change-list,
+.lane-case .case-needs,
+.lane-case .case-evidence,
+.lane-case .case-stale-list,
+.lane-case .case-rec-list,
+.lane-case .case-history-list { list-style: none; margin: 0; padding: 0; }
+.lane-case .case-change-list li,
+.lane-case .case-needs li,
+.lane-case .case-evidence li,
+.lane-case .case-stale-list li { overflow-wrap: anywhere; padding-left: 14px; position: relative; }
+.lane-case .case-change-list li::before,
+.lane-case .case-needs li::before,
+.lane-case .case-evidence li::before,
+.lane-case .case-stale-list li::before {
+  content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--muted);
+}
+.lane-case .case-needs li::before { background: var(--resin-solid); }
+.lane-case .case-evidence li { color: var(--muted); }
+.lane-case .case-offer { border-top: 1px solid var(--line-subtle); padding-top: 10px; }
+.lane-case .case-offer h3 { font-size: 15.5px; }
+.lane-case .case-stale,
+.lane-case .case-sheet-stale {
+  border: 1px solid var(--resin-line);
+  background: var(--resin-tint);
+  border-radius: var(--r-3);
+  padding: 10px 12px;
+}
+.lane-case .case-step h3 { font-size: 14.5px; }
+.lane-case .case-yours { font-weight: 600; }
+.lane-case .case-step-marks { border-top: 1px solid var(--line-subtle); padding-top: 10px; }
+
+/* the records of the case, and the ones that could be added */
+.lane-case .case-rec { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  border-bottom: 1px solid var(--line-subtle); padding-bottom: 6px; }
+.lane-case .case-rec-name { overflow-wrap: anywhere; min-width: 0; }
+.lane-case .case-rec-list:empty { display: none; }
+.lane-case .case-question-form { border-top: 1px solid var(--line-subtle); padding-top: 10px; }
+.lane-case .case-suggested-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.lane-case .case-history-list li { overflow-wrap: anywhere; }
+.lane-case .case-history-detail { margin: 2px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+
+/* the sheet BALM writes: one readable column, every line with its source */
+.lane-case .case-sheet-written .case-lines { list-style: none; padding-left: 0; gap: 6px; }
+.lane-case .case-sheet-written .case-line { overflow-wrap: anywhere; }
+.lane-case .case-sheet-written .case-line-date { font-weight: 600; white-space: nowrap; }
+.lane-case .dsheet .case-cite { white-space: normal; }
+/* a source that opens its record: paper ink, underlined, so it reads on the sheet */
+.lane-case .dsheet .case-src-link { color: var(--paper-ink); text-decoration: underline; text-underline-offset: 2px; }
+.lane-case .dsheet .case-src-link:hover { text-decoration-thickness: 2px; }
+.lane-case .dsheet .case-origin { font-weight: 700; color: var(--paper-ink); }
+.lane-case .dsheet .case-origin-you { font-style: italic; }
+.lane-case .dsheet .case-origin-ai { text-decoration: underline dotted; }
+.lane-case .case-lines-bar { align-items: center; }
+.lane-case .dsheet .case-legend { font-size: 12px; color: var(--paper-muted); margin-top: 8px; }
+.lane-case .dsheet .case-legend span { font-weight: 700; color: var(--paper-ink); }
+.lane-case .dsheet .case-section-note { font-size: 12.5px; }
+/* A line's tools sit under it as plain underlined words. The shell keeps every
+ * button 44 px tall for touch; here they carry no box, so the sheet stays a page. */
+.lane-case .dsheet .case-line-tools { display: flex; flex-wrap: wrap; gap: 0 14px; margin: -4px 0 2px; }
+.lane-case .dsheet .case-line-tools .btn { padding: 0; border: 0; background: transparent; box-shadow: none;
+  font-size: 12.5px; font-weight: 600; color: var(--paper-muted); text-decoration: underline; }
+.lane-case .dsheet .case-line-tools .btn:hover:not([disabled]) { background: transparent; color: var(--paper-ink); }
+.lane-case .dsheet .case-line-changed { color: var(--paper-ink); font-weight: 600; white-space: normal; }
+.lane-case .dsheet .case-removed { margin-top: 12px; border-top: 1px dashed var(--paper-rule); padding-top: 6px; }
+.lane-case .dsheet .case-removed li { color: var(--paper-muted); }
+.lane-case .dsheet .case-line-form .textarea { width: 100%; }
+.lane-case .case-wording { border-top: 1px solid var(--line-subtle); padding-top: 10px; }
+.lane-case .case-wording h3 { font-size: 15px; }
+@media (max-width: 480px) {
+  .lane-case .case-next { padding: 10px; }
+}
+
+.lane-case .case-sheet-art { margin-top: 8px; }
+.lane-case .case-sheet-preview { min-width: 0; }
+
+/* ---- print: the doctor sheet is the only thing on the page ---------- */
+@media print {
+  .lane-case .case-status,
+  .lane-case .case-changes,
+  .lane-case .case-records,
+  .lane-case .case-history,
+  .lane-case .case-wording,
+  .lane-case .case-sheet-stale,
+  .lane-case .no-print,
+  .lane-case .case-grid,
+  .lane-case .case-notes,
+  .lane-case .case-sheet .case-new,
+  .lane-case .stepbar,
+  .lane-case .page-head,
+  .lane-case .case-sheet .cluster,
+  .lane-case .case-sheet > h3 {
+    display: none;
+  }
+  .lane-case .case-sheet-preview,
+  .lane-case .case-sheet > h2,
+  .lane-case .case-sheet > p,
+  .lane-case .case-sheet > .stack,
+  .lane-case .case-action-err { display: none; }
+  .lane-case .dsheet { box-shadow: none; border: 0; max-width: none; padding: 0; }
+  .lane-case .dsheet .cols { grid-template-columns: 1fr 1fr; }
+  .lane-case .dsheet, .lane-case .dsheet .cols { page-break-inside: avoid; }
+  .lane-case .dsheet .case-src-link { text-decoration: none; }
+}

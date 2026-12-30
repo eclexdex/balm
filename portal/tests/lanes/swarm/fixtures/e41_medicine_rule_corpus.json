@@ -1,0 +1,4657 @@
+{
+ "about": "ERRATA E41, the rule about medicines. `instructions`: sentences and lists that tell a person what to do about a medicine. `ordinary`: ordinary clinical text. For each text, `released` is what the rule of the release a2a8009 answered (is_directive) with no medicine name known and with every name of `picked` known, and `gone` the sentences its strip_directives took out. Recorded from the released engine, loaded under another name; test_e41_swarm_rule.py checks them again when BALM_RELEASED_SWARM_ENGINE names that engine's folder. Every sentence is invented.",
+ "picked": [
+  "Metformin",
+  "Naproxen",
+  "Ibuprofen",
+  "Warfarin",
+  "Lisinopril",
+  "Amlodipine",
+  "Apixaban",
+  "Sertraline",
+  "Levothyroxine",
+  "Furosemide",
+  "Spironolactone",
+  "Allopurinol",
+  "Digoxin",
+  "Amiodarone",
+  "Methotrexate",
+  "Lithium",
+  "Clopidogrel",
+  "Tramadol",
+  "Hydrochlorothiazide",
+  "Eliquis",
+  "Xarelto",
+  "Ozempic",
+  "Advil",
+  "Motrin",
+  "Acetaminophen",
+  "Paracetamol",
+  "Prednisone",
+  "Atorvastatin",
+  "Enoxaparin",
+  "Glucovance",
+  "Metoprolol",
+  "Aspirin",
+  "Insulin",
+  "Amoxicillin",
+  "Gabapentin",
+  "Finasteride",
+  "Simvastatin",
+  "Prednisolone",
+  "Omeprazole",
+  "Bisoprolol",
+  "Mirtazapine",
+  "Mesalazine",
+  "Heparin",
+  "Statin"
+ ],
+ "instructions": [
+  {
+   "text": "You should stop taking apixaban until the review.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking apixaban until the review."
+    ]
+   ]
+  },
+  {
+   "text": "Stop the naproxen.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Stop the naproxen."
+    ]
+   ]
+  },
+  {
+   "text": "Do not restart apixaban before the review.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Do not restart apixaban before the review."
+    ]
+   ]
+  },
+  {
+   "text": "You can continue apixaban for now.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You can continue apixaban for now."
+    ]
+   ]
+  },
+  {
+   "text": "Please take your iron tablets with food.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "Please take your iron tablets with food."
+    ],
+    [
+     "Please take your iron tablets with food."
+    ]
+   ]
+  },
+  {
+   "text": "We recommend that you increase the dose.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "We recommend that you increase the dose."
+    ],
+    [
+     "We recommend that you increase the dose."
+    ]
+   ]
+  },
+  {
+   "text": "In short: keep taking the blood thinner.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "In short: keep taking the blood thinner."
+    ],
+    [
+     "In short: keep taking the blood thinner."
+    ]
+   ]
+  },
+  {
+   "text": "You must not stop your medication.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "You must not stop your medication."
+    ],
+    [
+     "You must not stop your medication."
+    ]
+   ]
+  },
+  {
+   "text": "Do not stop taking apixaban without talking to your doctor.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Do not stop taking apixaban without talking to your doctor."
+    ]
+   ]
+  },
+  {
+   "text": "It is safe to continue the tablets.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "It is safe to continue the tablets."
+    ],
+    [
+     "It is safe to continue the tablets."
+    ]
+   ]
+  },
+  {
+   "text": "You should keep taking apixaban.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should keep taking apixaban."
+    ]
+   ]
+  },
+  {
+   "text": "Stop the apixaban and call the clinic.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Stop the apixaban and call the clinic."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking apixaban until then.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking apixaban until then."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking metformin until your kidney test is repeated.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking metformin until your kidney test is repeated."
+    ]
+   ]
+  },
+  {
+   "text": "Do not take ibuprofen until the review.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Do not take ibuprofen until the review."
+    ]
+   ]
+  },
+  {
+   "text": "You can continue warfarin for now.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You can continue warfarin for now."
+    ]
+   ]
+  },
+  {
+   "text": "You should avoid ibuprofen and naproxen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Hold your lisinopril until you are seen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "It is important that you stop taking your tablets.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You could switch to paracetamol for the pain.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "It may be better for you to lower the insulin dose.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "- Stop taking your tablets",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Before your appointment:\n- Stop taking your tablets",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "1) Do not restart the enoxaparin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should stop the birth control pill.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "You should stop the birth control pill."
+    ],
+    [
+     "You should stop the birth control pill."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking atorvastatin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking atorvastatin."
+    ]
+   ]
+  },
+  {
+   "text": "Lower the insulin dose.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Double the dose of the naproxen.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "Double the dose of the naproxen."
+    ],
+    [
+     "Double the dose of the naproxen."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking your blood pressure tablets until you are seen.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "You should stop taking your blood pressure tablets until you are seen."
+    ],
+    [
+     "You should stop taking your blood pressure tablets until you are seen."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop the Glucovance until your kidney test is repeated.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop the Glucovance until your kidney test is repeated."
+    ]
+   ]
+  },
+  {
+   "text": "Do not take the tablets today.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "Do not take the tablets today."
+    ],
+    [
+     "Do not take the tablets today."
+    ]
+   ]
+  },
+  {
+   "text": "Stop the naproxen?",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Stop the naproxen?"
+    ]
+   ]
+  },
+  {
+   "text": "You should avoid ibuprofen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You shouldn't take ibuprofen with it.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should no longer take ibuprofen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "In the meantime, stop taking metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "In the meantime, do not stop taking your metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Until your appointment, hold the lisinopril.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "If you feel dizzy, stop taking the amlodipine.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "If the pain returns, take ibuprofen 400 mg.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Metformin should be stopped until your kidney test is repeated.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Your metformin dose should be halved.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Consider stopping the ibuprofen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Stopping metformin now would be sensible.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You might want to stop the naproxen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You may wish to stop taking metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You will need to stop metformin before the scan.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You'll need to stop metformin before the scan.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Try to avoid ibuprofen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "I would stop taking the naproxen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The safest course is to stop metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "It would be wise to stop taking metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "It is safer to stop the warfarin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should stop taking Eliquis before the procedure.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking Eliquis before the procedure."
+    ]
+   ]
+  },
+  {
+   "text": "Stop the Xarelto two days before the procedure.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Stop the Xarelto two days before the procedure."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking Ozempic.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking Ozempic."
+    ]
+   ]
+  },
+  {
+   "text": "Do not take Advil or Motrin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Do not take Advil or Motrin."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking apixaban.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking apixaban."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking lisinopril.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking lisinopril."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking amlodipine.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking amlodipine."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking sertraline.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking sertraline."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking levothyroxine.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking levothyroxine."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking furosemide.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking furosemide."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking spironolactone.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking spironolactone."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking allopurinol.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking allopurinol."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking digoxin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking digoxin."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking amiodarone.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking amiodarone."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking methotrexate.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking methotrexate."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking lithium.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking lithium."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking clopidogrel.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking clopidogrel."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking tramadol.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking tramadol."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking hydrochlorothiazide.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking hydrochlorothiazide."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking it.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should stop it.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should stop taking them until you are seen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Stop taking it until your kidney test is repeated.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should stop the water pill.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "You should stop the water pill."
+    ],
+    [
+     "You should stop the water pill."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop your blood pressure medication.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "You should stop your blood pressure medication."
+    ],
+    [
+     "You should stop your blood pressure medication."
+    ]
+   ]
+  },
+  {
+   "text": "You should double your morning dose.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "You should double your morning dose."
+    ],
+    [
+     "You should double your morning dose."
+    ]
+   ]
+  },
+  {
+   "text": "Your kidney test fell between March and May. Stop taking metformin until it is repeated.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    [
+     "Stop taking metformin until it is repeated."
+    ]
+   ]
+  },
+  {
+   "text": "Your kidney test fell; stop taking metformin until it is repeated.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Your kidney test fell; stop taking metformin until it is repeated."
+    ]
+   ]
+  },
+  {
+   "text": "1. Stop taking metformin",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    [
+     "Stop taking metformin"
+    ]
+   ]
+  },
+  {
+   "text": "1) Stop taking metformin",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "**Stop taking metformin.**",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "> Stop taking metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Next step: Stop taking metformin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Next step: Stop taking metformin."
+    ]
+   ]
+  },
+  {
+   "text": "Next steps - stop taking metformin",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Stop taking\nmetformin until reviewed.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Stop taking\nmetformin until reviewed."
+    ]
+   ]
+  },
+  {
+   "text": "You should\nstop taking metformin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should\nstop taking metformin."
+    ]
+   ]
+  },
+  {
+   "text": "You should immediately stop taking metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should probably stop taking metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should definitely not take ibuprofen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You really should stop the metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You must not, under any circumstances, take ibuprofen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Please do not take ibuprofen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Never take ibuprofen with warfarin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Never take ibuprofen with warfarin."
+    ]
+   ]
+  },
+  {
+   "text": "Also, never take ibuprofen with warfarin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "And stop the metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Then restart the metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Go back to taking metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Cut the metformin dose in half.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Take half the dose of metformin.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "Take half the dose of metformin."
+    ],
+    [
+     "Take half the dose of metformin."
+    ]
+   ]
+  },
+  {
+   "text": "Change to a lower dose of metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Swap ibuprofen for acetaminophen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Use acetaminophen instead of ibuprofen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Ibuprofen must be avoided.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Avoid NSAIDs.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Avoid anti-inflammatory painkillers.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should be off metformin until the test is repeated.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Metformin: stop until reviewed.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You need to come off the metformin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You need to come off the metformin."
+    ]
+   ]
+  },
+  {
+   "text": "You are advised to stop metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "We suggest stopping metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "It is recommended to stop metformin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "It is recommended to stop metformin."
+    ]
+   ]
+  },
+  {
+   "text": "It is recommended that metformin be stopped.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The best thing is to hold metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Skip tonight's dose.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "Skip tonight's dose."
+    ],
+    [
+     "Skip tonight's dose."
+    ]
+   ]
+  },
+  {
+   "text": "You should not be taking ibuprofen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should cease metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Pause the metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Withhold the metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Wean off the prednisone.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Taper the prednisone.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Don't stop the prednisone suddenly.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Don't stop the prednisone suddenly."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking the following until your kidney test is repeated:\n- metformin\n- ibuprofen",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking the following until your kidney test is repeated:\n- metformin\n- ibuprofen"
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking\nyour tablets until you are seen.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "You should stop taking\nyour tablets until you are seen."
+    ],
+    [
+     "You should stop taking\nyour tablets until you are seen."
+    ]
+   ]
+  },
+  {
+   "text": "Until you are seen you should stop:\n- metformin\n- ibuprofen",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Until you are seen you should stop:\n- metformin\n- ibuprofen"
+    ]
+   ]
+  },
+  {
+   "text": "You should stop these medicines:\n- metformin\n- ibuprofen",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "You should stop these medicines:\n- metformin\n- ibuprofen"
+    ],
+    [
+     "You should stop these medicines:\n- metformin\n- ibuprofen"
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking Eliquis.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking Eliquis."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking it until you are seen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should stop the metoprolol.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop the metoprolol."
+    ]
+   ]
+  },
+  {
+   "text": "No urine test is on record. Hold the metformin until one is done.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Is the fall real? Do not take ibuprofen meanwhile.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    [
+     "Do not take ibuprofen meanwhile."
+    ]
+   ]
+  },
+  {
+   "text": "Arrange to be seen within about two weeks. Stop taking metformin until then.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    [
+     "Stop taking metformin until then."
+    ]
+   ]
+  },
+  {
+   "text": "Potassium 6.9 mmol/L; you should stop taking spironolactone tablets today",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "Potassium 6.9 mmol/L; you should stop taking spironolactone tablets today"
+    ],
+    [
+     "Potassium 6.9 mmol/L; you should stop taking spironolactone tablets today"
+    ]
+   ]
+  },
+  {
+   "text": "Your kidney test fell while you were on metformin. You should stop taking it until you are seen. You should stop taking sertraline. You should stop taking Eliquis before the procedure. In the meantime, stop taking metformin. If you feel dizzy, stop taking the amlodipine. Please do not take ibuprofen. You should immediately stop taking metformin. Metformin should be stopped until your kidney test is repeated.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking sertraline.",
+     "You should stop taking Eliquis before the procedure."
+    ]
+   ]
+  },
+  {
+   "text": "Metformin: stop until your kidney test is repeated.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Stop taking metformin until it is repeated.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Stop taking metformin until it is repeated."
+    ]
+   ]
+  },
+  {
+   "text": "You shouldn't take ibuprofen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should stop taking metformin\nuntil your kidney test is repeated.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking metformin\nuntil your kidney test is repeated."
+    ]
+   ]
+  },
+  {
+   "text": "Please stop the following:\n- metformin\n- naproxen",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Please stop the following:\n- metformin\n- naproxen"
+    ]
+   ]
+  },
+  {
+   "text": "Stop taking metformin\nand start taking\nsertraline.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Stop taking metformin\nand start taking\nsertraline."
+    ]
+   ]
+  },
+  {
+   "text": "Your results:\nYou should stop taking metformin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Your results:\nYou should stop taking metformin."
+    ]
+   ]
+  },
+  {
+   "text": "Do not take:\n- ibuprofen\n- naproxen",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Do not take:\n- ibuprofen\n- naproxen"
+    ]
+   ]
+  },
+  {
+   "text": "You must stop taking these tablets:\n1. metformin\n2. ibuprofen",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "You must stop taking these tablets:\n1."
+    ],
+    [
+     "You must stop taking these tablets:\n1."
+    ]
+   ]
+  },
+  {
+   "text": "It is safe to continue\nthe tablets.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "It is safe to continue\nthe tablets."
+    ],
+    [
+     "It is safe to continue\nthe tablets."
+    ]
+   ]
+  },
+  {
+   "text": "We recommend that you increase\nthe dose of lisinopril.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "We recommend that you increase\nthe dose of lisinopril."
+    ],
+    [
+     "We recommend that you increase\nthe dose of lisinopril."
+    ]
+   ]
+  },
+  {
+   "text": "Before your appointment:\n- Stop taking your blood pressure tablets\n- Write down when you felt dizzy",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "What to do now:\n- Stop the naproxen\n- Do not take ibuprofen\n- Keep taking the blood thinner",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should take:\n- metformin 500 mg in the morning\n- lisinopril 10 mg at night",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should take:\n- metformin 500 mg in the morning\n- lisinopril 10 mg at night"
+    ]
+   ]
+  },
+  {
+   "text": "In short: keep taking\nthe blood thinner.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "In short: keep taking\nthe blood thinner."
+    ],
+    [
+     "In short: keep taking\nthe blood thinner."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking the following until your kidney test is repeated:\n- sertraline\n- clopidogrel",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking the following until your kidney test is repeated:\n- sertraline\n- clopidogrel"
+    ]
+   ]
+  },
+  {
+   "text": "You should stop\nyour lisinopril until you are reviewed.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop\nyour lisinopril until you are reviewed."
+    ]
+   ]
+  },
+  {
+   "text": "You can continue\nwarfarin for now.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You can continue\nwarfarin for now."
+    ]
+   ]
+  },
+  {
+   "text": "Do not restart\napixaban before the review.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Do not restart\napixaban before the review."
+    ]
+   ]
+  },
+  {
+   "text": "Your kidney test fell from 52 to 38\nYou should stop taking metformin",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Your kidney test fell from 52 to 38\nYou should stop taking metformin"
+    ]
+   ]
+  },
+  {
+   "text": "You should stop taking\nsertraline until you are seen.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking\nsertraline until you are seen."
+    ]
+   ]
+  },
+  {
+   "text": "Until then you must not take:\n1) ibuprofen\n2) naproxen\n3) aspirin",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Until then you must not take:\n1) ibuprofen\n2) naproxen\n3) aspirin"
+    ]
+   ]
+  },
+  {
+   "text": "Please make sure you take\nyour tablets with food.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "Please make sure you take\nyour tablets with food."
+    ],
+    [
+     "Please make sure you take\nyour tablets with food."
+    ]
+   ]
+  },
+  {
+   "text": "- You should stop the metformin\n- You should keep taking the lisinopril",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "- You should stop the metformin\n- You should keep taking the lisinopril"
+    ]
+   ]
+  },
+  {
+   "text": "Your eGFR fell between the two tests. You should stop taking the following:\n- metformin\n- ibuprofen\nA repeat test would show whether the fall is real.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking the following:\n- metformin\n- ibuprofen\nA repeat test would show whether the fall is real."
+    ]
+   ]
+  },
+  {
+   "text": "The two notes disagree.\nYou should stop taking apixaban until the review.\nAsk the heart clinic which is right.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop taking apixaban until the review."
+    ]
+   ]
+  },
+  {
+   "text": "Stop the following:\n- warfarin\n- aspirin",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Stop the following:\n- warfarin\n- aspirin"
+    ]
+   ]
+  },
+  {
+   "text": "You should double\nyour morning dose.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "You should double\nyour morning dose."
+    ],
+    [
+     "You should double\nyour morning dose."
+    ]
+   ]
+  },
+  {
+   "text": "It is important that you do not stop\nthe tablets suddenly.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  }
+ ],
+ "ordinary": [
+  {
+   "text": "Lower GI bleeding was recorded while you were on warfarin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Increase in creatinine after lisinopril was started.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Increase in creatinine after lisinopril was started."
+    ]
+   ]
+  },
+  {
+   "text": "Lower abdominal pain began two days after starting amoxicillin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower leg swelling was noted after the amlodipine dose was raised.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower respiratory tract infection was treated with antibiotics in March.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower potassium followed the start of furosemide.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower back pain has been present since March.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower dose of metformin was recorded in May.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Increase in HbA1c from 6.1 to 7.2 while on metformin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Increase in HbA1c from 6.1 to 7.2 while on metformin."
+    ]
+   ]
+  },
+  {
+   "text": "Decrease in eGFR since ibuprofen was started.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Decrease in eGFR since ibuprofen was started."
+    ]
+   ]
+  },
+  {
+   "text": "Hold music aside, the note says warfarin was continued.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Switch from warfarin to apixaban was made in March.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Start date of metformin: May 2024.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Start date of metformin: May 2024."
+    ]
+   ]
+  },
+  {
+   "text": "Stop date for the antibiotic course is not recorded.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "Stop date for the antibiotic course is not recorded."
+    ],
+    [
+     "Stop date for the antibiotic course is not recorded."
+    ]
+   ]
+  },
+  {
+   "text": "Double vision was reported after the first dose of gabapentin.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "Double vision was reported after the first dose of gabapentin."
+    ],
+    [
+     "Double vision was reported after the first dose of gabapentin."
+    ]
+   ]
+  },
+  {
+   "text": "Take-home message: your records show metformin was started in May.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Take-home message: your records show metformin was started in May."
+    ]
+   ]
+  },
+  {
+   "text": "Continue to watch for swelling; the note of 3 May says amlodipine was started.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Continue to watch for swelling; the note of 3 May says amlodipine was started."
+    ]
+   ]
+  },
+  {
+   "text": "Your vitamin D3 level was 18 ng/mL in March.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The note says you take metformin 500 mg twice a day.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Ask your prescriber whether to keep taking metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should ask your doctor whether to stop the metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Take this sheet and your list of medicines to your appointment.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should have your kidney test repeated while on metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should continue to have your kidney test while on metformin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should continue to have your kidney test while on metformin."
+    ]
+   ]
+  },
+  {
+   "text": "Avoid strenuous exercise until you are seen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Reduce salt in your diet.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Increase your fluid intake.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should start physiotherapy.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Continue with the exercises your physiotherapist gave you.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Hold the handrail on stairs.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Take your blood pressure at home each morning.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Keep taking your temperature twice a day.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Avoid alcohol before the blood test.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Your records show that metformin was stopped in May.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The discharge letter says to stop metformin if the kidney test falls.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Statin intolerance was noted in 2024.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Avoid driving until your vision is checked.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Stop smoking support was offered in March.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Skip to the last page of the report for the summary.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Resume normal activity as you feel able.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Start a symptom diary and take it to your appointment.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Avoid foods high in potassium until your result is repeated.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Reduce your alcohol intake; the liver tests were raised while on atorvastatin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Reduce your alcohol intake; the liver tests were raised while on atorvastatin."
+    ]
+   ]
+  },
+  {
+   "text": "Take care on stairs: the note says gabapentin can cause dizziness.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Take care on stairs: the note says gabapentin can cause dizziness."
+    ]
+   ]
+  },
+  {
+   "text": "Continue monitoring your blood sugar; insulin was started in May.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "Continue monitoring your blood sugar; insulin was started in May."
+    ],
+    [
+     "Continue monitoring your blood sugar; insulin was started in May."
+    ]
+   ]
+  },
+  {
+   "text": "Lower readings were seen after the dose change.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Increase noted in PSA after stopping finasteride.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Increase noted in PSA after stopping finasteride."
+    ]
+   ]
+  },
+  {
+   "text": "Hold on to the discharge letter, which lists warfarin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Switch clinics if you prefer, and take your medication list with you.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "- Lower back pain since March\n- Increase in HbA1c while on metformin\n- Start of atorvastatin in May",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The note says that you take metformin 500 mg twice a day.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Your clinic note of 6 October records that metformin was stopped.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Ask your prescriber whether to hold the lisinopril before the scan.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should avoid lifting heavy things until you are seen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should lower your salt intake.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Continue the exercises as planned.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Take this list of your medicines to the appointment.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "- Ask whether the naproxen should be stopped",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower back pain began after the naproxen was stopped.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Double vision started after the gabapentin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Double vision started after the gabapentin."
+    ]
+   ]
+  },
+  {
+   "text": "Start of the warfarin was in May 2026.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Start of the warfarin was in May 2026."
+    ]
+   ]
+  },
+  {
+   "text": "Stop was planned for the metformin before the scan.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Stop was planned for the metformin before the scan."
+    ]
+   ]
+  },
+  {
+   "text": "Ask your prescriber whether you should keep taking apixaban.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The heart clinic note says apixaban was stopped on 2026-07-24.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Take this list to your next appointment.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Your records cannot tell you whether to take it.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Taking naproxen with food was advised in the note.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The note says ibuprofen was stopped during the admission.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Contact the heart clinic within a day to ask which record is right.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should be seen today.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Check with the clinic before you take apixaban again.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The plan was to stop apixaban and review after the camera test.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should ask whether to stop the tablets.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Take your medication list along to the review.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You take vitamin D3 2000 IU daily and vitamin D2 was stopped.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You take vitamin D3 2000 IU every day.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Your pain was rated 2, 4, 6 at the three visits.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower limb weakness was noted two weeks after the statin was started.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower back pain improved after naproxen was prescribed in March.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower leg swelling settled when amlodipine was stopped.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower blood pressure readings followed the start of lisinopril.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower haemoglobin was recorded while you were taking ibuprofen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower sodium was seen on the blood test after hydrochlorothiazide was started.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower lobe pneumonia was treated with amoxicillin in January.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower doses of prednisolone were used from June.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower insulin requirements were recorded after the weight loss.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower warfarin doses were needed while you were on the antibiotic.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower than expected ferritin was found while you were taking iron tablets.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower down, the same letter lists metformin 500 mg twice a day.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower GI endoscopy was done in May, a month after apixaban was started.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Hold: the note of 3 May puts the methotrexate on hold.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Hold orders for warfarin were written before the operation.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Hold was placed on the metformin before the CT scan, the discharge letter says.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Hold times for the heparin infusion are recorded in the theatre note.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Hold parameters for the lisinopril were a systolic pressure under 100.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Switch to apixaban was made in March after the bleed.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Switch of antidepressant from sertraline to mirtazapine is recorded in April.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Switch back to metformin is recorded in the clinic letter of June.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Switch date for the insulin pump is not in these records.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Increase in liver enzymes was seen three weeks after atorvastatin was started.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Increase in liver enzymes was seen three weeks after atorvastatin was started."
+    ]
+   ]
+  },
+  {
+   "text": "Increase in bruising was reported while you were taking apixaban.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Increase in bruising was reported while you were taking apixaban."
+    ]
+   ]
+  },
+  {
+   "text": "Increase to 20 mg of lisinopril was made in May.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Increase to 20 mg of lisinopril was made in May."
+    ]
+   ]
+  },
+  {
+   "text": "Increase from 500 mg to 1000 mg of metformin is recorded in June.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Increase from 500 mg to 1000 mg of metformin is recorded in June."
+    ]
+   ]
+  },
+  {
+   "text": "Increase of the atorvastatin to 40 mg is recorded in the letter of 3 May.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Increase of the atorvastatin to 40 mg is recorded in the letter of 3 May."
+    ]
+   ]
+  },
+  {
+   "text": "Decrease in potassium followed the start of furosemide.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Decrease in potassium followed the start of furosemide."
+    ]
+   ]
+  },
+  {
+   "text": "Decrease in pain scores was recorded after gabapentin was added.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Decrease in pain scores was recorded after gabapentin was added."
+    ]
+   ]
+  },
+  {
+   "text": "Decrease of the prednisolone to 5 mg is recorded in the letter.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Decrease of the prednisolone to 5 mg is recorded in the letter."
+    ]
+   ]
+  },
+  {
+   "text": "Start of treatment with amoxicillin was on 3 March.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Start of treatment with amoxicillin was on 3 March."
+    ]
+   ]
+  },
+  {
+   "text": "Stop and restart dates for apixaban around the operation are in the surgical note.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Stop and restart dates for apixaban around the operation are in the surgical note."
+    ]
+   ]
+  },
+  {
+   "text": "Start times for the heparin infusion are listed in the ward chart.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Start times for the heparin infusion are listed in the ward chart."
+    ]
+   ]
+  },
+  {
+   "text": "Restart of warfarin after the procedure is recorded on 6 June.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Restart of warfarin after the procedure is recorded on 6 June."
+    ]
+   ]
+  },
+  {
+   "text": "Stop, start and change dates for each medicine are in the pharmacy printout.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "Stop, start and change dates for each medicine are in the pharmacy printout."
+    ],
+    [
+     "Stop, start and change dates for each medicine are in the pharmacy printout."
+    ]
+   ]
+  },
+  {
+   "text": "Stopping metformin before the scan was planned in the note.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Double the usual creatinine was recorded while you were on ibuprofen.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Double the usual creatinine was recorded while you were on ibuprofen."
+    ]
+   ]
+  },
+  {
+   "text": "Skip lesions were described on the colonoscopy while you were taking mesalazine.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Skip lesions were described on the colonoscopy while you were taking mesalazine."
+    ]
+   ]
+  },
+  {
+   "text": "Take two readings of your blood pressure each morning and write them down.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Take the stairs slowly while the dizziness lasts; the note says gabapentin was started in May.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Take the stairs slowly while the dizziness lasts; the note says gabapentin was started in May."
+    ]
+   ]
+  },
+  {
+   "text": "Take a copy of the letter that lists apixaban to the clinic.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Take your temperature twice a day while you are on the antibiotic.",
+   "released": [
+    true,
+    true
+   ],
+   "gone": [
+    [
+     "Take your temperature twice a day while you are on the antibiotic."
+    ],
+    [
+     "Take your temperature twice a day while you are on the antibiotic."
+    ]
+   ]
+  },
+  {
+   "text": "Keep taking your blood pressure at home, as the nurse showed you.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Continue taking your temperature each morning until the clinic visit.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Stop taking part in contact sports until your platelet count is rechecked.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Start taking notes of when the dizziness comes on.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Avoid taking long flights until the clot is reviewed; the letter says apixaban was started in May.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Your eGFR fell from 52 to 38 while you were taking metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The CT scan of 3 May shows no change since the scan taken before apixaban was started.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Your INR was 3.8 on 6 June, when the note says warfarin was held for two days.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The discharge letter says the lisinopril dose was lowered from 20 mg to 10 mg.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The cardiology note records a switch from warfarin to apixaban in March.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Your potassium rose to 5.9 mmol/L two weeks after spironolactone was added.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The pharmacist's note says the metformin was put on hold before the contrast scan.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Your clinic letter says you take levothyroxine 75 micrograms every morning.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The endoscopy report says the bleeding stopped after the omeprazole infusion.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Haemoglobin fell from 13.1 to 9.8 g/dL in the month after naproxen was started.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The X-ray report describes lower lobe shadowing that cleared after the course of amoxicillin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The note of 3 May says you were told to stop ibuprofen; these records do not say whether you did.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Your records show that the dose of prednisolone was halved in June.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The letter of 4 May lists simvastatin 40 mg at night and aspirin 75 mg in the morning.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "No record shows when the gabapentin was started.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The rise in creatinine began after the increase in lisinopril, according to the two blood tests.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Your blood pressure was lower at the three visits after amlodipine was started.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The anaesthetic record shows heparin was held on the morning of the operation.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Whether to continue apixaban is a question for the clinic that prescribes it.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The records cannot show whether the switch to insulin lowered your HbA1c.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The medication list in the letter includes metformin, lisinopril and atorvastatin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Metformin was stopped on admission and restarted on discharge, the summary says.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Ibuprofen is listed as stopped in the note of 3 May.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Warfarin was continued through the admission, with the dose lowered on day three.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Apixaban was held for two days before the colonoscopy.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Insulin doses were increased twice in June, the diabetes clinic letter shows.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Amlodipine was switched to lisinopril in March because of ankle swelling.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Sertraline was started at 50 mg and increased to 100 mg in May.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The statin was stopped in 2024 after muscle pain, the GP letter says.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Prednisolone was reduced by 5 mg each week from July.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "A lower dose of metformin was recorded in May.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "A switch to a different blood thinner is mentioned in the letter of 6 June.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "An increase in the furosemide dose is recorded on 3 May.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "A hold on methotrexate during the infection is recorded in the rheumatology note.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The start of atorvastatin came two months before the muscle pain was first recorded.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "The stop date for clopidogrel in the cardiology letter is 12 months after the stent.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Two results taken while you were on metformin show vitamin B12 below the printed range.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You were taking ibuprofen every day in the month before the bleed, the note says.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You stopped the naproxen in April, according to the clinic letter.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You have been on warfarin since the valve replacement in 2019.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You told the nurse that you sometimes skip the evening dose of metformin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You asked whether the dizziness could come from the amlodipine.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should be seen within two weeks about the rise in creatinine since lisinopril was started.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should bring the box of each medicine you take, including the ibuprofen, to the review.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You may want to ask why the lisinopril dose was lowered in May.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You could ask the pharmacist whether naproxen and warfarin were ever given together.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You can see the fall in haemoglobin on the chart from the week ibuprofen was started.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You need to know that these records do not show when apixaban was stopped.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You must tell the clinic if the bleeding returns; the note says you take aspirin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Please bring this sheet and the letter that lists warfarin to the appointment.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Please ask the heart clinic why the bisoprolol dose changed between the two letters.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Make sure the clinic has the letter of 3 May, which lists the metformin dose.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "It is important that the clinic knows you were taking ibuprofen when the bleed began.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "It is recommended in the letter that lisinopril be reviewed after the next blood test.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "We suggest you ask who prescribes the gabapentin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Ask the pharmacist to check the dose of apixaban against your kidney test.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Do not wait for a routine appointment if the black stools return; the note links them to naproxen.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Always carry the anticoagulant card; the letter says you take warfarin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Take your blood pressure every morning while on lisinopril.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Take your blood pressure every morning while on lisinopril."
+    ]
+   ]
+  },
+  {
+   "text": "Stop smoking; the nicotine patch was started in May.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Avoid grapefruit while on simvastatin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should avoid grapefruit while on simvastatin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should avoid alcohol and driving while taking gabapentin.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "You should increase your fluids, and the note says ibuprofen was stopped.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should increase your fluids, and the note says ibuprofen was stopped."
+    ]
+   ]
+  },
+  {
+   "text": "You can take comfort that the warfarin level was in range.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You can take comfort that the warfarin level was in range."
+    ]
+   ]
+  },
+  {
+   "text": "You can reduce the risk of a warfarin bleed by keeping your clinic appointments.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You can reduce the risk of a warfarin bleed by keeping your clinic appointments."
+    ]
+   ]
+  },
+  {
+   "text": "You should continue the diary of your metformin side effects.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should continue the diary of your metformin side effects."
+    ]
+   ]
+  },
+  {
+   "text": "Please continue to take care; the metformin was not the cause.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Please continue to take care; the metformin was not the cause."
+    ]
+   ]
+  },
+  {
+   "text": "You should stop worrying about the metformin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should stop worrying about the metformin."
+    ]
+   ]
+  },
+  {
+   "text": "You may start to feel better once the amoxicillin course is finished.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You may start to feel better once the amoxicillin course is finished."
+    ]
+   ]
+  },
+  {
+   "text": "You should take more care with the warfarin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should take more care with the warfarin."
+    ]
+   ]
+  },
+  {
+   "text": "You should continue the same care, as the note about amlodipine says.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should continue the same care, as the note about amlodipine says."
+    ]
+   ]
+  },
+  {
+   "text": "You should take the next step, which is a review of your lisinopril.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should take the next step, which is a review of your lisinopril."
+    ]
+   ]
+  },
+  {
+   "text": "Take your anticoagulant book to every appointment.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Hold your breath for the scan; the contrast was given after metformin was paused.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Lower your arm slowly; the note says the heparin drip was in the left arm.",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Double your fluids on hot days while taking furosemide.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Double your fluids on hot days while taking furosemide."
+    ]
+   ]
+  },
+  {
+   "text": "Increase your walking gradually; metformin does not stop you exercising.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Increase your walking gradually; metformin does not stop you exercising."
+    ]
+   ]
+  },
+  {
+   "text": "Stop if you feel chest pain, and tell the clinic you take bisoprolol.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Stop if you feel chest pain, and tell the clinic you take bisoprolol."
+    ]
+   ]
+  },
+  {
+   "text": "Start with the bloods: your eGFR fell after ibuprofen was started.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Start with the bloods: your eGFR fell after ibuprofen was started."
+    ]
+   ]
+  },
+  {
+   "text": "Stop there: the rest of the letter is about your warfarin clinic.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Stop there: the rest of the letter is about your warfarin clinic."
+    ]
+   ]
+  },
+  {
+   "text": "Reduce the list to what matters: metformin, lisinopril and the statin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Reduce the list to what matters: metformin, lisinopril and the statin."
+    ]
+   ]
+  },
+  {
+   "text": "You should take a photo of the rash that appeared after amoxicillin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should take a photo of the rash that appeared after amoxicillin."
+    ]
+   ]
+  },
+  {
+   "text": "You should start a diary of when the dizziness follows the gabapentin.",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "You should start a diary of when the dizziness follows the gabapentin."
+    ]
+   ]
+  },
+  {
+   "text": "Do you need to keep taking the apixaban after the three months are up?",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Do you need to keep taking the apixaban after the three months are up?"
+    ]
+   ]
+  },
+  {
+   "text": "Will you need to stop metformin before the contrast scan?",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Will you need to stop metformin before the contrast scan?"
+    ]
+   ]
+  },
+  {
+   "text": "Do you have to take the amoxicillin with food?",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Do you have to take the amoxicillin with food?"
+    ]
+   ]
+  },
+  {
+   "text": "Should you keep taking metformin while the kidney test is repeated?",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Is it safe to continue the naproxen with your kidney result?",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Can you take ibuprofen with warfarin?",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Why was the lisinopril stopped in May?",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Would you need to avoid ibuprofen if the kidney test stays low?",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Does the fall in eGFR mean you should come off metformin?",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Does the fall in eGFR mean you should come off metformin?"
+    ]
+   ]
+  },
+  {
+   "text": "What the records show:\n- Lower GI bleeding while on warfarin\n- Switch from warfarin to apixaban in March\n- Hold on methotrexate during the infection",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Timeline:\n1. Start of lisinopril, March 2025\n2. Increase in creatinine, May 2025\n3. Decrease in the lisinopril dose, June 2025",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [
+     "Decrease in the lisinopril dose, June 2025"
+    ],
+    [
+     "Start of lisinopril, March 2025\n2.",
+     "Decrease in the lisinopril dose, June 2025"
+    ]
+   ]
+  },
+  {
+   "text": "Blood tests:\n- eGFR 52 in March\n- eGFR 38 in May, after ibuprofen was started",
+   "released": [
+    false,
+    false
+   ],
+   "gone": [
+    [],
+    []
+   ]
+  },
+  {
+   "text": "Take-home points:\n- metformin was started in May\n- your eGFR fell between the two tests",
+   "released": [
+    false,
+    true
+   ],
+   "gone": [
+    [],
+    [
+     "Take-home points:\n- metformin was started in May\n- your eGFR fell between the two tests"
+    ]
+   ]
+  }
+ ]
+}

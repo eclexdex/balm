@@ -1,0 +1,107 @@
+/* V-GENOMICS page styles — scoped under .lane-genomics (never restyle kit classes globally). */
+.lane-genomics .g-tabs { margin: 0 0 1rem; }
+
+/* Alpha rollout copy is explanatory, never live hardware/model telemetry. */
+.lane-genomics .g-availability { max-width: 52rem; }
+.lane-genomics .g-availability h2 { margin: 0; }
+.lane-genomics .g-rollout-rows { display: grid; gap: 0.75rem; margin: 0; }
+.lane-genomics .g-rollout-row { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; justify-content: space-between; }
+.lane-genomics .g-rollout-row dt { font-weight: 600; }
+.lane-genomics .g-rollout-row dd { margin: 0; }
+.lane-genomics .g-availability p,
+.lane-genomics .g-rollout-row { overflow-wrap: anywhere; }
+
+.lane-genomics .g-sub { font-size: 0.95rem; font-weight: 650; margin: 0.25rem 0 0; }
+.lane-genomics .g-gloss { font-weight: 400; }
+.lane-genomics .g-rollout-row dd { text-align: right; }
+.lane-genomics .g-devnote {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+  margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--line, #c9ccd4);
+}
+.lane-genomics .g-devnote p { margin: 0; flex: 1 1 18rem; }
+
+.lane-genomics .g-panel { display: flex; flex-direction: column; gap: 0.75rem; }
+
+/* variants: filters row */
+.lane-genomics .g-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; }
+.lane-genomics .g-filters .field { min-width: 9rem; flex: 0 1 auto; }
+
+/* virtualized table */
+.lane-genomics .g-vhead,
+.lane-genomics .g-vtable {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) minmax(8rem, 1fr) minmax(6rem, 1fr)
+    minmax(7rem, 1fr) minmax(12rem, 1.4fr) minmax(5rem, 0.8fr) minmax(6rem, 1fr);
+  gap: 0 0.5rem;
+  padding: 0.35rem 0.5rem;
+}
+.lane-genomics .g-vhead { border-bottom: 1px solid var(--balm-line, #c9ccd4); font-weight: 600; }
+.lane-genomics .g-vhead.tr,
+.lane-genomics .g-vhead .tr,
+.lane-genomics .g-vhead tr { display: contents; }
+/* the scroller and body sit between the grid and its rows: pass the columns
+   through, or every cell stacks in the first column */
+.lane-genomics .g-vscroll,
+.lane-genomics .g-vbody { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-content: start; }
+.lane-genomics .g-pad { grid-column: 1 / -1; }
+.lane-genomics .g-vhead th { text-align: left; font-size: 0.85rem; }
+
+.lane-genomics .g-vtable {
+  height: min(58vh, 34rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--balm-line, #c9ccd4);
+}
+.lane-genomics .g-vbody { display: grid; gap: 0; }
+.lane-genomics .g-vrow {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+  min-height: 34px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.lane-genomics .g-vrow:hover,
+.lane-genomics .g-vrow:focus-visible { background: var(--balm-hover, rgba(20, 40, 80, 0.06)); outline: none; }
+.lane-genomics .g-vrow > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* variant dialog overlay */
+.lane-genomics .dialog-wrap,
+.dialog-wrap {
+  position: fixed; inset: 0;
+  background: rgba(10, 14, 20, 0.45);
+  display: grid; place-items: center;
+  z-index: 40;
+}
+.lane-genomics .dialog-wrap .card,
+.dialog-wrap .card { width: min(48rem, 92vw); max-height: 86vh; overflow: auto; }
+
+/* PGx */
+.lane-genomics .g-pgx-table { width: 100%; font-size: 0.9rem; }
+.lane-genomics .g-pgx-table th { text-align: left; }
+.lane-genomics .g-pgx-table td,
+.lane-genomics .g-pgx-table th { padding: 0.4rem 0.5rem; vertical-align: top; border-bottom: 1px solid var(--balm-line, #e3e5ea); }
+.lane-genomics .g-pgx-table .g-cand td,
+.lane-genomics .g-pgx-table .g-note td { font-size: 0.8rem; border-bottom: none; }
+.lane-genomics .g-guide { max-width: 30rem; }
+
+/* RNA */
+.lane-genomics .g-rna-detail { gap: 0.75rem; }
+.lane-genomics table { border-collapse: collapse; }
+
+/* sequence tools */
+.lane-genomics .g-pre { max-height: 22rem; overflow: auto; font-size: 0.85rem; white-space: pre-wrap; word-break: break-all; }
+
+@media (max-width: 640px) {
+  .lane-genomics .g-vhead,
+  .lane-genomics .g-vtable {
+    grid-template-columns: minmax(5rem, 1fr) minmax(6rem, 1fr) minmax(5rem, 1fr)
+      minmax(6rem, 1fr) minmax(8rem, 1fr) 4rem 5rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lane-genomics * { transition: none !important; animation: none !important; }
+}

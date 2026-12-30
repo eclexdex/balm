@@ -1,0 +1,14 @@
+{
+  "provenance":{"kind":"synthetic","source":"hand-authored reducer scenarios; no patient source","identifiers":"invented fixture.test-only markers"},
+  "name":"every question has a real opt-out; no inferred reminders or focus",
+  "events":[
+    {"at":"conditions","send":{"type":"skip"}},
+    {"at":"medications","send":{"type":"answer","text":"prefer not to say"},"outcome":"skipped"},
+    {"at":"history","send":{"type":"skip"},"next":"worries"},
+    {"at":"worries","send":{"type":"skip"}},
+    {"at":"tone","send":{"type":"skip"}},
+    {"at":"reading","send":{"type":"skip"}},
+    {"at":"focus","send":{"type":"skip"},"next":"done"}
+  ],
+  "expected_profile":{"version":1,"conditions":[],"medications":[],"worries":[],"history_notes":[],"comfort":{"tone":"plain","reading_level":6},"focus_cards":[],"reminders":[]}
+}

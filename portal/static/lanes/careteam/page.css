@@ -1,0 +1,63 @@
+/* Care team page layout — scoped under .lane-careteam (E10: structure
+ * only; every color, font and button look comes from kit v4.css/balm.css). */
+
+.lane-careteam .ct-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .lane-careteam .ct-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.lane-careteam .ct-person {
+  min-width: 0;
+}
+
+.lane-careteam .ct-notes {
+  overflow-wrap: anywhere;
+}
+
+.lane-careteam .ct-sub {
+  margin: 0;
+}
+
+.lane-careteam .ct-allow,
+.lane-careteam .ct-pack {
+  min-width: 0;
+}
+
+.lane-careteam .ct-note {
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.lane-careteam .ct-toolbar {
+  flex-wrap: wrap;
+}
+
+.lane-careteam .ct-intro { max-width: 70ch; }
+
+/* cards hold content directly (no card-head/card-body): pad them */
+.lane-careteam .card { padding: 14px 16px; }
+
+/* the empty state and the form span the whole grid, not one column */
+.lane-careteam .ct-grid > .empty { grid-column: 1 / -1; }
+
+/* toolbar: Add person on the left, search + filter on the right, one row */
+.lane-careteam .ct-toolbar { justify-content: space-between; }
+.lane-careteam .ct-filters { flex: 1 1 18rem; justify-content: flex-end; flex-wrap: nowrap; }
+.lane-careteam .ct-filters .ct-q { flex: 1 1 12rem; max-width: 22rem; width: auto; }
+.lane-careteam .ct-filters .ct-role { flex: 0 0 10rem; width: auto; }
+
+.lane-careteam .ct-name { overflow-wrap: anywhere; }
+.lane-careteam .ct-caselist { gap: 6px; }
+.lane-careteam .ct-caserow { flex-wrap: nowrap; align-items: flex-start; }
+.lane-careteam .ct-caserow span { overflow-wrap: anywhere; }
+.lane-careteam .ct-blocked,
+.lane-careteam .ct-allowerr,
+.lane-careteam .ct-formerr { margin: 0; }

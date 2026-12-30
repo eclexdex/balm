@@ -1,0 +1,105 @@
+/* BALM onboarding screens and the microphone (static/shell/onboard_*.js, app.js createOnboarding).
+ * Linked after /static/kit/v4.css and balm.css by the pages that use it. ERRATA E10: V4 tokens
+ * only (no literal colours, no new fonts); every selector is .onb-* so nothing the kit owns is
+ * restated. No inline style anywhere (CSP style-src 'self'). */
+
+/* ---------- the bar every onboarding screen has ---------- */
+.onb-glue .onb-bar { justify-content: space-between; margin-bottom: var(--sp-3, 12px); }
+.onb-glue .onb-where { font-size: 13px; color: var(--muted); }
+.onb-glue .onb-glue-status:empty { display: none; }
+.onb-glue .onb-welcome { margin: 4px 0 14px; }
+.onb-step { display: grid; gap: 14px; max-width: 820px; }
+.onb-step > .lede { color: var(--muted); font-size: 15.5px; }
+.onb-step-note:empty { display: none; }
+.onb-step-note { font-size: 14.5px; color: var(--ink); }
+.onb-step-note[data-tone="fail"] { color: var(--fail-fg); }
+.onb-step-actions { justify-content: flex-start; }
+.onb-later { font-size: 14.5px; color: var(--muted); }
+
+/* ---------- the questions ---------- */
+.onb-consult .onb-log { margin: 10px 0 12px; }
+.onb-consult .onb-noted { justify-self: start; font-size: 14px; color: var(--muted); border-left: 3px solid var(--line-strong); padding: 2px 0 2px 10px; }
+.onb-consult .onb-hint { font-size: 14.5px; color: var(--muted); margin: 0 0 6px; }
+.onb-consult .onb-hint[data-tone="warn"] { color: var(--hold-fg); }
+.onb-consult .onb-form { display: flex; gap: 8px; align-items: flex-end; }
+.onb-consult .onb-form .onb-input { flex: 1; min-width: 0; min-height: 56px; font-size: 16px; }
+.onb-consult .onb-date-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
+.onb-consult .onb-date-row .onb-date { width: auto; min-width: 11rem; }
+.onb-consult .onb-actions { margin-top: 10px; }
+.onb-consult .onb-status:empty, .onb-consult .onb-save-note:empty { display: none; }
+.onb-consult .onb-status { font-size: 14.5px; color: var(--muted); margin-top: 8px; }
+.onb-consult .onb-done { display: grid; gap: 12px; margin-top: 14px; }
+.onb-consult .onb-summary { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr; gap: 6px 14px; font-size: 15px; }
+.onb-consult .onb-summary dt { color: var(--muted); font-weight: 650; }
+.onb-consult .onb-summary dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- an emergency notice: first, and plain to see (ERRATA E41) ---------- */
+.onb-consult .onb-emergency { display: grid; gap: 10px; padding: 14px 16px; border: 2px solid var(--fail-line); border-left-width: 8px; border-radius: var(--r-3); background: var(--fail-tint); color: var(--fail-fg); }
+.onb-consult .onb-emergency-head { font-size: 19px; line-height: 1.25; font-weight: 700; margin: 0; }
+.onb-consult .onb-emergency-line { max-width: 72ch; font-size: 15px; line-height: 1.5; color: var(--ink); margin: 0; }
+.onb-consult .onb-emergency-calls { gap: 10px; margin: 0; }
+.onb-consult .onb-call { min-height: 48px; padding: 0 18px; font-size: 16px; font-weight: 700; text-decoration: none; }
+@media (max-width: 560px) { .onb-consult .onb-emergency-calls .onb-call { flex: 1 1 100%; justify-content: center; } }
+
+/* ---------- keep what you typed ---------- */
+.onb-drafts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.onb-draft { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-3); background: var(--raised); }
+.onb-draft .onb-draft-tick { width: 22px; height: 22px; }
+.onb-draft .onb-draft-text { min-width: 0; }
+.onb-draft .onb-draft-where { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.onb-draft .onb-draft-date { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+.onb-draft .onb-draft-date .input { width: auto; min-width: 11rem; }
+.onb-draft .onb-draft-note { grid-column: 2 / -1; font-size: 13.5px; color: var(--fail-fg); }
+.onb-draft .onb-draft-note:empty { display: none; }
+.onb-draft[data-decision="kept"] { border-color: var(--pass-line); background: var(--pass-tint); }
+.onb-draft[data-decision="kept"] .onb-draft-note { color: var(--pass-fg); }
+
+/* ---------- consent ---------- */
+.onb-consent-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.onb-consent-item { display: grid; gap: 6px; padding: 14px 16px; }
+.onb-consent-head { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.onb-consent-head h2 { font-size: 17px; font-weight: 650; margin: 0; flex: 1 1 14rem; }
+.onb-consent-item .onb-consent-says { font-size: 15px; }
+.onb-consent-item .onb-consent-effect { font-size: 14px; color: var(--muted); }
+.onb-consent-item .onb-consent-effect b { color: var(--ink); font-weight: 650; }
+.onb-consent-item .onb-consent-fixed { font-size: 13.5px; font-weight: 650; color: var(--pass-fg); }
+
+/* ---------- first record ---------- */
+.onb-record-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.onb-record-item { display: grid; gap: 8px; padding: 14px 16px; }
+.onb-record-item h2 { font-size: 17px; font-weight: 650; margin: 0; }
+.onb-record-item p { font-size: 14.5px; color: var(--muted); }
+.onb-record-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.onb-record-form .field { flex: 1 1 12rem; min-width: 0; }
+.onb-record-form .field.onb-narrow { flex: 0 1 12rem; }
+.onb-record-done { font-size: 14.5px; }
+.onb-record-done:empty { display: none; }
+.onb-record-done[data-tone="pass"] { color: var(--pass-fg); }
+.onb-record-done[data-tone="fail"] { color: var(--fail-fg); }
+.onb-added { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14.5px; }
+.onb-added li::before { content: "\2713"; color: var(--pass-fg); margin-right: 8px; }
+
+/* ---------- setup preview ---------- */
+.onb-preview { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr; gap: 8px 14px; font-size: 15px; padding: 14px 16px; }
+.onb-preview dt { color: var(--muted); font-weight: 650; }
+.onb-preview dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- the microphone ---------- */
+.onb-mic { display: grid; gap: 4px; margin-top: 10px; }
+.onb-mic .onb-mic-row { gap: 8px; }
+.onb-mic .onb-mic-clock { font-family: var(--font-mono); font-size: 14px; color: var(--muted); min-width: 3ch; }
+.onb-mic[data-mic-state="recording"] .onb-mic-btn { border-color: var(--fail-line); background: var(--fail-tint); color: var(--fail-fg); }
+.onb-mic .onb-mic-btn[aria-disabled="true"] { background: var(--sunken); border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+.onb-mic .onb-mic-status { font-size: 14.5px; color: var(--ink); min-height: 1.4em; }
+.onb-mic .onb-mic-privacy, .onb-mic-quiet { font-size: 13.5px; color: var(--muted); }
+.onb-mic .onb-mic-keep { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-size: 14px; color: var(--ink); }
+.onb-mic .onb-mic-keep-box { width: 20px; height: 20px; }
+
+@media (max-width: 859px) {
+  .onb-consult .onb-form { flex-direction: column; align-items: stretch; }
+  .onb-consult .onb-summary, .onb-preview { grid-template-columns: 1fr; gap: 2px 0; }
+  .onb-consult .onb-summary dd, .onb-preview dd { margin-bottom: 8px; }
+  .onb-draft { grid-template-columns: auto minmax(0, 1fr); }
+  .onb-draft .onb-draft-where { grid-column: 2; white-space: normal; }
+  .onb-mic .onb-mic-btn { width: 100%; }
+}

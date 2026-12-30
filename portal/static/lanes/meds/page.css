@@ -1,0 +1,141 @@
+/* Meds page styles — layout ONLY, scoped under .lane-meds.
+ * Colors, type, buttons, cards, badges: inherited from the kit (V4 brand,
+ * ERRATA E10). Only V4 token vars are referenced — no hex, no fonts, no
+ * button restyling anywhere in this file. */
+
+.lane-meds .meds-intro { max-width: 68ch; }
+
+/* page head: the title on the left, the download on the right */
+.lane-meds .meds-downloads { margin-left: auto; }
+
+/* daily check-in: title on the left, the day picker on the right */
+.lane-meds .meds-striphead { align-items: flex-start; justify-content: space-between; }
+.lane-meds .meds-striptitle { gap: 4px; flex: 1 1 16rem; }
+.lane-meds .meds-striptitle h2 { margin: 0; }
+.lane-meds .meds-dayfield { flex: 0 0 11rem; }
+
+/* Large tap targets (mission: active list with large tap targets). */
+.lane-meds .meds-taken {
+  min-height: 48px;
+  font-size: 1.05rem;
+  justify-content: flex-start;
+  gap: var(--sp-2, 8px);
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lane-meds .meds-taken[aria-pressed="true"] {
+  background: var(--pass-tint);
+  border-color: var(--pass-line);
+  color: var(--pass-fg);
+}
+
+.lane-meds .meds-name {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.lane-meds .meds-facts { gap: 4px; }
+.lane-meds .meds-doseline { margin: 0; }
+.lane-meds .meds-notes-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.lane-meds .meds-striprow { gap: var(--sp-1, 4px); }
+
+.lane-meds .meds-dots { gap: var(--sp-1, 4px); }
+.lane-meds .meds-dotlabel { font-size: 0.78rem; margin-right: 2px; }
+
+.lane-meds .meds-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2ch;
+  padding: 2px 5px;
+  border-radius: var(--r-1, 4px);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.lane-meds .meds-dot.is-taken {
+  background: var(--pass-tint);
+  border-color: var(--pass-line);
+  color: var(--pass-fg);
+}
+
+/* form: related boxes share a row when there is room */
+.lane-meds .meds-fields { align-items: flex-start; }
+.lane-meds .meds-fields > .meds-field { flex: 1 1 12rem; }
+
+.lane-meds details > summary {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  width: fit-content;
+}
+.lane-meds details > summary::before { content: "+ "; }
+.lane-meds details[open] > summary::before { content: "\2212  "; }
+.lane-meds details[open] { display: flex; flex-direction: column; gap: 8px; }
+
+.lane-meds .meds-formerr { margin: 0; }
+
+/* interaction check: the disclaimer reads as a note, results as a column of
+ * panels; long names, links and excerpts wrap instead of widening the page */
+.lane-meds .meds-inter h2,
+.lane-meds .meds-inter h3,
+.lane-meds .meds-inter h4 { margin: 0; overflow-wrap: anywhere; }
+.lane-meds .meds-inter h4 { font-size: 0.95rem; }
+.lane-meds .meds-inter p { margin: 0; max-width: 76ch; }
+.lane-meds .meds-disclaimer {
+  border-left: 3px solid var(--hold-line, var(--line));
+  font-weight: 600;
+}
+.lane-meds .meds-extrabox { gap: var(--sp-2, 8px); max-width: 34rem; }
+.lane-meds .meds-extras { gap: var(--sp-1, 4px); flex-wrap: wrap; }
+.lane-meds .meds-check { min-height: 48px; }
+.lane-meds .meds-stage { font-weight: 600; }
+.lane-meds .meds-pair,
+.lane-meds .meds-nothing,
+.lane-meds .meds-unchecked,
+.lane-meds .meds-problems,
+.lane-meds .meds-consent,
+.lane-meds .meds-running { gap: var(--sp-2, 8px); }
+.lane-meds .meds-inter ul,
+.lane-meds .meds-inter ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 76ch;
+}
+.lane-meds .meds-sources { list-style: none; padding-left: 0; }
+.lane-meds .meds-source,
+.lane-meds .meds-statements li { overflow-wrap: anywhere; }
+.lane-meds .meds-source a { text-decoration: underline; text-underline-offset: 3px; }
+.lane-meds .meds-cites { white-space: nowrap; }
+.lane-meds .meds-excerpt { margin-top: 4px; }
+.lane-meds .meds-excerpt p {
+  border-left: 2px solid var(--line);
+  padding-left: var(--sp-2, 8px);
+  color: var(--muted);
+}
+
+.lane-meds .meds-editbox {
+  border-top: 1px solid var(--line);
+  padding: var(--sp-3, 12px) 16px 14px;
+}
+
+/* the medication a link from another card asked for */
+.lane-meds .meds-med.meds-linked { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 480px) {
+  .lane-meds .cluster { flex-wrap: wrap; }
+  .lane-meds .meds-dayfield { flex: 1 1 100%; }
+  .lane-meds .meds-dotlabel { display: none; } /* the 7 days fit on one line */
+  .lane-meds .meds-fields > .meds-field { flex: 1 1 100%; }
+}

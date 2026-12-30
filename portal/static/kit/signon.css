@@ -1,0 +1,347 @@
+/* BALM · first sign-on motion ("the grove"). Pairs with /static/shell/signon_motion.js
+ * (sign-in, invite, authenticator set-up, recovery codes) and /static/shell/welcome_opening.js
+ * (the opening before onboarding). Loads AFTER /static/kit/v4.css and /static/kit/balm.css.
+ *
+ * ERRATA E10: every selector here is .so-* (or scoped under .so-on / .so-welcome), so nothing
+ * v4.css owns is restated and no V4 token is redefined. Colours are V4 tokens; the two
+ * literals are the measured colours of the master artwork, the same pair balm-logo.css uses.
+ * The master image is never cropped, filtered, recoloured or covered once the page has
+ * settled: the "growth" is a forest-coloured sheet that slides off it and is then removed.
+ *
+ * Motion rules (ERRATA E12 motion system):
+ *  - an entrance is bounded: 16ms slots capped at slot 11, 220ms each = 396ms for the whole
+ *    form, the same bound as the home cards (--brand-card-enter);
+ *  - every keyframe animates transform and opacity only, so the compositor can run it;
+ *  - nothing here delays input: fields are in the page and focusable from the first frame;
+ *  - the secret itself (QR code, authenticator key, recovery codes) is never animated;
+ *  - reduced motion (the OS setting or data-motion="reduce") means NONE: a still, complete
+ *    page. A live change of the setting is handled here, with no listener to leak;
+ *  - [data-so-paused] (set while the tab is hidden) pauses everything.
+ * CSP style-src 'self': no inline style anywhere; per-item timing is by data-so-i / data-n. */
+
+:root { --so-ready: 1; } /* signon_motion.js reads this to know the sheet has been applied */
+
+.so-on, .so-field, .so-welcome {
+  --so-forest: #00190e; /* master pixel (0,0) */
+  --so-gold: #eddea3;   /* master oval highlight (496,60) */
+}
+
+/* ------------------------------------------------------------------ the stage */
+
+/* The page scrolls inside the stage (the body is overflow: hidden), so a screen taller
+ * than a phone can be reached by touch; auto margins centre the layout when it fits and
+ * fall back to the top when it does not, so nothing is cut off above the fold. */
+.so-on.login-wrap {
+  position: relative; z-index: 1;
+  height: 100dvh; min-height: 0;
+  place-items: start center;
+  background: transparent;
+  overscroll-behavior: contain;
+}
+.so-on > .balm-logo-layout { margin-block: auto; }
+
+/* returning sign-in shows the same full original artwork beside the form */
+@media (min-width: 761px) {
+  .so-on .balm-logo-layout.so-two { grid-template-columns: minmax(0, 480px) minmax(0, 416px); width: min(100%, 960px); }
+}
+/* on a phone the artwork is smaller, so the form stays on the first screen */
+@media (max-width: 760px) {
+  .so-on .balm-logo-hero.so-hero-m { width: min(68%, 248px); justify-self: center; }
+  .so-on .balm-logo-hero.so-hero-m .balm-logo-caption { padding: 8px 4px; font-size: 11px; letter-spacing: 0.08em; white-space: nowrap; }
+  .so-on .balm-logo-hero.so-hero-s { width: min(40%, 136px); justify-self: center; }
+  .so-on .balm-logo-hero.so-hero-s .balm-logo-caption { display: none; }
+  .so-on .balm-logo-layout { gap: 16px; }
+}
+
+/* ------------------------------------------------------------------ ambient field */
+
+.so-field { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
+.so-field > i { position: absolute; display: block; }
+
+/* two slow pools of light: gold from the canopy side, green from the roots side */
+.so-glow { width: 78vmax; height: 78vmax; border-radius: 50%; will-change: transform; }
+.so-glow-a {
+  left: -34vmax; top: -40vmax;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--resin-solid) 13%, transparent), transparent 72%);
+  animation: so-drift-a 44s ease-in-out infinite alternate;
+}
+.so-glow-b {
+  right: -30vmax; bottom: -38vmax;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--pass-solid) 13%, transparent), transparent 70%);
+  animation: so-drift-b 52s ease-in-out infinite alternate;
+}
+
+/* motes of light rise; leaves drift down */
+.so-mote {
+  border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, var(--resin-solid) 0 38%, transparent 72%);
+  will-change: transform, opacity;
+  animation: so-mote 20s linear infinite;
+}
+.so-leaf {
+  top: -6vh; opacity: 0; border-radius: 100% 0 100% 0;
+  background: linear-gradient(125deg, var(--resin-solid), var(--pass-line));
+  will-change: transform, opacity;
+  animation: so-leaf 30s linear infinite;
+}
+.so-mote[data-n="1"] { left: 2.2%; top: 69.4%; width: 3px; height: 3px; --so-dx: -26px; --so-a: 0.65; animation-duration: 24s; animation-delay: -4.7s; }
+.so-mote[data-n="2"] { left: 8.8%; top: 77%; width: 4px; height: 4px; --so-dx: 12px; --so-a: 0.72; animation-duration: 23s; animation-delay: -21.7s; }
+.so-mote[data-n="3"] { left: 11.8%; top: 88.2%; width: 4px; height: 4px; --so-dx: -22px; --so-a: 0.57; animation-duration: 19s; animation-delay: -17.8s; }
+.so-mote[data-n="4"] { left: 20.1%; top: 70.4%; width: 4px; height: 4px; --so-dx: -5px; --so-a: 0.76; animation-duration: 17s; animation-delay: -1.7s; }
+.so-mote[data-n="5"] { left: 27.2%; top: 48.5%; width: 4px; height: 4px; --so-dx: 5px; --so-a: 0.58; animation-duration: 23s; animation-delay: -18.8s; }
+.so-mote[data-n="6"] { left: 31.2%; top: 76.7%; width: 4px; height: 4px; --so-dx: -11px; --so-a: 0.74; animation-duration: 23s; animation-delay: -18.3s; }
+.so-mote[data-n="7"] { left: 37.4%; top: 57.5%; width: 3px; height: 3px; --so-dx: 4px; --so-a: 0.47; animation-duration: 23s; animation-delay: -6.7s; }
+.so-mote[data-n="8"] { left: 40.9%; top: 64.2%; width: 4px; height: 4px; --so-dx: -21px; --so-a: 0.65; animation-duration: 20s; animation-delay: -7.2s; }
+.so-mote[data-n="9"] { left: 47.9%; top: 90.5%; width: 6px; height: 6px; --so-dx: -27px; --so-a: 0.78; animation-duration: 24s; animation-delay: -1.7s; }
+.so-mote[data-n="10"] { left: 54.2%; top: 72.2%; width: 3px; height: 3px; --so-dx: 24px; --so-a: 0.44; animation-duration: 26s; animation-delay: -1.5s; }
+.so-mote[data-n="11"] { left: 59.7%; top: 58.9%; width: 4px; height: 4px; --so-dx: 27px; --so-a: 0.74; animation-duration: 16s; animation-delay: -0.8s; }
+.so-mote[data-n="12"] { left: 62.4%; top: 42.1%; width: 3px; height: 3px; --so-dx: -8px; --so-a: 0.54; animation-duration: 26s; animation-delay: -0.8s; }
+.so-mote[data-n="13"] { left: 69%; top: 85.3%; width: 4px; height: 4px; --so-dx: 10px; --so-a: 0.72; animation-duration: 20s; animation-delay: -18.6s; }
+.so-mote[data-n="14"] { left: 73.7%; top: 82.2%; width: 6px; height: 6px; --so-dx: 9px; --so-a: 0.68; animation-duration: 17s; animation-delay: -14.2s; }
+.so-mote[data-n="15"] { left: 82.1%; top: 82.1%; width: 3px; height: 3px; --so-dx: -27px; --so-a: 0.47; animation-duration: 25s; animation-delay: -0.8s; }
+.so-mote[data-n="16"] { left: 87.4%; top: 72.9%; width: 5px; height: 5px; --so-dx: -10px; --so-a: 0.8; animation-duration: 16s; animation-delay: -6.8s; }
+.so-mote[data-n="17"] { left: 92.8%; top: 59.9%; width: 4px; height: 4px; --so-dx: -24px; --so-a: 0.76; animation-duration: 16s; animation-delay: -12.5s; }
+.so-mote[data-n="18"] { left: 96.1%; top: 80.4%; width: 4px; height: 4px; --so-dx: 7px; --so-a: 0.79; animation-duration: 27s; animation-delay: -18.1s; }
+.so-leaf[data-n="1"] { left: 12.4%; width: 12px; height: 7px; --so-sway: -71px; animation-duration: 35s; animation-delay: -31s; }
+.so-leaf[data-n="2"] { left: 24.9%; width: 16px; height: 9px; --so-sway: 60px; animation-duration: 26s; animation-delay: -5.1s; }
+.so-leaf[data-n="3"] { left: 43.6%; width: 14px; height: 8px; --so-sway: -72px; animation-duration: 32s; animation-delay: -0.7s; }
+.so-leaf[data-n="4"] { left: 57.7%; width: 16px; height: 9px; --so-sway: -36px; animation-duration: 32s; animation-delay: -28.6s; }
+.so-leaf[data-n="5"] { left: 75.5%; width: 16px; height: 9px; --so-sway: 62px; animation-duration: 28s; animation-delay: -24.6s; }
+.so-leaf[data-n="6"] { left: 94.9%; width: 12px; height: 7px; --so-sway: -68px; animation-duration: 30s; animation-delay: -28.9s; }
+/* a phone carries half of them */
+@media (max-width: 760px) {
+  .so-field > .so-thin { display: none; }
+  .so-glow { width: 96vmax; height: 96vmax; }
+}
+
+/* ------------------------------------------------------------------ the tree grows */
+
+.so-on .so-hero, .so-welcome .so-w-art { position: relative; }
+/* the two gold hairlines are drawn by pseudo-elements so they can grow from the centre */
+.so-on .so-hero { border-block-color: transparent; }
+.so-on .so-hero::before, .so-on .so-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--so-gold); transform-origin: 50% 50%;
+}
+.so-on .so-hero::before { top: -1px; }
+.so-on .so-hero::after { bottom: -1px; }
+.so-on .so-hero.so-grow::before, .so-on .so-hero.so-grow::after { animation: so-line 900ms var(--ease) 1400ms backwards; }
+.so-on .so-hero.so-grow .balm-logo-caption { animation: so-rise 420ms var(--ease-out) 1800ms backwards; }
+
+/* A sheet in the artwork's own background colour covers the square, then slides up and
+ * away with a soft lower edge: wording, roots, the DNA trunk, then the canopy. The sheet
+ * sits still (covering) until the picture has loaded and .so-grow is set. */
+.so-veil { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1; overflow: hidden; pointer-events: none; }
+.so-veil > i {
+  position: absolute; left: 0; right: 0; top: 0; height: 120%;
+  background: linear-gradient(to bottom, var(--so-forest) 0 83.4%, transparent 100%);
+  will-change: transform;
+}
+.so-grow > .so-veil > i { animation: so-unveil 2100ms cubic-bezier(0.42, 0, 0.36, 1) 60ms both; }
+
+/* ------------------------------------------------------------------ the form arrives */
+
+.so-on .so-rise { animation: so-rise var(--brand-card-enter) var(--ease-out) backwards; }
+.so-on[data-so-travel="forward"] .so-slide { animation: so-slide-f var(--brand-card-enter) var(--ease-out) backwards; }
+.so-on[data-so-travel="back"] .so-slide { animation: so-slide-b var(--brand-card-enter) var(--ease-out) backwards; }
+/* a row someone can type in or press is never invisible: it starts dimmed, not absent */
+.so-on .so-live { --so-from: 0.55; }
+.so-on [data-so-i="1"] { animation-delay: 16ms; }
+.so-on [data-so-i="2"] { animation-delay: 32ms; }
+.so-on [data-so-i="3"] { animation-delay: 48ms; }
+.so-on [data-so-i="4"] { animation-delay: 64ms; }
+.so-on [data-so-i="5"] { animation-delay: 80ms; }
+.so-on [data-so-i="6"] { animation-delay: 96ms; }
+.so-on [data-so-i="7"] { animation-delay: 112ms; }
+.so-on [data-so-i="8"] { animation-delay: 128ms; }
+.so-on [data-so-i="9"] { animation-delay: 144ms; }
+.so-on [data-so-i="10"] { animation-delay: 160ms; }
+.so-on [data-so-i="11"] { animation-delay: 176ms; }
+
+/* "Your records, your keys, your proof." — each phrase takes its ink in turn */
+.so-on .so-ph { animation: so-ink 520ms var(--ease-out) backwards; }
+.so-on .so-ph[data-so-ph="1"] { animation-delay: 420ms; }
+.so-on .so-ph[data-so-ph="2"] { animation-delay: 640ms; }
+.so-on .so-ph[data-so-ph="3"] { animation-delay: 860ms; }
+
+/* focus: the V4 ring closes in on the field and its label takes the accent. The transition
+ * lives on the focused state only, so a field that is not focused never draws or fades a
+ * ring (login.js redraws the card, and a transition on the resting state would flash). */
+.so-on .field > label { transition: color 160ms var(--ease-out); }
+.so-on .field:focus-within > label { color: var(--resin-fg); }
+.so-on .input { outline-offset: 7px; }
+.so-on .input:focus-visible { outline-offset: 2px; transition: outline-offset 200ms var(--ease-out); }
+
+/* an error drops in, then shakes its head once */
+.so-on .form-error.so-error { animation: so-error 460ms var(--ease-out) both; }
+
+/* a password rule that is met shows a tick in the pass colour (not only a filled dot), and
+ * pops once at the moment it is met; when every rule is met, one pass of light crosses the
+ * button that is now worth pressing */
+.so-on .pw-rules li.ok::before { content: "\2713"; color: var(--pass-fg); font-weight: 700; }
+.so-on .pw-rules li::before { display: inline-block; width: 1em; text-align: center; }
+.so-on .pw-rules li.so-pop::before { animation: so-pop 340ms var(--ease-out) both; }
+.so-on .btn-primary.so-ready { position: relative; overflow: hidden; }
+.so-on .btn-primary.so-ready::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 40%;
+  background: linear-gradient(100deg, transparent, color-mix(in oklab, var(--brand-cream) 55%, transparent), transparent);
+  opacity: 0; animation: so-sheen 700ms var(--ease) 60ms 1 both;
+}
+
+/* while the server checks: a line runs along the foot of the button */
+.so-on .so-busy .btn-primary { position: relative; overflow: hidden; }
+.so-on .so-busy .btn-primary::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: var(--resin-on); opacity: 0.4; transform-origin: 0 50%;
+  animation: so-run 1100ms var(--ease) infinite;
+}
+
+/* ------------------------------------------------------------------ the steps */
+
+/* The ribbon sits beside the brand, pinned in the card's top-right corner. It takes no room
+ * in the card's flow, so it moves nothing: it may arrive on any draw, or a moment after the
+ * first one if the stylesheet was still on its way. */
+.so-on .login-card { position: relative; }
+.so-steps { position: absolute; top: var(--sp-8); right: var(--sp-8); height: 30px; list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 6px; font-size: 12.5px; line-height: 1.2; color: var(--muted); }
+.so-step { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.so-link { display: block; flex: none; position: relative; width: 22px; height: 2px; border-radius: 1px; overflow: hidden;
+  background: repeating-linear-gradient(to right, var(--line-strong) 0 2px, transparent 2px 5px); }
+.so-link > i { position: absolute; inset: 0; background: var(--resin-solid); transform: scaleX(0); transform-origin: 0 50%; }
+.so-step.is-done + .so-step > .so-link > i { transform: none; }
+.so-bead { position: relative; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+  border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--muted); }
+.so-step.is-cur .so-bead { border-color: var(--resin-line); background: var(--resin-tint); color: var(--resin-fg); }
+.so-step.is-done .so-bead { border-color: var(--resin-line); background: var(--resin-solid); color: var(--resin-on); }
+.so-check { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.so-step-t { white-space: nowrap; }
+.so-step.is-cur .so-step-t { color: var(--ink-strong); font-weight: 650; }
+/* a finished step settles: the bead lands, a ring leaves it, the line to the next one fills */
+.so-step.so-settle .so-bead { animation: so-bead 440ms var(--ease-out) both; }
+.so-step.so-settle .so-bead::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; border: 2px solid var(--resin-solid); opacity: 0; animation: so-ring 640ms var(--ease-out) 80ms both; }
+.so-step.so-settle + .so-step > .so-link > i { animation: so-fill 340ms var(--ease-out) 140ms backwards; }
+.so-step.so-arrive .so-bead { animation: so-pop 340ms var(--ease-out) 300ms backwards; }
+/* three steps do not fit with every name spelled out: the step the person is on keeps
+ * its name, the others keep their bead (the names stay in the page for a screen reader) */
+.so-steps[data-so-n="3"] .so-step:not(.is-cur) .so-step-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 480px) {
+  /* the card's padding is smaller on a phone; three beads leave no room for a name there */
+  .so-steps { top: var(--sp-6); right: var(--sp-6); }
+  .so-step:not(.is-cur) .so-step-t, .so-steps[data-so-n="3"] .so-step-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .so-link { width: 16px; }
+}
+
+/* signed in: the way on is being opened */
+.so-go { height: 3px; border-radius: 2px; overflow: hidden; background: var(--line-subtle); }
+.so-go > i { display: block; height: 100%; background: var(--resin-solid); transform-origin: 0 50%; animation: so-run 1100ms var(--ease) infinite; }
+
+/* ------------------------------------------------------------------ the welcome opening */
+
+.so-welcome {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(18px, 4vw, 44px);
+  padding: clamp(18px, 3.4vw, 36px);
+  background: var(--so-forest); color: var(--ink);
+  border-radius: var(--r-4); border: 1px solid color-mix(in oklab, var(--so-gold) 30%, transparent);
+}
+.so-welcome[hidden] { display: none; }
+/* the motes keep to the tree's side of the scene, never behind the words */
+.so-w-field { position: absolute; inset: 0 54% 0 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.so-w-field > i { position: absolute; display: block; }
+.so-w-art { margin: 0; min-width: 0; justify-self: center; width: min(100%, 400px); }
+.so-w-art img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.so-w-copy { min-width: 0; display: grid; gap: 14px; align-content: center; }
+.so-w-title { font-family: var(--font-doc); font-size: clamp(26px, 3.2vw, 34px); line-height: 1.12; font-weight: 650; letter-spacing: -0.005em; color: var(--ink-strong); overflow-wrap: anywhere; }
+.so-w-lede { font-family: var(--font-doc); font-size: 18px; line-height: 1.35; color: var(--so-gold); }
+.so-w-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.so-w-lines li { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 2px 12px; align-items: baseline; font-size: 15px; line-height: 1.45; }
+.so-w-lines li::before { content: ""; width: 8px; height: 8px; border-radius: 100% 0 100% 0; background: var(--resin-solid); align-self: center; grid-row: 1; }
+.so-w-lines b { grid-column: 2; font-weight: 650; color: var(--ink-strong); }
+.so-w-lines span { grid-column: 2; color: var(--muted); }
+.so-w-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 48px; margin-top: 4px; }
+.so-w-actions .btn { min-height: 44px; }
+/* while it plays the way out is "Skip intro"; once it has settled it is "Continue" */
+.so-welcome[data-so-w="playing"] .so-w-go { visibility: hidden; position: absolute; }
+.so-welcome[data-so-w="settled"] .so-w-skip { display: none; }
+.so-welcome[data-so-w="playing"] .so-w-title { animation: so-rise 420ms var(--ease-out) 240ms backwards; }
+.so-welcome[data-so-w="playing"] .so-w-lede .so-ph { animation: so-ink 520ms var(--ease-out) backwards; }
+.so-welcome[data-so-w="playing"] .so-w-lede .so-ph[data-so-ph="1"] { animation-delay: 700ms; }
+.so-welcome[data-so-w="playing"] .so-w-lede .so-ph[data-so-ph="2"] { animation-delay: 940ms; }
+.so-welcome[data-so-w="playing"] .so-w-lede .so-ph[data-so-ph="3"] { animation-delay: 1180ms; }
+.so-welcome[data-so-w="playing"] .so-w-lines li { animation: so-w-line 460ms var(--ease-out) backwards; }
+.so-welcome[data-so-w="playing"] .so-w-lines li[data-so-i="1"] { animation-delay: 1500ms; }
+.so-welcome[data-so-w="playing"] .so-w-lines li[data-so-i="2"] { animation-delay: 2050ms; }
+.so-welcome[data-so-w="playing"] .so-w-lines li[data-so-i="3"] { animation-delay: 2600ms; }
+.so-welcome[data-so-w="playing"] .so-w-skip { animation: so-ink 400ms var(--ease-out) 200ms backwards; }
+.so-welcome[data-so-w="settled"] .so-w-go.so-rise { animation: so-rise var(--brand-card-enter) var(--ease-out) backwards; }
+@media (max-width: 720px) {
+  .so-welcome { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .so-w-field { inset: 0 0 auto 0; height: 250px; }
+  .so-w-art { width: min(58%, 220px); }
+  .so-w-lede { font-size: 17px; }
+}
+
+/* ------------------------------------------------------------------ keyframes (transform + opacity only) */
+
+@keyframes so-rise { from { opacity: var(--so-from, 0); transform: translateY(var(--brand-card-rise)); } to { opacity: 1; transform: none; } }
+@keyframes so-slide-f { from { opacity: var(--so-from, 0); transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes so-slide-b { from { opacity: var(--so-from, 0); transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes so-ink { from { opacity: 0.32; } to { opacity: 1; } }
+@keyframes so-w-line { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@keyframes so-unveil { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+@keyframes so-line { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes so-fill { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes so-run { 0% { transform: scaleX(0); opacity: 0.45; } 70% { transform: scaleX(1); opacity: 0.45; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes so-error {
+  0% { opacity: 0; transform: translateY(-6px); }
+  38% { opacity: 1; transform: none; }
+  54% { transform: translateX(-4px); }
+  70% { transform: translateX(3px); }
+  86% { transform: translateX(-1.5px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes so-pop { 0% { opacity: 0.4; transform: scale(0.55); } 62% { opacity: 1; transform: scale(1.2); } 100% { opacity: 1; transform: none; } }
+@keyframes so-bead { 0% { transform: scale(0.72); } 58% { transform: scale(1.14); } 100% { transform: none; } }
+@keyframes so-ring { from { opacity: 0.6; transform: scale(1); } to { opacity: 0; transform: scale(2.1); } }
+@keyframes so-sheen { 0% { opacity: 0; transform: translateX(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateX(360%); } }
+@keyframes so-drift-a { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(9vmax, 6vmax, 0); } }
+@keyframes so-drift-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-8vmax, -5vmax, 0); } }
+@keyframes so-mote {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); }
+  14% { opacity: var(--so-a, 0.6); }
+  62% { opacity: var(--so-a, 0.6); }
+  100% { opacity: 0; transform: translate3d(var(--so-dx, 10px), -36vh, 0) scale(1); }
+}
+@keyframes so-leaf {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-20deg); }
+  7% { opacity: 0.5; }
+  50% { transform: translate3d(var(--so-sway, 40px), 56vh, 0) rotate(170deg); }
+  93% { opacity: 0.5; }
+  100% { opacity: 0; transform: translate3d(calc(var(--so-sway, 40px) * -0.35), 114vh, 0) rotate(330deg); }
+}
+
+/* ------------------------------------------------------------------ tab hidden: everything waits */
+
+[data-so-paused] .so-field *, [data-so-paused] .so-on *, [data-so-paused] .so-on *::before, [data-so-paused] .so-on *::after,
+[data-so-paused] .so-welcome, [data-so-paused] .so-welcome *, [data-so-paused] .so-welcome *::before, [data-so-paused] .so-welcome *::after {
+  animation-play-state: paused !important;
+}
+
+/* ------------------------------------------------------------------ reduced motion: a still, complete page */
+
+@media (prefers-reduced-motion: reduce) {
+  .so-field *, .so-on, .so-on *, .so-on *::before, .so-on *::after,
+  .so-welcome, .so-welcome *, .so-welcome *::before, .so-welcome *::after {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+  .so-mote, .so-leaf, .so-veil, .so-on .btn-primary.so-ready::after { display: none !important; }
+  .so-on .so-busy .btn-primary::after, .so-go > i { transform: none; opacity: 0.4; }
+}
+[data-motion="reduce"] .so-field *, [data-motion="reduce"] .so-on, [data-motion="reduce"] .so-on *,
+[data-motion="reduce"] .so-on *::before, [data-motion="reduce"] .so-on *::after,
+[data-motion="reduce"] .so-welcome, [data-motion="reduce"] .so-welcome *,
+[data-motion="reduce"] .so-welcome *::before, [data-motion="reduce"] .so-welcome *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+[data-motion="reduce"] .so-mote, [data-motion="reduce"] .so-leaf, [data-motion="reduce"] .so-veil,
+[data-motion="reduce"] .so-on .btn-primary.so-ready::after { display: none !important; }
+[data-motion="reduce"] .so-on .so-busy .btn-primary::after, [data-motion="reduce"] .so-go > i { transform: none; opacity: 0.4; }

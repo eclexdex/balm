@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="BALM V4 shell on the live spine. Nine guided steps, source-linked evidence and explicit sample mode. Synthetic subjects only.">
+<title>BALM · SYN shell studio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app/v4.css"><link rel="stylesheet" href="/app/shell.css"><link rel="stylesheet" href="/app/shell-append.css">
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the current step</a>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 6.5c4.2 5.2 6.3 8.8 6.3 12a6.3 6.3 0 0 1-12.6 0c0-3.2 2.1-6.8 6.3-12z" fill="currentColor"/></svg>
+      <span class="word">BALM</span>
+      <span class="case"><b>SYN shell demo</b> <span class="sep">·</span> <span class="cid">SYN-SHELL-001</span><span class="fict">synthetic or real</span></span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn ghost" id="btn-glance" aria-label="Case at a glance: Your story on one timeline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3-3 5 1 9-2s6-1 9-3"/><path d="M3 19c3-2 5 1 9-1.5s6-1 9-2.5" opacity=".55"/><circle cx="7" cy="8" r="1.6"/><circle cx="13" cy="6" r="1.6"/><circle cx="18" cy="4.5" r="1.6"/></svg><span class="lbl-md">Case at a glance</span></button>
+      <button type="button" class="btn ghost" id="btn-ask" aria-label="Ask about Your case"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-5 4v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>Ask</span></button>
+      <button type="button" class="btn ghost hide-sm" id="btn-sheet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg>Doctor sheet</button>
+      <button type="button" class="btn ghost icon" id="btn-theme" aria-label="Change theme"></button>
+      <button type="button" class="sim" id="btn-sim" aria-pressed="false" aria-label="Simulation mode. Open simulation settings."><span class="dot" aria-hidden="true"></span><span class="lbl">Simulation</span><span class="lbl-s">Sim</span></button>
+    </div>
+  </header>
+  <div class="stepbar" id="stepbar"><button type="button" id="stepbar-btn" aria-haspopup="dialog"></button></div>
+  <nav class="rail" id="rail" aria-label="Your path">
+    <div class="rail-head"><div><h2>Your path</h2><p>9 steps · go back anytime</p></div><button type="button" class="btn ghost icon sw-close" aria-label="Close the path"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <button type="button" class="glance-link" id="rail-glance"><span class="gl-i" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 15c3-3 5 1 9-2s6-1 9-3"/><path d="M3 19c3-2 5 1 9-1.5s6-1 9-2.5" opacity=".55"/><circle cx="7" cy="8" r="1.6"/><circle cx="13" cy="6" r="1.6"/><circle cx="18" cy="4.5" r="1.6"/></svg></span><span class="gl-t">Case at a glance</span><span class="gl-s">Your story on one timeline</span></button>
+    <ol class="path" id="path"></ol>
+    <div class="rail-foot">
+      <button type="button" class="btn quiet" id="rail-ask"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-5 4v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>Ask about Your case</button>
+      <button type="button" class="btn quiet" id="rail-sheet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg>Doctor sheet</button>
+    </div>
+  </nav>
+  <main class="stage" id="stage" tabindex="-1">
+    <div class="stage-scroll" id="stage-scroll"><div class="stage-inner" id="stage-inner"><div id="controller-mount" aria-live="polite"></div><section data-stage="1"><div class="eyebrow"><span class="num">Step 1 of 9</span></div><h1 class="stage-title">Add your records</h1><div class="guide"><div class="gav" aria-hidden="true">B</div><div class="gbody"><div class="gwho">BALM guide</div><p class="gtext">Register a made-up subject (synthetic) or yourself (real). Real cases run under the BALM covenant: local-model analysis only, with your real_self consent. Documents upload in step 1 after you consent.</p></div></div><div id="register-mount"></div></section><section data-stage="2" hidden><div class="eyebrow"><span class="num">Step 2 of 9</span></div><h1 class="stage-title">Approve the reading plan</h1><div class="guide"><div class="gav" aria-hidden="true">B</div><div class="gbody"><div class="gwho">BALM guide</div><p class="gtext">You choose what is allowed. Nothing is signed until you choose.</p></div></div><div id="consent-mount"></div></section><section data-stage="3" hidden><div class="eyebrow"><span class="num">Step 3 of 9</span></div><h1 class="stage-title">Agents read every record</h1><div class="guide"><div class="gav" aria-hidden="true">B</div><div class="gbody"><div class="gwho">BALM guide</div><p class="gtext">Tell us about the sample case. This interview stays on the local spine.</p></div></div><div id="interview-mount"></div></section><section data-stage="4" hidden><div class="eyebrow"><span class="num">Step 4 of 9</span></div><h1 class="stage-title">Check a few translations</h1><div class="guide"><div class="gav" aria-hidden="true">B</div><div class="gbody"><div class="gwho">BALM guide</div><p class="gtext">No translation has been returned yet. We will not invent one.</p></div></div><div id="translations-mount"></div></section><section data-stage="5" hidden><div class="eyebrow"><span class="num">Step 5 of 9</span></div><h1 class="stage-title">What the records show</h1><div class="guide"><div class="gav" aria-hidden="true">B</div><div class="gbody"><div class="gwho">BALM guide</div><p class="gtext">Each point leads back to a source. Gaps stay visible.</p></div></div><div id="timeline-mount"></div><div id="imaging-mount"></div></section><section data-stage="6" hidden><div class="eyebrow"><span class="num">Step 6 of 9</span></div><h1 class="stage-title">What studies say</h1><div class="guide"><div class="gav" aria-hidden="true">B</div><div class="gbody"><div class="gwho">BALM guide</div><p class="gtext">No cited research has been returned to this shell yet.</p></div></div><div id="research-mount"></div></section><section data-stage="7" hidden><div class="eyebrow"><span class="num">Step 7 of 9</span></div><h1 class="stage-title">How the pieces fit</h1><div class="guide"><div class="gav" aria-hidden="true">B</div><div class="gbody"><div class="gwho">BALM guide</div><p class="gtext">A short sheet to bring to a visit, with sources and open questions.</p></div></div><div id="doctor-mount"></div></section><section data-stage="8" hidden><div class="eyebrow"><span class="num">Step 8 of 9</span></div><h1 class="stage-title">Get ready for the doctor</h1><div class="guide"><div class="gav" aria-hidden="true">B</div><div class="gbody"><div class="gwho">BALM guide</div><p class="gtext">Review the visit sheet and name what is still missing.</p></div></div><div id="prepare-mount"></div></section><section data-stage="9" hidden><div class="eyebrow"><span class="num">Step 9 of 9</span></div><h1 class="stage-title">Keep watching</h1><div class="guide"><div class="gav" aria-hidden="true">B</div><div class="gbody"><div class="gwho">BALM guide</div><p class="gtext">Check the record trail. A verified hash is not a medical judgment.</p></div></div><div id="tamper-mount"></div></section></div></div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <button type="button" class="strip" id="strip"><span class="sd" aria-hidden="true"></span><span class="stx" id="strip-text"></span><span class="sc" id="strip-count"></span></button>
+    <div class="actionbar">
+      <button type="button" class="btn quiet" id="back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back</button>
+      <div class="hint" id="hint"></div>
+      <button type="button" class="btn primary" id="primary"></button>
+    </div>
+  </main>
+  <aside class="swarm" id="swarm" aria-label="Agents at work, and Ask about Your case">
+    <div class="sw-tabs">
+      <div class="tabs" role="tablist" aria-label="Side panel">
+        <button type="button" role="tab" id="tab-agents" aria-controls="pane-agents" aria-selected="true"><span class="live" id="sw-live" aria-hidden="true"></span><span>Agents at work</span><span class="tcount" id="tab-count"></span></button>
+        <button type="button" role="tab" id="tab-ask" aria-controls="pane-ask" aria-selected="false" tabindex="-1"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-5 4v-4H4z"/></svg><span>Ask about this case</span></button>
+      </div>
+      <button type="button" class="btn ghost icon sw-close" aria-label="Close the side panel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <section class="pane" id="pane-agents" role="tabpanel" aria-labelledby="tab-agents"><div class="sw-body" id="agents-mount"></div><div class="ezra"><button type="button" class="linkbtn" id="ezra-open">Open the record trail</button><button type="button" class="btn small quiet" id="ezra-verify">Verify</button></div></section>
+    <section class="pane ask-pane" id="pane-ask" role="tabpanel" aria-labelledby="tab-ask" hidden><div id="ask-mount" class="pane"></div></section>
+  </aside>
+</div>
+<div id="scrim" class="rail-scrim" hidden></div>
+<div id="layer"></div>
+<div id="layer-fx" aria-hidden="true"></div>
+<div class="sr-only" aria-live="polite" id="announce"></div>
+<script type="module" src="/src/main.js"></script></body></html>

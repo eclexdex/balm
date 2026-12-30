@@ -1,0 +1,161 @@
+/* BALM Timeline page styles — scoped under .lane-timeline (CONTRACT §7:
+ * lane CSS never restyles kit classes globally). Tokens come from balm.css. */
+
+.lane-timeline { display: flex; flex-direction: column; gap: var(--sp-6); }
+
+/* ---- toolbar: one labelled row of filters, chips, then the actions ---- */
+.lane-timeline .tl-toolbar { display: flex; flex-direction: column; gap: var(--sp-5); }
+.lane-timeline .tl-filters {
+  display: grid;
+  grid-template-columns: minmax(12rem, 2fr) repeat(3, minmax(9rem, 1fr));
+  gap: var(--sp-4) var(--sp-5);
+  align-items: end;
+}
+.lane-timeline .tl-field { min-width: 0; }
+.lane-timeline .tl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-4) var(--sp-5);
+}
+.lane-timeline .tl-f-jump { flex: 0 1 12rem; }
+.lane-timeline .tl-buttons { gap: var(--sp-3); }
+.lane-timeline .tl-count { margin: 0; font-size: var(--fs-md); min-height: 1.2em; }
+.lane-timeline .tl-count:empty { display: none; }
+@media (max-width: 760px) {
+  .lane-timeline .tl-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lane-timeline .tl-f-search { grid-column: 1 / -1; }
+}
+
+/* ---- card chips ---- */
+.lane-timeline .tl-cards { gap: var(--sp-3); }
+.lane-timeline .tl-cards[hidden] { display: none; }
+.lane-timeline .tl-cards-label { font-size: var(--fs-sm); }
+.lane-timeline .tl-chip { cursor: pointer; }
+.lane-timeline .tl-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.lane-timeline .tl-chip.on { border-color: var(--line-strong); background: var(--selected); }
+.lane-timeline .tl-chip.chip-imaging .dot { background: var(--resin-solid); }
+.lane-timeline .tl-chip.chip-labs .dot { background: var(--pass-solid); }
+.lane-timeline .tl-chip.chip-genomics .dot { background: var(--hold-fg); }
+.lane-timeline .tl-chip.chip-swarm .dot { background: var(--run-solid); }
+.lane-timeline .tl-chip.chip-timeline .dot { background: var(--focus); }
+.lane-timeline .tl-chip.chip-account .dot { background: var(--line-strong); }
+.lane-timeline .tl-chip.chip-anchor .dot { background: var(--nd-line); }
+
+/* ---- earlier / latest pairs (closed by default; hidden when there are none) ---- */
+.lane-timeline .tl-then-now { padding: var(--sp-5) var(--sp-6); }
+.lane-timeline .tl-then-now[hidden] { display: none; }
+.lane-timeline .tl-tn-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-3) var(--sp-4); }
+.lane-timeline .tl-tn-summary .chev { display: inline-block; }
+.lane-timeline .tl-tn-summary .muted { font-size: var(--fs-sm); }
+.lane-timeline .tl-tn-list { gap: var(--sp-5); margin-top: var(--sp-5); }
+.lane-timeline .tl-tn-pair {
+  display: grid;
+  grid-template-columns: minmax(7rem, auto) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-4) var(--sp-6);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line-subtle);
+}
+.lane-timeline .tl-tn-pair .chip { justify-self: start; }
+.lane-timeline .tl-tn-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-6); }
+.lane-timeline .tl-tn-then,
+.lane-timeline .tl-tn-now { display: grid; gap: 1px; font-size: var(--fs-md); text-decoration: none; color: inherit; min-width: 0; }
+.lane-timeline .tl-tn-title { text-decoration: underline; overflow-wrap: anywhere; }
+.lane-timeline .tl-tn-word,
+.lane-timeline .tl-tn-date { font-size: var(--fs-xs); }
+.lane-timeline .tl-tn-word { text-transform: uppercase; letter-spacing: 0.06em; font-weight: 650; }
+@media (max-width: 760px) {
+  .lane-timeline .tl-tn-pair { grid-template-columns: minmax(0, 1fr); }
+  .lane-timeline .tl-tn-sides { grid-template-columns: minmax(0, 1fr); }
+  .lane-timeline .tl-tn-compare { justify-self: start; }
+}
+
+/* ---- the vertical timeline ---- */
+.lane-timeline .tl-list { display: flex; flex-direction: column; gap: 0; outline: none; }
+.lane-timeline .tl-list:focus-visible { box-shadow: 0 0 0 2px var(--focus); border-radius: var(--r-2); }
+
+.lane-timeline .tl-month {
+  margin: var(--sp-8) 0 var(--sp-4);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  border-bottom: 1px solid var(--line-subtle);
+  padding-bottom: var(--sp-2);
+}
+.lane-timeline .tl-month:first-child { margin-top: 0; }
+.lane-timeline .tl-day { font-size: var(--fs-sm); font-weight: 650; margin: var(--sp-6) 0 var(--sp-3); }
+
+.lane-timeline .tl-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-4) var(--sp-4) calc(var(--sp-6) + 10px);
+  border-radius: var(--r-2);
+  border-left: 3px solid transparent;
+  cursor: pointer;
+}
+.lane-timeline .tl-row::before {
+  /* the spine: a dot per event on a vertical line */
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: calc(var(--sp-4) + 9px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
+  border: 2px solid var(--surface);
+}
+.lane-timeline .tl-row:hover { background: var(--hover); }
+.lane-timeline .tl-row.sel {
+  background: var(--selected);
+  border-left-color: var(--focus);
+}
+.lane-timeline .tl-row:focus-visible { box-shadow: 0 0 0 2px var(--focus); }
+
+.lane-timeline .tl-row .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.lane-timeline .tl-row .chip.chip-imaging .dot { background: var(--resin-solid); }
+.lane-timeline .tl-row .chip.chip-labs .dot { background: var(--pass-solid); }
+.lane-timeline .tl-row .chip.chip-genomics .dot { background: var(--hold-fg); }
+.lane-timeline .tl-row .chip.chip-swarm .dot { background: var(--run-solid); }
+.lane-timeline .tl-row .chip.chip-timeline .dot { background: var(--focus); }
+.lane-timeline .tl-row .chip.chip-account .dot { background: var(--line-strong); }
+.lane-timeline .tl-row .chip.chip-anchor .dot { background: var(--nd-line); }
+
+/* crowding fix: titles wrap into stacked lines instead of overflowing */
+.lane-timeline .tl-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.lane-timeline .tl-title { display: flex; flex-direction: column; gap: 1px; }
+.lane-timeline .tl-line {
+  display: block;
+  overflow-wrap: anywhere;      /* long unbroken analyte/accession names wrap */
+  line-height: 1.35;
+  font-size: var(--fs-md);
+}
+.lane-timeline .tl-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2) var(--sp-5); font-size: var(--fs-sm); }
+.lane-timeline .tl-time { font-variant-numeric: tabular-nums; }
+.lane-timeline .tl-open { color: inherit; }
+.lane-timeline .tl-row .chip { flex: none; max-width: 45%; white-space: normal; text-align: left; }
+
+/* density: compact tightens rows (layout math mirrors this in model.js) */
+.lane-timeline.density-compact .tl-row { padding-top: var(--sp-2); padding-bottom: var(--sp-2); gap: var(--sp-3); }
+.lane-timeline.density-compact .tl-line { font-size: var(--fs-sm); }
+
+/* ---- pager + misc ---- */
+.lane-timeline .tl-pager { display: flex; justify-content: center; padding: var(--sp-5) 0; }
+.lane-timeline .tl-pager:empty { display: none; }
+
+/* phone-first: chips wrap, rows keep the spine */
+@media (max-width: 480px) {
+  .lane-timeline .tl-buttons .btn { flex: 1 1 auto; }
+  .lane-timeline .tl-f-jump { flex: 1 1 100%; }
+  .lane-timeline .tl-row { flex-wrap: wrap; gap: var(--sp-3); }
+  .lane-timeline .tl-row .chip { max-width: 100%; }
+  .lane-timeline .tl-main { flex-basis: 100%; }
+  .lane-timeline .tl-row { padding-left: calc(var(--sp-5) + 10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lane-timeline * { transition: none !important; animation: none !important; }
+}

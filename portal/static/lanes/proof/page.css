@@ -1,0 +1,117 @@
+/* Proof page layout (E10: V4 brand via kit classes; this file only adds
+ * structural layout scoped under .lane-proof — no colors, fonts, radii,
+ * shadows or button restyling. v4.css owns the component look.) */
+
+.lane-proof .p-kvs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+}
+
+.lane-proof .p-kv {
+  min-width: 0;
+}
+
+.lane-proof .p-kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.lane-proof .p-seqs {
+  flex-wrap: wrap;
+}
+
+.lane-proof .p-proof {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 14rem;
+  overflow: auto;
+  margin: 0;
+}
+
+.lane-proof .p-records {
+  max-height: 26rem;
+  overflow: auto;
+}
+
+.lane-proof .p-rec {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.35rem 0;
+  cursor: pointer;
+}
+
+.lane-proof .p-rec .grow {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lane-proof .p-yearhead {
+  margin: 0.75rem 0 0.25rem;
+}
+
+/* ---- 2026-11-09 QA pass: plain intro per tab, labelled filters, a log
+ * table that reads on a phone, and padded cards (layout only) ---- */
+.lane-proof .p-intro { margin: 0; max-width: 78ch; }
+.lane-proof .p-subhead { font-size: 16px; margin: 0.5rem 0 0; }
+.lane-proof .p-card { padding: 14px 16px; }
+.lane-proof .p-card dl { margin: 0; }
+.lane-proof .p-proofcard:focus { outline: none; }
+.lane-proof .p-chip { white-space: normal; }
+.lane-proof .p-dev { margin: 0; }
+
+.lane-proof .p-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+  align-items: end;
+}
+.lane-proof .p-field { min-width: 0; }
+@media (max-width: 760px) {
+  .lane-proof .p-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.lane-proof .p-audit { font-size: 14px; }
+.lane-proof .p-audit .p-c-seq { white-space: nowrap; color: var(--muted); }
+.lane-proof .p-audit .p-c-when { white-space: nowrap; }
+.lane-proof .p-audit .p-c-what { overflow-wrap: anywhere; }
+/* phone: each entry becomes a two-line block (what + anchor state, then
+ * when, who and the entry number) instead of five squeezed columns */
+@media (max-width: 640px) {
+  .lane-proof .p-audit thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .lane-proof .p-audit,
+  .lane-proof .p-audit tbody { display: block; }
+  .lane-proof .p-audit tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "what anchor" "meta meta";
+    gap: 2px 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  .lane-proof .p-audit td { display: block; padding: 0; border: 0; }
+  .lane-proof .p-audit .p-c-what { grid-area: what; font-weight: 600; }
+  .lane-proof .p-audit .p-c-anchor { grid-area: anchor; text-align: right; }
+  .lane-proof .p-audit .p-c-when,
+  .lane-proof .p-audit .p-c-who,
+  .lane-proof .p-audit .p-c-seq { display: inline; color: var(--muted); font-size: 12.5px; white-space: normal; }
+  .lane-proof .p-audit .p-c-seq { grid-area: meta; }
+  .lane-proof .p-audit tr { grid-template-areas: "what anchor" "when when" "who seq"; }
+  .lane-proof .p-audit .p-c-when { grid-area: when; }
+  .lane-proof .p-audit .p-c-who { grid-area: who; }
+  .lane-proof .p-audit .p-c-seq { grid-area: seq; text-align: right; }
+}
+
+.lane-proof .p-auditopt { align-items: flex-start; }
+.lane-proof .p-records { border: 1px solid var(--line-subtle); border-radius: 8px; padding: 0 0.75rem; }
+.lane-proof .p-rec { flex-wrap: wrap; border-bottom: 1px solid var(--line-subtle); padding: 0.5rem 0; }
+.lane-proof .p-rec:last-child { border-bottom: 0; }
+.lane-proof .p-rec-name { flex: 1 1 12rem; }
+.lane-proof .p-rec-size { white-space: nowrap; font-size: 13px; }
+.lane-proof .p-progress { width: 100%; max-width: 420px; }
+.lane-proof .p-verifiers { border-top: 1px solid var(--line-subtle); padding-top: 0.75rem; }
+@media (max-width: 480px) {
+  .lane-proof .p-rec-hash { display: none; }
+}

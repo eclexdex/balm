@@ -1,0 +1,739 @@
+/* Records lane layout — scoped under .lane-records only (CONTRACT §7).
+ * E10: no colors, fonts, radii or button looks invented here; every visual
+ * comes from the V4 kit (v4.css + balm.css). Layout + spacing only. */
+.lane-records { gap: 14px; }
+
+.lane-records .rec-intro { max-width: 72ch; }
+
+.lane-records .tabs { flex-wrap: wrap; }
+
+/* list toolbar: search, filter chips and the download button on one line */
+.lane-records .rec-controls { align-items: flex-end; }
+.lane-records .rec-search { flex: 1 1 14rem; max-width: 22rem; }
+.lane-records .rec-flabel { font-size: 13px; font-weight: 650; }
+.lane-records .rec-export { margin-left: auto; }
+
+.lane-records .rec-item { gap: 6px; }
+.lane-records .rec-row { text-align: left; cursor: pointer; width: 100%; }
+.lane-records .rec-rowmain { gap: 4px; }
+.lane-records .rec-row strong { overflow-wrap: anywhere; }
+.lane-records .rec-prov { overflow-wrap: anywhere; }
+
+.lane-records .rec-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 8px 20px;
+  margin: 0;
+}
+.lane-records .rec-fact { display: flex; flex-direction: column; gap: 2px; }
+.lane-records .rec-fact dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.lane-records .rec-detailacts { align-items: flex-end; }
+
+/* forms: fields sit side by side when there is room, stack when not */
+.lane-records .rec-form { max-width: 46rem; }
+.lane-records .rec-fields { align-items: flex-start; }
+.lane-records .rec-fields > .field { flex: 0 1 14rem; }
+.lane-records .rec-fields > .rec-grow { flex: 1 1 16rem; }
+
+.lane-records details > summary {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  width: fit-content;
+}
+.lane-records details > summary::before { content: "+ "; }
+.lane-records details[open] > summary::before { content: "\2212  "; }
+.lane-records details[open] { display: flex; flex-direction: column; gap: 8px; }
+
+.lane-records .rec-filerow > .input { flex: 1 1 16rem; max-width: 28rem; }
+.lane-records .rec-note:empty { display: none; }
+
+.lane-records .rec-doc { padding: 12px 14px; gap: 8px; }
+.lane-records .rec-docname { overflow-wrap: anywhere; }
+.lane-records .rec-hash { overflow-wrap: anywhere; }
+.lane-records .rec-emptyacts { justify-content: center; }
+
+.lane-records .chip-on { outline: 2px solid currentColor; outline-offset: 1px; }
+
+/* adding documents: the drop zone, one row per file, what was understood */
+.lane-records .rec-drop {
+  align-items: center;
+  text-align: center;
+  padding: 22px 16px;
+  border-style: dashed;
+  border-width: 2px;
+  gap: 10px;
+}
+.lane-records .rec-drop-on { outline: 3px solid currentColor; outline-offset: 2px; }
+.lane-records .rec-droptext { font-size: 17px; font-weight: 650; margin: 0; }
+.lane-records .rec-pick { align-items: center; width: 100%; max-width: 30rem; }
+.lane-records .rec-pick > .input { width: 100%; }
+.lane-records .rec-intakerow { padding: 10px 14px; gap: 6px; }
+.lane-records .rec-progress { width: 100%; height: 10px; }
+.lane-records .rec-stage { margin: 0; overflow-wrap: anywhere; }
+.lane-records .rec-uploadintro,
+.lane-records .rec-importnote { max-width: 72ch; }
+
+/* the confirm queue: an entry, the words it came from, what to do with it */
+.lane-records .rec-checkintro { max-width: 72ch; }
+.lane-records .rec-group { gap: 10px; }
+.lane-records .rec-grouphead { align-items: baseline; }
+.lane-records .rec-grouphead h2 { margin: 0; overflow-wrap: anywhere; }
+.lane-records .rec-entry { padding: 12px 14px; gap: 8px; }
+.lane-records .rec-entryname { overflow-wrap: anywhere; }
+.lane-records .rec-quote { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.lane-records .rec-foundby { margin: 0; }
+.lane-records .rec-entryform { max-width: none; }
+
+/* documents: what each is, search inside them, the text beside the original */
+.lane-records .rec-doclabel { font-weight: 650; overflow-wrap: anywhere; }
+.lane-records .rec-read,
+.lane-records .rec-readhow,
+.lane-records .rec-readnote,
+.lane-records .rec-textstate,
+.lane-records .rec-textnote { margin: 0; overflow-wrap: anywhere; }
+.lane-records .rec-docsearch { align-items: flex-end; }
+.lane-records .rec-hit { padding: 10px 14px; gap: 6px; }
+.lane-records .rec-snippet { margin: 0; overflow-wrap: anywhere; }
+.lane-records .rec-searchline { margin: 0; font-weight: 650; }
+.lane-records .rec-viewer { gap: 10px; padding: 12px; }
+.lane-records .rec-pager { align-items: center; }
+.lane-records .rec-sidebyside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.lane-records .rec-side { min-width: 0; gap: 6px; }
+.lane-records .rec-side h3 { margin: 0; }
+.lane-records .rec-text {
+  margin: 0;
+  max-height: 70vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lane-records .rec-original { max-width: 100%; height: auto; display: block; }
+
+@media (max-width: 860px) {
+  .lane-records .rec-sidebyside { grid-template-columns: minmax(0, 1fr); }
+  .lane-records .rec-text { max-height: 50vh; }
+}
+
+@media (max-width: 480px) {
+  .lane-records .rec-export { margin-left: 0; }
+  .lane-records .rec-search { max-width: none; }
+  .lane-records .rec-fields > .field { flex: 1 1 100%; }
+  .lane-records .rec-entryacts > .btn,
+  .lane-records .rec-docsearch > .btn { flex: 1 1 100%; }
+  .lane-records .rec-drop { padding: 16px 10px; }
+}
+
+/* Atlas */
+/* Atlas | a private reading room. All styles are contained within the Records lane. */
+.lane-records .ax-root {container-type:inline-size;min-width:0;color:var(--ink);font:15px/1.48 var(--font-ui);overflow-wrap:anywhere;--ax-rule:1px solid var(--line);--ax-quiet:color-mix(in srgb,var(--resin-tint) 42%,var(--surface))}
+.lane-records .ax-root * {min-width:0;box-sizing:border-box}
+.lane-records .ax-root [hidden] {display:none!important}
+.lane-records .ax-root h1,.lane-records .ax-root h2,.lane-records .ax-root h3,.lane-records .ax-root p {margin:0}
+.lane-records .ax-root h1,.lane-records .ax-root h2,.lane-records .ax-root h3 {font:580 26px/1.15 var(--font-doc);letter-spacing:-.025em;color:var(--ink-strong)}
+.lane-records .ax-root h1 {font-size:36px}
+.lane-records .ax-root h3 {font-size:21px}
+.lane-records .ax-root button,.lane-records .ax-root a,.lane-records .ax-root select,.lane-records .ax-root input:not([type=checkbox]) {cursor:pointer;min-height:44px;max-width:100%;font-family:var(--font-ui)}
+.lane-records .ax-root button:disabled {cursor:wait;opacity:.65}
+.lane-records .ax-root :focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+.lane-records .ax-root .ax-hint {font-size:14px;color:var(--muted);line-height:1.5}
+.lane-records .ax-cap {display:block;color:var(--resin-fg);font:700 11.5px/1.45 var(--font-ui);text-transform:uppercase;letter-spacing:.1em}
+.lane-records .ax-mast,.lane-records .ax-brand,.lane-records .ax-actions,.lane-records .ax-toolbar,.lane-records .ax-strip,.lane-records .ax-chips,.lane-records .ax-dialoghead,.lane-records .ax-pintabs,.lane-records .ax-modes {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lane-records .ax-mast,.lane-records .ax-dialoghead,.lane-records .ax-strip {justify-content:space-between}
+.lane-records .ax-mast {padding:6px 0 18px;gap:16px}
+.lane-records .ax-brand {gap:12px;color:var(--resin-fg)}
+.lane-records .ax-brand svg {width:48px;height:48px}
+.lane-records .ax-actions {gap:6px}
+.lane-records .ax-btn,.lane-records .ax-primary,.lane-records .ax-mode,.lane-records .ax-chip,.lane-records .ax-browse,.lane-records .ax-shelf,.lane-records .ax-jump,.lane-records .ax-sub,.lane-records .ax-cross {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;padding:9px 13px;background:var(--surface);color:var(--ink);border:var(--ax-rule);border-radius:var(--r-3);text-align:left;text-decoration:none;font:580 14px/1.25 var(--font-ui);overflow-wrap:anywhere}
+.lane-records .ax-root .ax-primary {background:var(--resin-solid);color:var(--resin-on);border-color:transparent}
+.lane-records .ax-btn:hover,.lane-records .ax-mode:hover,.lane-records .ax-shelf:hover,.lane-records .ax-record:hover,.lane-records .ax-sub:hover,.lane-records .ax-jump:hover,.lane-records .ax-chip:hover {background:var(--hover);border-color:var(--resin-fg)}
+.lane-records .ax-root .ax-sub,.lane-records .ax-root .ax-jump,.lane-records .ax-root .ax-cross {padding:7px 9px;background:transparent;color:var(--resin-fg);border:0}
+.lane-records .ax-root .ax-sub:hover,.lane-records .ax-root .ax-jump:hover {text-decoration:underline}
+.lane-records .ax-root .ax-cross {width:44px;flex:0 0 44px;font-size:20px}
+.lane-records .ax-field {width:100%;padding:10px 12px;border:1px solid var(--line-strong);border-radius:var(--r-3);background:var(--surface);font:400 16px/1.42 var(--font-ui);color:var(--ink);resize:vertical;cursor:text}
+.lane-records .ax-toolbar {padding:10px 12px;background:var(--sunken);border:var(--ax-rule);border-radius:var(--r-4)}
+.lane-records .ax-toolbar .ax-field {flex:1 0 230px;width:100%}
+.lane-records .ax-modes {border-bottom:var(--ax-rule);padding:10px 0;gap:3px}
+.lane-records .ax-root .ax-mode {border-radius:var(--r-pill);border-color:transparent;background:transparent}
+.lane-records .ax-root .ax-mode[aria-pressed=true],.lane-records .ax-root .ax-btn[aria-pressed=true],.lane-records .ax-root .ax-chip[aria-pressed=true],.lane-records .ax-root .ax-shelf[aria-pressed=true] {color:var(--resin-fg);background:var(--resin-tint);border-color:currentColor}
+.lane-records .ax-status:not(:empty),.lane-records .ax-notice:not(:empty) {padding:10px 14px;background:var(--ax-quiet);border-bottom:var(--ax-rule)}
+.lane-records .ax-stage {display:grid;grid-template-columns:minmax(168px,18%) minmax(0,1fr) minmax(235px,25%);align-items:start;gap:18px;padding-top:12px}
+.lane-records .ax-central {display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.lane-records .ax-side {border-right:var(--ax-rule);padding-right:12px;max-height:72dvh;overflow:auto;scrollbar-width:thin}
+.lane-records .ax-root .ax-side>.ax-cap {margin:18px 9px 7px}
+.lane-records .ax-root .ax-side>.ax-cap:first-child {margin-top:10px}
+.lane-records .ax-side .ax-shelf {width:100%;background:transparent;justify-content:space-between;padding:7px 9px;border:1px solid transparent;font-weight:510;line-height:1.4}
+.lane-records .ax-shelf small {font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.lane-records .ax-saved {display:flex;align-items:center}
+.lane-records .ax-strip .ax-browse {display:none}
+.lane-records .ax-rows,.lane-records .ax-inspector {max-height:67dvh;overflow:auto;scrollbar-width:thin;scroll-padding:6px}
+.lane-records .ax-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;max-height:67dvh;overflow:auto;padding:4px}
+.lane-records .ax-record {display:flex;align-items:center;gap:12px;width:100%;padding:14px 10px;background:var(--surface);color:var(--ink);border:0;border-bottom:var(--ax-rule);text-align:left;font:500 15px/1.38 var(--font-ui);overflow-wrap:anywhere}
+.lane-records .ax-rows {padding:4px}
+.lane-records .ax-record[aria-pressed=true] {background:var(--ax-quiet);box-shadow:inset 3px 0 0 var(--resin-fg)}
+.lane-records .ax-record .ax-sign {flex:0 0 32px;height:40px;display:grid;place-items:center;font:24px var(--font-doc);background:var(--resin-tint);color:var(--resin-fg);border-radius:3px 10px 3px 3px}
+.lane-records .ax-record[data-kind=Labs] .ax-sign {background:var(--sunken);color:var(--run-fg)}
+.lane-records .ax-record[data-kind=Visits] .ax-sign {background:var(--raised);color:var(--pass-fg)}
+.lane-records .ax-caption {flex:1;display:grid;gap:4px}
+.lane-records .ax-caption b {font-weight:620}
+.lane-records .ax-caption small,.lane-records .ax-record time {font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lane-records .ax-cards .ax-record {display:grid;align-content:start;border:var(--ax-rule);border-radius:var(--r-3);padding:16px}
+.lane-records .ax-cards .ax-caption b {font:600 21px/1.24 var(--font-doc)}
+.lane-records .ax-inspector {border-radius:var(--r-4);background:var(--raised);padding:18px;border:var(--ax-rule);display:grid;gap:14px;max-height:74dvh}
+.lane-records .ax-inspector .ax-chip,.lane-records .ax-side .ax-chip,.lane-records .ax-pintabs .ax-chip {padding:6px 9px;border-radius:var(--r-3);font-size:13px}
+.lane-records .ax-prose {border-block:var(--ax-rule);padding-block:14px;font:440 17px/1.55 var(--font-doc);white-space:pre-wrap}
+.lane-records .ax-prose strong {display:block;margin-bottom:5px}
+.lane-records .ax-edge {border-top:var(--ax-rule);padding-top:10px}
+.lane-records .ax-edge .ax-jump {padding:0;text-align:left;justify-content:start}
+.lane-records .ax-review,.lane-records .ax-recommend {padding:12px;background:var(--ax-quiet);border-left:3px solid var(--resin-fg);display:grid;gap:6px}
+.lane-records .ax-empty {padding:36px 14px;display:grid;gap:15px;justify-items:start}
+.lane-records .ax-dialog {width:min(560px,96vw);max-width:96vw;max-height:90dvh;padding:0;color:var(--ink);background:var(--surface);border:var(--ax-rule);border-radius:var(--r-4);overflow:auto;overscroll-behavior:contain}
+.lane-records .ax-dialog::backdrop {background:var(--scrim)}
+.lane-records .ax-dialog.ax-wide {width:min(1050px,96vw)}
+.lane-records .ax-dialoghead {position:sticky;top:0;padding:14px 20px;border-bottom:var(--ax-rule);background:var(--raised);z-index:2}
+.lane-records .ax-inner,.lane-records .ax-form,.lane-records .ax-label,.lane-records .ax-commands,.lane-records .ax-choices {display:grid;gap:12px}
+.lane-records .ax-inner {padding:18px 20px}
+.lane-records .ax-label {font:600 14px/1.45 var(--font-ui);gap:5px}
+.lane-records .ax-duo {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lane-records .ax-dialog .ax-error:not(:empty) {padding:12px 20px;color:var(--hold-fg);background:var(--hold-tint)}
+.lane-records .ax-choices,.lane-records .ax-commands {max-height:38dvh;overflow:auto;gap:2px}
+.lane-records .ax-check {display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.lane-records .ax-check input {height:20px;width:20px;flex:0 0 20px}
+.lane-records .ax-comparison {display:grid;align-content:start;gap:12px;padding:8px}
+@container (max-width:1050px){
+  .lane-records .ax-stage {grid-template-columns:minmax(0,1fr) minmax(240px,30%);position:relative}
+  .lane-records .ax-strip .ax-browse {display:inline-flex}
+  .lane-records .ax-side[data-open=false] {display:none}
+  .lane-records .ax-side[data-open=true] {grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border:var(--ax-rule);border-radius:var(--r-3);padding:9px;max-height:45dvh}
+}
+@container (max-width:780px){
+  .lane-records .ax-stage {grid-template-columns:minmax(0,1fr);gap:14px}
+  .lane-records .ax-inspector {max-height:none;overflow:visible}
+  .lane-records .ax-modes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .lane-records .ax-root .ax-mode {padding:6px 1px;font-size:13px}
+  .lane-records .ax-toolbar .ax-field {flex:1 0 100%}
+  .lane-records .ax-toolbar .ax-btn {flex:1;padding-inline:5px}
+  .lane-records .ax-side[data-open=true] {display:block}
+  .lane-records .ax-side .ax-shelf {padding:7px 12px}
+  .lane-records .ax-record {gap:8px;flex-wrap:wrap}
+  .lane-records .ax-record time {font-size:12px}
+  .lane-records .ax-mast {gap:10px;padding-bottom:10px}
+  .lane-records .ax-inner {padding:12px}
+  .lane-records .ax-duo {grid-template-columns:1fr}
+  .lane-records .ax-dialoghead {padding:10px 12px}
+}
+
+.lane-records .ax-net {color:var(--ink);font:14px/1.4 var(--font-ui);min-width:0;overflow-wrap:anywhere}
+.lane-records .ax-net-tabs {display:flex;gap:4px}
+.lane-records .ax-net-button {display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:5px;background:var(--raised);color:var(--ink-strong);font:inherit;text-align:left;cursor:pointer}
+.lane-records .ax-net-button[aria-pressed=true] {background:var(--resin-tint);border-color:var(--resin-solid)}
+.lane-records .ax-net-button:hover {border-color:var(--resin-fg)}
+.lane-records .ax-net-button:focus-visible,.lane-records .ax-net-node:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+.lane-records .ax-net-meta {margin:8px 0;color:var(--muted);font-size:13px}
+.lane-records .ax-net-spread {display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.lane-records .ax-net-plate {flex:1.4 1 290px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:7px}
+.lane-records .ax-net-map {display:block;width:100%;max-width:480px;margin:auto}
+.lane-records .ax-net-orbit {fill:none;stroke:var(--line);stroke-dasharray:2 5}
+.lane-records .ax-net-wire {fill:none;stroke-width:1.8;stroke-linecap:round}
+.lane-records .ax-net-recorded {stroke:var(--ink)}
+.lane-records .ax-net-proposed {stroke:var(--resin-fg);stroke-dasharray:7 5}
+.lane-records .ax-net-echo {stroke:var(--muted);stroke-dasharray:1 5}
+.lane-records .ax-net-dispute {stroke:var(--hold-fg);stroke-dasharray:7 3 1 3;stroke-width:2.2}
+.lane-records .ax-net-node {cursor:pointer}
+.lane-records .ax-net-disc {fill:var(--raised);stroke:currentColor;stroke-width:2.5}
+.lane-records .ax-net-node[aria-pressed=true] .ax-net-disc {fill:var(--resin-tint);stroke-width:4}
+.lane-records .ax-net-node:hover .ax-net-disc {stroke-width:4}
+.lane-records .ax-net-node text {fill:var(--ink-strong);font:700 15px var(--font-ui);pointer-events:none}
+.lane-records .ax-net-c0 {color:var(--resin-fg)}
+.lane-records .ax-net-c1 {color:var(--run-fg)}
+.lane-records .ax-net-c2 {color:var(--pass-fg)}
+.lane-records .ax-net-c3 {color:var(--hold-fg)}
+.lane-records .ax-net-c4 {color:var(--ink-strong)}
+.lane-records .ax-net-key {display:grid;flex:1 1 220px;min-width:0;gap:4px}
+.lane-records .ax-net-key .ax-net-button {padding:5px 8px;min-width:0}
+.lane-records .ax-net-letter {flex:none;width:24px;line-height:24px;text-align:center;border:2px solid currentColor;border-radius:50%}
+.lane-records .ax-net-name {min-width:0;font-family:var(--font-doc)}
+.lane-records .ax-net-category {display:block;color:var(--muted);font:12px/1.4 var(--font-ui)}
+.lane-records .ax-net-legend {display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lane-records .ax-net-sample {display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.lane-records .ax-net-heading {margin:12px 0 4px;font:600 17px var(--font-doc);color:var(--ink-strong)}
+.lane-records .ax-net-register {list-style:none;padding:0;margin:0}
+.lane-records .ax-net-entry {padding:9px 0;border-bottom:1px solid var(--line)}
+.lane-records .ax-net-pair {display:block;font-weight:600}
+.lane-records .ax-net-type {color:var(--resin-fg);font-size:13px}
+.lane-records .ax-net-reason {white-space:pre-wrap;margin-top:3px;font-family:var(--font-doc)}
+
+.lane-records .ax-sky {
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font: 0.875rem/1.4 var(--font-ui);
+}
+.lane-records .ax-sky-bar,
+.lane-records .ax-sky-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.lane-records .ax-sky-bar { justify-content: space-between; }
+.lane-records .ax-sky-select,
+.lane-records .ax-sky-tool {
+  min-height: 2.35rem;
+  max-width: 100%;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.25rem;
+  background: var(--raised);
+  color: var(--ink-strong);
+  font: inherit;
+  cursor: pointer;
+}
+.lane-records .ax-sky-tool { min-width: 2.35rem; }
+.lane-records .ax-sky-count,
+.lane-records .ax-sky-level,
+.lane-records .ax-sky-key,
+.lane-records .ax-sky-category {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.lane-records .ax-sky-level {
+  min-width: 3rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.lane-records .ax-sky-layout { display: grid; min-width: 0; }
+.lane-records .ax-sky-plate { min-width: 0; align-self: center; }
+.lane-records .ax-sky-chart {
+  display: block;
+  width: 100%;
+  background: var(--surface);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.lane-records .ax-sky-chart:active { cursor: grabbing; }
+.lane-records .ax-sky-orbit,
+.lane-records .ax-sky-grid,
+.lane-records .ax-sky-stem {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 0.8;
+}
+.lane-records .ax-sky-grid { opacity: 0.65; }
+.lane-records .ax-sky-stem { stroke-dasharray: 2 3; }
+.lane-records .ax-sky-district {
+  fill: var(--resin-tint);
+  fill-opacity: 0.55;
+  stroke: var(--resin-fg);
+  stroke-opacity: 0.6;
+  stroke-width: 1;
+}
+.lane-records .ax-sky-link,
+.lane-records .ax-sky-suggested {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  opacity: 0.65;
+}
+.lane-records .ax-sky-suggested {
+  stroke: var(--resin-fg);
+  stroke-dasharray: 5 4;
+}
+.lane-records .ax-sky-hit { cursor: pointer; }
+.lane-records .ax-sky-halo { fill: transparent; stroke: none; }
+.lane-records .ax-sky-disc {
+  fill: var(--raised);
+  stroke: var(--resin-fg);
+  stroke-width: 1.7;
+}
+.lane-records .ax-sky-digit {
+  fill: var(--ink-strong);
+  font: 600 17px var(--font-ui);
+  pointer-events: none;
+}
+.lane-records .ax-sky-active .ax-sky-disc,
+.lane-records .ax-sky-hit:hover .ax-sky-disc {
+  fill: var(--resin-tint);
+  stroke-width: 3;
+}
+.lane-records .ax-sky-active .ax-sky-halo {
+  stroke: var(--resin-solid);
+  stroke-width: 1.5;
+}
+.lane-records .ax-sky-hit:focus-visible .ax-sky-halo {
+  stroke: var(--focus);
+  stroke-width: 3;
+}
+.lane-records .ax-sky-key,
+.lane-records .ax-sky-empty {
+  margin: 0;
+  padding: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+.lane-records .ax-sky-directory {
+  min-width: 0;
+  max-height: 23rem;
+  overflow: auto;
+  border-top: 1px solid var(--line-strong);
+}
+.lane-records .ax-sky-entry {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.45rem;
+  text-align: left;
+  font: inherit;
+  color: var(--ink-strong);
+  background: var(--surface);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.lane-records .ax-sky-number {
+  color: var(--resin-fg);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.lane-records .ax-sky-caption {
+  overflow-wrap: anywhere;
+  font-family: var(--font-doc);
+}
+.lane-records .ax-sky-category {
+  display: block;
+  font-family: var(--font-ui);
+}
+.lane-records .ax-sky-entry[aria-current="true"],
+.lane-records .ax-sky-entry:hover,
+.lane-records .ax-sky-tool:hover { background: var(--resin-tint); }
+.lane-records .ax-sky-entry:focus-visible,
+.lane-records .ax-sky-tool:focus-visible,
+.lane-records .ax-sky-select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+@container (min-width: 610px) {
+  .lane-records .ax-sky-layout { grid-template-columns: 3fr 2fr; }
+  .lane-records .ax-sky-directory {
+    border-top: 0;
+    border-left: 1px solid var(--line-strong);
+    max-height: 48cqi;
+  }
+}
+
+.lane-records .ax-time-view {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  color: var(--ink);
+  background: var(--surface);
+  font: 14px/1.4 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.lane-records .ax-time-view button,
+.lane-records .ax-time-view select {
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--raised);
+  color: var(--ink-strong);
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.lane-records .ax-time-view button:disabled {
+  cursor: default;
+  color: var(--muted);
+  background: var(--sunken);
+}
+.lane-records .ax-time-view button:enabled:hover {
+  border-color: var(--resin-fg);
+}
+.lane-records .ax-time-view button[aria-pressed="true"],
+.lane-records .ax-time-view button[aria-current="true"] {
+  border-color: var(--resin-fg);
+  box-shadow: inset 0 0 0 1px var(--resin-fg);
+}
+.lane-records .ax-time-view :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.lane-records .ax-time-nav {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  gap: 6px;
+}
+.lane-records .ax-time-nav button { font-size: 21px; }
+.lane-records .ax-time-hint,
+.lane-records .ax-time-view small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.lane-records .ax-time-stage,
+.lane-records .ax-time-detail,
+.lane-records .ax-time-pairs,
+.lane-records .ax-time-list,
+.lane-records .ax-time-bars {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+.lane-records .ax-time-detail {
+  border-top: 1px solid var(--line-strong);
+  padding-top: 10px;
+}
+.lane-records .ax-time-detail strong {
+  font: 600 16px/1.4 var(--font-doc);
+  color: var(--ink-strong);
+}
+.lane-records .ax-time-list {
+  max-height: 320px;
+  overflow: auto;
+  padding: 4px;
+}
+.lane-records .ax-time-list button,
+.lane-records .ax-time-pairs button {
+  display: grid;
+  text-align: left;
+  gap: 2px;
+}
+.lane-records .ax-time-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+}
+.lane-records .ax-time-k0 { color: var(--resin-solid); }
+.lane-records .ax-time-k1 { color: var(--ink); }
+.lane-records .ax-time-k2 { color: var(--run-fg); }
+.lane-records .ax-time-k3 { color: var(--hold-fg); }
+.lane-records .ax-time-k4 { color: var(--pass-fg); }
+.lane-records .ax-time-k5 { color: var(--muted); }
+.lane-records .ax-time-bars button {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 7px;
+  text-align: right;
+}
+.lane-records .ax-time-bars svg {
+  width: 100%;
+  height: 15px;
+  background: var(--sunken);
+}
+.lane-records .ax-time-bars rect { fill: currentColor; }
+.lane-records .ax-time-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+.lane-records .ax-time-days > span { font-size: 12px; }
+.lane-records .ax-time-days button {
+  display: grid;
+  justify-items: center;
+  padding: 3px 0;
+  min-height: 44px;
+  font-size: 13px;
+}
+.lane-records .ax-time-days button[data-heat="1"] {
+  background: var(--resin-tint);
+}
+.lane-records .ax-time-days button[data-heat="2"] {
+  background: color-mix(in srgb, var(--resin-solid) 25%, var(--surface));
+}
+.lane-records .ax-time-days button[data-heat="3"] {
+  background: color-mix(in srgb, var(--resin-solid) 45%, var(--surface));
+}
+.lane-records .ax-time-days small { color: inherit; font-weight: 600; }
+.lane-records .ax-time-chord {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  align-items: center;
+  gap: 10px;
+}
+.lane-records .ax-time-wheel {
+  width: 100%;
+  max-width: 350px;
+  justify-self: center;
+}
+.lane-records .ax-time-ring { fill: none; stroke: var(--line-strong); }
+.lane-records .ax-time-arc {
+  fill: none;
+  stroke: var(--muted);
+  stroke-linecap: round;
+  cursor: pointer;
+  opacity: .65;
+}
+.lane-records .ax-time-arc:hover,
+.lane-records .ax-time-lit {
+  stroke: var(--resin-solid);
+  opacity: 1;
+}
+.lane-records .ax-time-node {
+  fill: var(--raised);
+  stroke: var(--resin-fg);
+}
+.lane-records .ax-time-wheel text {
+  fill: var(--ink-strong);
+  font: 600 14px var(--font-ui);
+  pointer-events: none;
+}
+
+.lane-records .ax-board {
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--ink);
+  font: 14px/1.45 var(--font-ui);
+}
+.lane-records .ax-board-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-block: 6px;
+}
+.lane-records .ax-board-bar strong { color: var(--ink-strong); }
+.lane-records .ax-board-bar select {
+  min-height: 38px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+}
+.lane-records .ax-board-bar > select { flex: 1 1 150px; }
+.lane-records .ax-board-guide {
+  margin: 5px 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.lane-records .ax-board-field {
+  padding: 39px 66px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background-color: var(--sunken);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.lane-records .ax-board-plot {
+  display: block;
+  overflow: visible;
+  user-select: none;
+}
+@container (min-width: 410px) {
+  .lane-records .ax-board-plot { max-height: 600px; }
+}
+.lane-records .ax-board-thread {
+  stroke: var(--resin-fg);
+  stroke-width: 1.6;
+}
+.lane-records .ax-board-guess {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+.lane-records .ax-board-pin { cursor: grab; touch-action: none; }
+.lane-records .ax-board-pin:active { cursor: grabbing; }
+.lane-records .ax-board-pin > rect {
+  fill: var(--raised);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  touch-action: none;
+}
+.lane-records .ax-board-pin[aria-pressed="true"] > rect {
+  fill: var(--resin-tint);
+  stroke: var(--resin-fg);
+  stroke-width: 2.5;
+}
+.lane-records .ax-board-pin circle { fill: var(--resin-solid); }
+.lane-records .ax-board-plot text {
+  fill: var(--ink-strong);
+  font: 15px var(--font-doc);
+  pointer-events: none;
+}
+.lane-records .ax-board-pin .ax-board-number {
+  fill: var(--resin-fg);
+  font: 600 13px var(--font-ui);
+}
+.lane-records .ax-board-add { cursor: pointer; }
+.lane-records .ax-board-add rect { fill: var(--resin-tint); }
+.lane-records .ax-board-add text {
+  fill: var(--resin-fg);
+  font: 22px var(--font-ui);
+}
+.lane-records .ax-board-pin:focus-visible > rect,
+.lane-records .ax-board-add:focus-visible > rect {
+  stroke: var(--focus);
+  stroke-width: 3;
+}
+.lane-records .ax-board-index { margin-top: 10px; }
+.lane-records .ax-board-index summary {
+  cursor: pointer;
+  color: var(--resin-fg);
+  padding-block: 6px;
+}
+.lane-records .ax-board-links {
+  padding-left: 24px;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+.lane-records .ax-board-links li {
+  padding-block: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Touch-size controls and readable ties, including in a narrow app shell. */
+.lane-records .ax-root .ax-central button,.lane-records .ax-root .ax-central select {min-width:44px;min-height:44px}
+.lane-records .ax-root .ax-time-nav {grid-template-columns:44px minmax(0,1fr) 44px}
+.lane-records .ax-root .ax-time-days {grid-template-columns:repeat(7,minmax(44px,1fr));overflow-x:auto;padding-bottom:5px}
+.lane-records .ax-root .ax-sky-link,.lane-records .ax-root .ax-sky-suggested {opacity:.88;stroke-width:2}
+.lane-records .ax-root .ax-sky-orbit,.lane-records .ax-root .ax-sky-grid {opacity:.37}
+.lane-records .ax-root .ax-sky-key,.lane-records .ax-root .ax-sky-category {font-size:14px}
+.lane-records .ax-root .ax-sky-digit {font-size:18px}
+.lane-records .ax-root .ax-sky-directory {max-height:360px;overflow:auto}
+.lane-records .ax-root .ax-dialog .ax-btn {min-width:44px}
+.lane-records .ax-root .ax-board-bar {flex-wrap:wrap}
+.lane-records .ax-root .ax-board-bar select {max-width:100%}
+.lane-records .ax-root .ax-board-plot {overflow:visible}
+@container (max-width:420px){
+ .lane-records .ax-root .ax-mast {gap:5px}
+ .lane-records .ax-root .ax-toolbar {padding:7px}
+ .lane-records .ax-root .ax-strip {gap:4px}
+ .lane-records .ax-root .ax-mode {min-height:44px}
+}
+
+/* Atlas search: keep relevance order and provenance separate. */
+.lane-records .as-head {display:grid;gap:6px;border-left:3px solid var(--resin-fg);padding:8px 14px;background:var(--ax-quiet)}
+.lane-records .as-caption {color:var(--resin-fg);font:650 12px/1.35 var(--font-ui);text-transform:uppercase;letter-spacing:.08em}
+.lane-records .as-coverage,.lane-records .as-seed {font:540 19px/1.28 var(--font-doc);color:var(--ink-strong)}
+.lane-records .as-status:not(:empty) {color:var(--resin-fg);font-weight:620}
+.lane-records .as-detail,.lane-records .as-info,.lane-records .as-line small {color:var(--muted);font:400 14px/1.46 var(--font-ui)}
+.lane-records .as-controls {display:flex;gap:8px;flex-wrap:wrap}
+.lane-records .as-hits {display:grid;gap:6px;max-height:40dvh;overflow:auto;padding:3px;scrollbar-width:thin}
+.lane-records .as-hits:empty,.lane-records .as-status:empty {display:none}
+.lane-records .as-hit {display:grid;grid-template-columns:29px minmax(0,1fr) 20px;gap:8px;text-align:left;align-items:center;min-height:52px;background:var(--surface);color:var(--ink);padding:11px 8px;border:1px solid var(--line);border-radius:var(--r-3);overflow-wrap:anywhere}
+.lane-records .as-hit:hover {border-color:var(--resin-fg);background:var(--ax-quiet)}
+.lane-records .as-line {display:grid;gap:3px;font:550 16px/1.3 var(--font-ui)}
+.lane-records .as-rank,.lane-records .as-jump {text-align:center;color:var(--resin-fg);font:600 18px var(--font-doc)}
+.lane-records .as-info summary {display:list-item;cursor:pointer;min-height:44px;padding-block:12px;color:var(--ink);font-weight:600}
+.lane-records .as-info .as-detail {margin-bottom:8px}
+.lane-records .as-map {display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;font-size:14px}

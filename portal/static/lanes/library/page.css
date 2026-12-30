@@ -1,0 +1,151 @@
+/* Library page styles — layout and rhythm ONLY, scoped under .lane-library.
+ * Colors, type families, buttons, cards, chips, callouts: inherited from the
+ * kit (V4 brand, ERRATA E10) through its tokens. Nothing here invents a
+ * color or restyles a kit class outside this lane.
+ * Read at 1440 px (the 1100 px wide lane frame) and at 390 px. Controls are
+ * 44 px tall everywhere (#view rule in alpha-polish.css). */
+
+.lane-library { gap: var(--sp-7); }
+.lane-library .lib-panel { gap: var(--sp-6); }
+.lane-library h2,
+.lane-library h3 { margin: 0; }
+
+/* ---------- top: what this is ---------- */
+.lane-library .lib-head { flex-direction: column; align-items: flex-start; gap: var(--sp-4); }
+.lane-library .lib-lead { max-width: 70ch; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.lane-library .lib-caution { max-width: 70ch; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.lane-library .lib-tabs { flex: none; border-bottom: 1px solid var(--line-subtle); }
+
+/* ---------- search box ---------- */
+.lane-library .lib-search { display: grid; gap: var(--sp-3); }
+.lane-library .lib-search-label { font-size: 15px; font-weight: 650; color: var(--ink-strong); }
+.lane-library .lib-search-row { display: flex; align-items: stretch; gap: var(--sp-4); }
+.lane-library .lib-search-row .lib-q { flex: 1 1 auto; min-width: 0; min-height: 48px; font-size: 16px; }
+.lane-library .lib-search-row .lib-go { flex: none; }
+.lane-library .lib-hint { margin: 0; font-size: 13px; line-height: 1.45; }
+.lane-library .lib-hint-bad { color: var(--fail-fg); font-weight: 600; }
+.lane-library .lib-options summary { width: fit-content; padding: 12px 0; cursor: pointer; font-size: 13.5px; line-height: 20px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.lane-library .lib-options summary::before { content: none; } /* this summary draws its marker after the words; the kit's default goes */
+.lane-library .lib-options summary::after { content: " ▾"; }
+.lane-library .lib-options[open] summary::after { content: " ▴"; }
+.lane-library .lib-options-row { display: grid; grid-template-columns: repeat(2, minmax(0, 15rem)); gap: var(--sp-5); padding-bottom: var(--sp-3); }
+
+.lane-library .lib-examples { display: grid; gap: var(--sp-3); }
+.lane-library .lib-examples-label { margin: 0; font-size: 13px; font-weight: 650; }
+
+/* ---------- results ---------- */
+.lane-library .lib-results-head { display: grid; gap: var(--sp-1); }
+.lane-library .lib-results-head:not(:has(:not(:empty))) { display: none; }
+.lane-library .lib-status { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink-strong); }
+.lane-library .lib-status:empty,
+.lane-library .lib-results-note:empty { display: none; }
+.lane-library .lib-results { gap: var(--sp-5); }
+.lane-library .lib-results-note { margin: 0; font-size: 13px; }
+.lane-library .lib-skel { min-height: 116px; }
+.lane-library .lib-error { gap: var(--sp-4); }
+
+.lane-library .lib-hit .card-body,
+.lane-library .lib-item .card-body { padding: 14px 18px 16px; gap: var(--sp-3); }
+.lane-library .lib-hit-head { font-size: inherit; line-height: inherit; }
+.lane-library .lib-hit-title {
+  display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none;
+  text-align: left; cursor: pointer; overflow-wrap: anywhere;
+  font-family: var(--font-doc); font-size: 18px; line-height: 1.3; font-weight: 650; color: var(--ink-strong);
+}
+.lane-library .lib-hit-title:hover:not([disabled]) { text-decoration: underline; text-underline-offset: 3px; }
+.lane-library .lib-hit-title[disabled] { cursor: default; }
+.lane-library .lib-meta { margin: 0; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.lane-library .lib-snippet { margin: 0; max-width: 80ch; font-size: 14.5px; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
+.lane-library .lib-actions { gap: var(--sp-4); padding-top: var(--sp-2); }
+
+/* ---------- how to use it / consent ---------- */
+.lane-library .lib-intro { display: grid; gap: var(--sp-6); padding: 18px 20px 20px; }
+.lane-library .lib-intro h2 { font-size: 16px; }
+.lane-library .lib-steps {
+  list-style: none; margin: 0; padding: 0; counter-reset: lib-step;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-8);
+}
+.lane-library .lib-steps li {
+  counter-increment: lib-step;
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-content: start;
+}
+.lane-library .lib-steps li::before {
+  content: counter(lib-step); grid-row: 1 / span 2;
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--line-strong); background: var(--raised);
+  font-size: 14px; font-weight: 650; color: var(--ink-strong);
+}
+.lane-library .lib-steps strong { grid-column: 2; font-size: 15px; line-height: 1.35; color: var(--ink-strong); }
+.lane-library .lib-steps span { grid-column: 2; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+.lane-library .lib-consent { display: grid; gap: var(--sp-4); padding: 16px 18px; }
+.lane-library .lib-consent h3 { font-size: 16px; }
+.lane-library .lib-consent p { max-width: 72ch; line-height: 1.5; }
+
+/* ---------- one paper ---------- */
+.lane-library .lib-paper { gap: var(--sp-6); }
+.lane-library .lib-paper-card .card-body { padding: 20px 22px 22px; gap: var(--sp-6); }
+.lane-library .lib-paper-title { font-family: var(--font-doc); font-size: 23px; line-height: 1.25; overflow-wrap: anywhere; }
+.lane-library .lib-topics { gap: var(--sp-3); }
+.lane-library .lib-topics-label { font-size: 13px; font-weight: 650; }
+.lane-library .lib-topics .chip { white-space: normal; }
+.lane-library .lib-summary { gap: var(--sp-4); }
+.lane-library .lib-summary h3,
+.lane-library .lib-citebox h3,
+.lane-library .lib-similar h3 { font-size: 15px; }
+.lane-library .lib-abstract { margin: 0; max-width: 80ch; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.lane-library .lib-citebox { gap: var(--sp-4); }
+.lane-library .lib-cite {
+  margin: 0; padding: 10px 12px; max-height: 16rem; overflow: auto;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: var(--ink);
+  background: var(--sunken); border: 1px solid var(--line-subtle); border-radius: var(--r-2);
+}
+.lane-library .lib-similar { gap: var(--sp-5); }
+
+/* ---------- your shelf ---------- */
+.lane-library .lib-shelf-head { display: grid; gap: var(--sp-1); }
+.lane-library .lib-shelf-head h2 { font-size: 18px; }
+.lane-library .lib-shelf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4) var(--sp-6); }
+.lane-library .lib-shelf-bar .lib-lq { flex: 1 1 16rem; width: auto; max-width: 28rem; }
+.lane-library .lib-exports { margin-left: auto; gap: var(--sp-4); font-size: 13.5px; }
+.lane-library .lib-tags { gap: var(--sp-3); }
+.lane-library .lib-tags .chip { cursor: pointer; }
+.lane-library .lib-tags .chip[aria-pressed="true"] { background: var(--selected); border-color: var(--line-strong); color: var(--ink-strong); }
+.lane-library .lib-items { gap: var(--sp-5); }
+.lane-library .lib-shelf-count { margin: 0; font-size: 13px; }
+.lane-library .lib-item-tags { gap: var(--sp-3); }
+
+.lane-library .lib-tagedit,
+.lane-library .lib-notesbox { margin-top: var(--sp-3); padding-top: var(--sp-5); border-top: 1px solid var(--line-subtle); gap: var(--sp-4); }
+.lane-library .lib-tagedit-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); }
+.lane-library .lib-tagedit-row .lib-taginput { flex: 1 1 14rem; width: auto; }
+.lane-library .lib-note { display: grid; gap: var(--sp-3); padding: 12px 14px; }
+.lane-library .lib-notebody p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+.lane-library .lib-note-meta { gap: var(--sp-3); font-size: 13px; }
+.lane-library .lib-note-meta .muted { margin-right: auto; }
+.lane-library .lib-noteform { gap: var(--sp-4); }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 760px) {
+  .lane-library .lib-steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .lane-library { gap: var(--sp-6); }
+  .lane-library .lib-lead { font-size: 15.5px; }
+  .lane-library .lib-search-row { flex-direction: column; }
+  .lane-library .lib-search-row .lib-go { width: 100%; }
+  .lane-library .lib-options-row { grid-template-columns: minmax(0, 1fr); }
+  .lane-library .lib-hit .card-body,
+  .lane-library .lib-item .card-body { padding: 12px 14px 14px; }
+  .lane-library .lib-hit-title { font-size: 17px; }
+  .lane-library .lib-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lane-library .lib-intro { padding: 14px 14px 16px; }
+  .lane-library .lib-consent { padding: 14px; }
+  .lane-library .lib-paper-card .card-body { padding: 16px 14px 18px; }
+  .lane-library .lib-paper-title { font-size: 20px; }
+  .lane-library .lib-shelf-bar .lib-lq { flex-basis: 100%; max-width: none; }
+  .lane-library .lib-exports { margin-left: 0; }
+  .lane-library .lib-tagedit-row .lib-taginput { flex-basis: 100%; }
+  .lane-library .lib-tagedit-row .btn { flex: 1 1 auto; }
+}

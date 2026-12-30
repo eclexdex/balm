@@ -1,0 +1,5 @@
+chrom	pos	ref	alt	rsid	gene	significance	hgvs_c	hgvs_p	review
+12	25245347	C	T	rs121913529	KRAS	Pathogenic	NM_033360.4:c.35G>A	NP_203524.1:p.Gly12Asp	reviewed by expert panel
+12	25245348	G	A		KRAS	Uncertain significance			single submitter
+12	25245350	C	T	rsSYN0009	KRAS	Likely pathogenic			criteria provided
+7	700000	A	G	rsSYN0001	SYNG1	Benign			no assertion

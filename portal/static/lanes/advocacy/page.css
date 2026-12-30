@@ -1,0 +1,134 @@
+/* Advocacy page layout — scoped under .lane-advocacy (E10: structure only;
+ * every color, font and button look comes from kit v4.css / balm.css). The
+ * one block outside that scope is the print block at the end: while a letter
+ * is being printed (body.adv-printing, set by this page for the duration of
+ * the print dialog) only the letter is on the paper, black on white as
+ * v4.css prints its own letter page. */
+
+.lane-advocacy .adv-intro,
+.lane-advocacy .adv-lede,
+.lane-advocacy .adv-note,
+.lane-advocacy .adv-law { max-width: 72ch; }
+.lane-advocacy .adv-start { max-width: 72ch; margin: 0; font-weight: 650; }
+.lane-advocacy .adv-law { margin: 0; }
+.lane-advocacy .adv-sub { margin: 0; }
+.lane-advocacy .field .help { margin: 0; }
+.lane-advocacy .adv-formerr,
+.lane-advocacy .adv-err { margin: 0; }
+.lane-advocacy .adv-overdue { font-weight: 650; }
+.lane-advocacy .adv-clock { margin: 0; }
+.lane-advocacy .adv-pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+
+/* a request in the list: who and the clock on the left, status on the right */
+.lane-advocacy .adv-req {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: start;
+  cursor: pointer;
+}
+.lane-advocacy .adv-req:focus { outline: 2px solid currentColor; outline-offset: 2px; }
+.lane-advocacy .adv-req-main { min-width: 0; gap: 0.2rem; }
+.lane-advocacy .adv-req-main span,
+.lane-advocacy .adv-req-main strong { overflow-wrap: anywhere; }
+.lane-advocacy .adv-closed > .stack { margin-top: 0.75rem; }
+
+/* one missing record: tick box, what and why, then status and actions */
+.lane-advocacy .adv-group-head h3 { margin: 0; overflow-wrap: anywhere; }
+.lane-advocacy .adv-gap {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.5rem 0.75rem;
+  align-items: start;
+}
+.lane-advocacy .adv-gap-plain { grid-template-columns: 1fr auto; }
+.lane-advocacy .adv-gap > input[type="checkbox"] { margin-top: 0.3rem; width: 1.1rem; height: 1.1rem; }
+.lane-advocacy .adv-gap-main { min-width: 0; gap: 0.15rem; }
+.lane-advocacy .adv-gap-main span,
+.lane-advocacy .adv-gap-main label,
+.lane-advocacy .adv-gap-main a { overflow-wrap: anywhere; }
+.lane-advocacy .adv-gap-what { font-weight: 650; }
+.lane-advocacy .adv-gap-side { justify-content: flex-end; }
+
+/* forms: two columns where there is room, one on a phone */
+.lane-advocacy .adv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.75rem 1rem;
+}
+.lane-advocacy .adv-remember { flex-wrap: nowrap; align-items: flex-start; }
+.lane-advocacy .adv-remember input { margin-top: 0.25rem; }
+.lane-advocacy .adv-noterow { align-items: flex-end; }
+.lane-advocacy .adv-noterow > .field { flex: 0 1 11rem; }
+.lane-advocacy .adv-noterow > .field:first-child { flex: 1 1 18rem; }
+
+/* the letter: wide enough to read as a page, in the type it will print in */
+.lane-advocacy .adv-letter-text {
+  width: 100%;
+  min-height: 28rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.lane-advocacy .adv-tofill { margin: 0; overflow-wrap: anywhere; }
+.lane-advocacy .adv-letter { align-items: flex-start; }
+
+.lane-advocacy .adv-kvs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+}
+.lane-advocacy .adv-kv { display: flex; flex-direction: column; gap: 0.15rem; margin: 0; }
+.lane-advocacy .adv-kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.lane-advocacy .adv-history { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.lane-advocacy .adv-history li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.75rem;
+}
+.lane-advocacy .adv-history li span { overflow-wrap: anywhere; }
+.lane-advocacy .adv-day { white-space: nowrap; }
+
+.lane-advocacy .adv-danger { justify-content: flex-end; }
+
+/* the copy of the letter that goes to the printer; never on screen */
+.lane-advocacy .adv-printout { display: none; }
+
+@media (max-width: 560px) {
+  .lane-advocacy .adv-req { grid-template-columns: 1fr; gap: 0.4rem; }
+  .lane-advocacy .adv-gap { grid-template-columns: auto 1fr; }
+  .lane-advocacy .adv-gap-plain { grid-template-columns: 1fr; }
+  .lane-advocacy .adv-gap-side { grid-column: 1 / -1; justify-content: flex-start; }
+  .lane-advocacy .adv-history li { grid-template-columns: 1fr; gap: 0.1rem; }
+  .lane-advocacy .adv-noterow > .field { flex: 1 1 100%; }
+  .lane-advocacy .adv-letter-text { font-size: 16px; min-height: 22rem; }
+}
+
+@media print {
+  /* everything but the letter leaves the paper: the shell by name, the rest of
+     this page as a block, and anything else by visibility */
+  body.adv-printing * { visibility: hidden; }
+  body.adv-printing .top,
+  body.adv-printing .rail,
+  body.adv-printing .rail-scrim,
+  body.adv-printing #session-slot,
+  body.adv-printing .lane-advocacy > :not(.adv-printout) { display: none !important; }
+  body.adv-printing .lane-advocacy .adv-printout {
+    visibility: visible;
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12pt;
+    line-height: 1.45;
+    color: #000;
+    background: #fff;
+  }
+}

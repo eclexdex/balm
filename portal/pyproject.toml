@@ -1,0 +1,33 @@
+[project]
+name = "balm"
+version = "0.1.0"
+description = "BALM personal medical-records platform (alpha)"
+requires-python = ">=3.12"
+dependencies = [
+    "bsv-sdk==2.4.0",
+    "httpx==0.28.1",
+    "starlette==1.10.0",
+    "uvicorn==0.54.0",
+    "python-multipart==0.0.33",
+    "cryptography==50.0.2",
+    "argon2-cffi==25.1.0",
+    "pydicom==3.0.2",
+    "numpy==2.5.4",
+    "Pillow==13.0.0",
+    "pypdfium2==5.15.0",
+    "qrcode==8.2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-socket>=0.7", "reportlab>=4"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["balm", "balm.*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

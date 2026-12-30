@@ -1,0 +1,84 @@
+/* Reconcile desk styles — layout and rhythm ONLY, scoped under
+ * .lane-ask-reconcile. Colors, type, buttons and cards come from the kit's
+ * own tokens (V4 brand, ERRATA E10); nothing here invents a color.
+ * Read at 1440 px (the 820 px lane frame) and at 390 px: every control keeps
+ * a >=44 px touch target and the pair stacks on narrow screens. */
+
+.lane-ask-reconcile { display: flex; flex-direction: column; gap: var(--sp-6); }
+.lane-ask-reconcile h2,
+.lane-ask-reconcile h3 { margin: 0; }
+.lane-ask-reconcile p { margin: 0; }
+
+.lane-ask-reconcile .rc-head { flex-direction: column; align-items: flex-start; gap: var(--sp-3); }
+.lane-ask-reconcile .rc-lead { max-width: 68ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+.lane-ask-reconcile .rc-list { display: flex; flex-direction: column; gap: var(--sp-5); }
+.lane-ask-reconcile .rc-empty { max-width: 68ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+.lane-ask-reconcile .rc-card {
+  display: flex; flex-direction: column; gap: var(--sp-4);
+  padding: 16px 18px; border: 1px solid var(--line-subtle, #d8d8d8); border-radius: 12px;
+  background: var(--raised, var(--surface));
+}
+.lane-ask-reconcile .rc-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.lane-ask-reconcile .rc-title { font-size: 15.5px; font-weight: 650; color: var(--ink-strong, #111); }
+.lane-ask-reconcile .rc-chip {
+  font-size: 12px; font-weight: 650; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--line-strong, #bbb); color: var(--muted, #555);
+}
+.lane-ask-reconcile .rc-chip-adjudicated,
+.lane-ask-reconcile .rc-chip-clarified { border-color: currentColor; color: var(--ok-fg, #1a7f37); }
+.lane-ask-reconcile .rc-chip-reopened { color: var(--warn-fg, #9a6700); }
+.lane-ask-reconcile .rc-chip-stale { color: var(--fail-fg, #b42318); }
+
+.lane-ask-reconcile .rc-quals { font-size: 13px; line-height: 1.45; color: var(--muted, #555); }
+
+.lane-ask-reconcile .rc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+@media (max-width: 560px) {
+  .lane-ask-reconcile .rc-pair { grid-template-columns: 1fr; }
+}
+.lane-ask-reconcile .rc-src {
+  display: flex; flex-direction: column; gap: var(--sp-2);
+  padding: 12px 14px; border-left: 3px solid var(--line-strong, #bbb); border-radius: 0 8px 8px 0;
+  background: var(--surface, #fafafa);
+}
+.lane-ask-reconcile .rc-src-top { display: flex; flex-wrap: wrap; gap: var(--sp-2); font-size: 12px; color: var(--muted, #555); }
+.lane-ask-reconcile .rc-side { font-weight: 650; color: var(--ink, #222); }
+.lane-ask-reconcile .rc-src-title { font-size: 14px; font-weight: 650; color: var(--ink-strong, #111); }
+.lane-ask-reconcile .rc-src-excerpt {
+  font-family: var(--font-doc, inherit); font-size: 13.5px; line-height: 1.5;
+  color: var(--ink, #222); overflow-wrap: anywhere;
+}
+.lane-ask-reconcile .rc-src-link {
+  align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center;
+  font-size: 13.5px; font-weight: 600; color: inherit;
+  text-decoration: underline; text-decoration-color: var(--line-strong, #bbb); text-underline-offset: 3px;
+}
+.lane-ask-reconcile .rc-src-link:hover { text-decoration-color: currentColor; }
+
+.lane-ask-reconcile .rc-note { font-size: 14px; line-height: 1.5; color: var(--ink, #222); }
+.lane-ask-reconcile .rc-decision { font-size: 13.5px; font-weight: 600; color: var(--ok-fg, #1a7f37); }
+.lane-ask-reconcile .rc-question {
+  font-size: 14px; line-height: 1.5; color: var(--ink, #222);
+  padding: 10px 12px; border: 1px dashed var(--line-strong, #bbb); border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.lane-ask-reconcile .rc-question[hidden] { display: none; }
+
+.lane-ask-reconcile .rc-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: flex-start; }
+.lane-ask-reconcile .rc-note-input {
+  flex: 1 1 100%; min-height: 64px; font-size: 14.5px; line-height: 1.45;
+  padding: 10px 12px; border: 1px solid var(--line-strong, #bbb); border-radius: 8px;
+  background: var(--raised, var(--surface)); color: var(--ink, #222); resize: vertical;
+}
+.lane-ask-reconcile .rc-btn {
+  min-height: 44px; min-width: 44px; padding: 8px 14px;
+  font-size: 13.5px; font-weight: 600; border-radius: 8px;
+  border: 1px solid var(--line-strong, #bbb); background: var(--raised, var(--surface)); color: var(--ink-strong, #111);
+  cursor: pointer;
+}
+.lane-ask-reconcile .rc-btn:hover { border-color: currentColor; }
+.lane-ask-reconcile .rc-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.lane-ask-reconcile .rc-compare { align-self: flex-start; }
+
+.lane-ask-reconcile .rc-status { font-size: 13.5px; line-height: 1.5; color: var(--muted, #555); min-height: 1.5em; }

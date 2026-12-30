@@ -1,0 +1,33 @@
+# balm-health.service — local liveness probe (journal-only, writes nothing).
+# Nothing here tells a person: a failed probe is in the journal and in
+# `systemctl --failed` only. README-DEPLOY.md ("When backups stop") has the
+# OnFailure= drop-in an operator adds once the host has a way to send.
+[Unit]
+Description=BALM health probe (portal answers, DB quick_check, disk headroom, backups not stopped)
+After=balm-portal.service
+
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=/etc/balm/balm.env
+ExecStart=/usr/local/lib/balm-ops/health-check.sh
+TimeoutStartSec=60
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+# Read-and-search only: the data directory is 0700 balm, so root with an empty
+# capability set could not see the database and the probe failed every run
+# ("database missing") from 2026-11-08 until this was added. The script opens
+# the database read-only; ProtectSystem=strict keeps the disk read-only.
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+SystemCallArchitectures=native

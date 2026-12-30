@@ -1,0 +1,79 @@
+/* BALM alpha private candidate: measured portal geometry and keyboard targets.
+ * Original tokens, artwork, motion and state semantics remain unchanged. */
+#view {
+  scrollbar-gutter: stable;
+  scroll-padding-block: 24px;
+}
+#view .page-head > .eyebrow { flex-basis: 100%; }
+#view .section > h2 .btn { margin-inline-start: auto; }
+#view .home-cards { gap: 16px; }
+#view .home-cards .tile { padding: 18px; gap: 12px; }
+#view .home-cards .tile > .cluster { row-gap: 8px; }
+#view .home-cards .tile h3 { flex: 1 1 12ch; min-width: 0; overflow-wrap: break-word; }
+#view .home-cards .rows .r {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 4px 12px;
+  line-height: 1.5;
+}
+#view .home-cards .rows .r > span { min-width: 0; overflow-wrap: break-word; }
+#view .home-cards .rows .r .value { overflow-wrap: anywhere; }
+#view .home-cards .tile-foot > span { min-width: 0; overflow-wrap: break-word; }
+#view .home-cards .tile-edit { padding-top: 4px; gap: 8px; }
+#view .home-cards .tile-edit .btn { min-width: 44px; min-height: 44px; }
+#view .home-cards .tile-link:focus-visible { outline-offset: -4px; }
+#view .home-cards > .empty, #view .home-cards > div { grid-column: 1 / -1; }
+#view .degraded { overflow-wrap: anywhere; }
+
+/* Tall catalogs remain keyboard-scrollable inside the viewport. */
+#topbar .menu-pop {
+  max-height: calc(100dvh - var(--top-h) - 20px);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+#topbar .menu-pop a, #topbar .menu-pop button { min-height: 44px; }
+#topbar .menu-pop :focus-visible { outline-offset: -3px; }
+
+/* Editing is ordinary document flow, never a catalog-sized sticky overlay. */
+#view .editbar {
+  position: static;
+  width: min(calc(100% - 32px), 740px);
+  margin: 0 auto 24px;
+  align-items: center;
+}
+#view .editbar details { flex: 1 1 100%; }
+#view .editbar summary { min-height: 44px; padding-block: 10px; cursor: pointer; }
+#view .editbar details > .stack {
+  max-height: min(46dvh, 22rem);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding-block: 6px;
+}
+#view .editbar .row > span { min-width: 0; overflow-wrap: anywhere; }
+#view .editbar .btn { min-height: 44px; }
+
+@media (max-width: 480px) {
+  #view .home-cards .rows .r { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  #view .home-cards .rows .r .value { text-align: start; }
+  #view .home-cards .tile { padding: 16px; }
+}
+
+/* Measured native controls, not the immutable V4 artwork or motion rules. */
+#topbar button,
+#view button,
+#view a.btn,
+#view select,
+#view input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]) {
+  min-height: 44px;
+  min-width: 44px;
+}
+#view .consent-control,
+#view label[for^="card-"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+}

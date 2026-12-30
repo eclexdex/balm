@@ -1,0 +1,12 @@
+symbol	hgnc_id	name	aliases
+KRAS	HGNC:6407	KRAS proto-oncogene, GTPase	KRAS2,RASK2
+SYNG1	HGNC:99999	synthetic gene one	SYNGONE
+SYNG2	HGNC:99998	synthetic gene two	
+BRAF	HGNC:1097	B-Raf proto-oncogene, serine/threonine kinase	BRAF1
+CYP2C19	HGNC:2621	cytochrome P450 2C19	
+CYP2C9	HGNC:2623	cytochrome P450 2C9	
+CYP2D6	HGNC:2625	cytochrome P450 2D6	
+TPMT	HGNC:12014	thiopurine S-methyltransferase	
+DPYD	HGNC:3012	dihydropyrimidine dehydrogenase	
+SLCO1B1	HGNC:11559	solute carrier organic anion transporter 1B1	
+VKORC1	HGNC:23663	vitamin K epoxide reductase complex 1	

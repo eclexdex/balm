@@ -1,0 +1,15 @@
+{
+  "about": "ERRATA E41. An E with a number written outside square brackets is read as one of the team's papers, except where it names a hormone or a gene variant. The engine (balm/lanes/litteam/engine.py _keys_named) and the page (static/shell/lit_team.js refTokens) are held to this one table: each case is a text and the papers it names, in the order the text names them. Synthetic wording only.",
+  "cases": [
+    ["Higher estradiol (E2) levels went with more breast cancer in one made-up cohort [E1].", ["E1"]],
+    ["Estrone (E1) and oestradiol (E2) were both measured in a made-up cohort [E3].", ["E3"]],
+    ["E2 (estradiol) was higher after treatment in a made-up cohort [E1].", ["E1"]],
+    ["Carriers of APOE E4 had more dementia in a made-up cohort [E1].", ["E1"]],
+    ["People with an APOE-E4 allele, and E4 carriers in general, fared worse [E1].", ["E1"]],
+    ["The E4 allele and the E3/E4 genotype were more common in a made-up cohort [E1].", ["E1"]],
+    ["Apolipoprotein E4 homozygotes were rare in a made-up cohort [E1].", ["E1"]],
+    ["Estradiol [E2] and estrone [E1] are papers here, because they are in square brackets.", ["E2", "E1"]],
+    ["E3 was available as a title only, and E2 has no outcome data [E1].", ["E3", "E2", "E1"]],
+    ["E2F1 and HbE1 are not papers; E4's passage carries no outcome data [E1].", ["E4", "E1"]]
+  ]
+}

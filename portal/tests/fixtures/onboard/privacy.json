@@ -1,0 +1,17 @@
+{
+  "provenance":{"kind":"synthetic","source":"hand-authored reducer scenarios; no patient source","identifiers":"invented fixture.test-only markers"},
+  "name":"synthetic identifiers and unknown health text stay in flagged local raw only",
+  "events":[
+    {"at":"conditions","send":{"type":"answer","text":"SYN-Patient fixture.test, patient@fixture.test, SYN-PHONE.fixture.test, SYN-ADDRESS.fixture.test, mystery illness"}},
+    {"at":"medications","send":{"type":"answer","text":"SYN-PILL.fixture.test at 3 mg; record ID SYN-RECORD.fixture.test"}},
+    {"at":"history","send":{"type":"answer","text":"SYN-Patient.fixture.test surgery at SYN-Clinic.fixture.test; my doctor is SYN-Doctor.fixture.test"}},
+    {"at":"history_date","send":{"type":"answer","text":"1999-11-30"}},
+    {"at":"worries","send":{"type":"answer","text":"未知の心配 🧬 SYN-ZEBRA-711 <script>alert(1)</script>"}},
+    {"at":"tone","send":{"type":"answer","text":"second"}},
+    {"at":"reading","send":{"type":"answer","text":"third"}},
+    {"at":"focus","send":{"type":"answer","choice":"yes"}},
+    {"at":"reminder_date","send":{"type":"skip"},"next":"done"}
+  ],
+  "absent":["SYN-","patient@fixture.test","SYN-PHONE.fixture.test","SYN-ADDRESS.fixture.test","SYN-RECORD.fixture.test","1999-11-30","alert(1)","未知"],
+  "expected_profile":{"version":1,"conditions":["Other health note"],"medications":["Other medicine"],"worries":["Other worry"],"history_notes":["Surgery note","Test note","Event year: 1999"],"comfort":{"tone":"clinical","reading_level":12},"focus_cards":["records","timeline"],"reminders":[]}
+}

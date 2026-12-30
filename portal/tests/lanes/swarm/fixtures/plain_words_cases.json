@@ -1,0 +1,561 @@
+{
+ "about": "One table for the wording pass of the Swarm sheet (balm/lanes/swarm/engine/sheet.py plain()) and of the Swarm page (static/lanes/swarm/page.js plainText()): tests/lanes/swarm/test_swarm_plain_words.py and tests/js/swarm/plain_words.test.mjs both read it, so the two cannot drift apart. `cases`: what a reviewer wrote (`text`) and what a person reads (`reads`); `first` is what a first read's text reads as (the same as `text` when absent); `hint` is the row's own list of claims for a cell of the table; `run` names a variant of the review. `fields`: for every text field of a review, what the page and the sheets do with a label in it. `words`: the word lists both passes use to tell a label or a reference from the record's own words; each file holds the same lists and the tests hold the three equal. The page writes “ ” where the sheet writes \" \". Synthetic data only.",
+ "probe": {"text": "D1 leads (claims 0 and 1).", "words": "explanation 1 leads", "as_written": "D1 leads (claims 0 and 1)"},
+ "words": {
+  "medical_before": ["vitamin", "vitamins", "hydroxyvitamin", "dihydroxyvitamin", "vit", "vit.", "oh", "oh)", "vertebra", "vertebrae", "vertebral", "level", "levels", "dopamine", "duodenal", "duodenum", "cycle", "day", "days", "at", "fracture of", "fractures of", "fracture at", "first part", "second part", "third part", "fourth part"],
+  "medical_after": ["receptor", "receptors", "antagonist", "antagonists", "agonist", "agonists", "blocker", "blockers", "blockade", "gastrectomy", "lymphadenectomy", "dissection", "resection", "vertebra", "vertebrae", "vertebral", "fracture", "fractures", "compression", "segment", "segments", "level", "levels", "biopsy", "biopsies", "of the duodenum", "of cycle"],
+  "person_before": ["she", "he", "they", "who", "i", "we", "you", "it", "patient", "patients", "person", "pt", "client", "mother", "father", "mum", "mom", "dad", "wife", "husband", "partner", "son", "daughter", "sister", "brother", "family", "carer", "caregiver", "parent", "parents", "spouse", "child", "man", "woman", "informant", "relative", "also", "still", "now", "never", "always", "often", "sometimes", "further", "then", "only", "again", "currently", "repeatedly", "reportedly", "consistently"],
+  "verb_maker_before": ["to", "not", "would", "could", "should", "may", "might", "will", "can", "did", "do", "does"],
+  "noun_before": ["by", "in", "from", "of", "on", "per", "with", "via", "after", "before", "under", "against", "for", "about", "see", "than", "at", "into", "over", "between", "among", "across", "despite", "unlike", "like", "including", "plus", "versus", "vs"],
+  "said_of_claims": ["that", "which", "are", "were", "is", "was", "do", "does", "did", "have", "has", "had", "can", "cannot", "could", "may", "might", "must", "should", "will", "would", "both", "together", "above", "below", "confirm", "restate", "reaffirm", "repeat", "show", "say", "state", "support", "reinforce", "strengthen", "weaken", "clarify", "argue", "agree", "disagree", "contradict", "conflict", "establish", "indicate", "suggest", "address", "describe", "cite", "rely", "remain", "fail", "differ", "overlap", "imply", "explain", "settle", "resolve", "raise", "undermine", "reflect", "prove", "demonstrate", "corroborate", "refute", "mention", "concern", "give", "stand", "said", "gave", "stood", "relied", "clarified", "implied", "overlapped"]
+ },
+ "run": {
+  "id": "sr_synthetic1",
+  "status": "released",
+  "error": null,
+  "job_id": null,
+  "created": "2026-11-20T10:00:00+00:00",
+  "updated": "2026-11-20T10:40:00+00:00",
+  "released_at": "2026-11-20T11:00:00+00:00",
+  "n_records": 2,
+  "n_claims": 30,
+  "n_dropped": 0,
+  "question": "Is my iron low, and should the test be repeated?",
+  "records": [
+   {
+    "id": "12",
+    "card": "labs",
+    "kind": "report",
+    "title": "Lab report",
+    "occurred_at": "2026-10-03"
+   },
+   {
+    "id": "16",
+    "card": "visit",
+    "kind": "visit",
+    "title": "Clinic visit",
+    "occurred_at": "2026-10-02"
+   }
+  ],
+  "plan": {
+   "source": "planner",
+   "note": "a small team for a question about one lab report",
+   "gaps": [
+    "no visit note after the last test"
+   ],
+   "error": null,
+   "model": "synthetic-model",
+   "rounds": 1,
+   "focus": [
+    "whether the fall is real"
+   ],
+   "seats": [
+    {
+     "role": "labs",
+     "why": "the lab report"
+    }
+   ]
+  },
+  "sits_out": [
+   {
+    "role": "radiology",
+    "label": "Imaging reader",
+    "reason": "no imaging records in this review"
+   }
+  ],
+  "roster": [
+   {"role": "labs", "stage": "done", "reason": "one lab report in this review", "rules_reason": "reads the lab reports", "model": "synthetic-model", "tokens_in": 10, "tokens_out": 5, "claims": 29, "error": null},
+   {"role": "historian", "stage": "done", "reason": "reads every record", "model": "synthetic-model", "tokens_in": 10, "tokens_out": 5, "claims": 1, "error": null}
+  ],
+  "rounds": [
+   {
+    "id": "read",
+    "label": "Independent reads",
+    "status": "done",
+    "calls": 2,
+    "tokens": 100,
+    "reason": "every reviewer read its own records",
+    "steps": [
+     {
+      "id": "read",
+      "label": "Each reviewer reads its records on its own",
+      "status": "done",
+      "calls": 2,
+      "tokens": 100,
+      "note": "both reviewers reported"
+     }
+    ]
+   }
+  ],
+  "memos": [
+   {
+    "role": "labs",
+    "round": "read",
+    "pass": 0,
+    "memo": "Synthetic first reading of the lab report.",
+    "could_not_determine": [
+     "whether iron was given"
+    ]
+   },
+   {
+    "role": "labs",
+    "round": "respond",
+    "pass": 1,
+    "memo": "Synthetic later memo.",
+    "could_not_determine": []
+   }
+  ],
+  "claims": [
+   {"text": "Synthetic statement 0.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0, "grade": "moderate", "grade_note": "synthetic grade note", "check": "supported", "check_note": "synthetic record words", "quote": "synthetic words copied from the report", "quote_check": "found", "would_change": "a later result that differs"},
+   {"text": "Synthetic statement 1.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "historian", "round": "respond", "group": 0, "position": "agree", "to": 0},
+   {"text": "Synthetic statement 2.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 3.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 4.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 5.", "cites": ["record:16"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 6.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 7.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 8.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 9.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 10.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 11.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 12.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 13.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 14.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 15.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 16.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 17.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 18.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 19.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 20.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 21.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 22.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 23.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 24.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 25.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 26.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 27.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 28.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0},
+   {"text": "Synthetic statement 29.", "cites": ["record:12"], "confidence": 0.7, "stance": "support", "agent": "labs", "round": "read", "group": 0}
+  ],
+  "groups": [
+   {
+    "id": 0,
+    "claims": [],
+    "agents": [
+     "labs",
+     "historian"
+    ],
+    "support_agents": [
+     "labs",
+     "historian"
+    ],
+    "dissent_agents": [],
+    "disagreement": 0.0
+   }
+  ],
+  "dropped": {
+   "uncited": 0,
+   "foreign": 0,
+   "foreign_cites": 0
+  },
+  "lit_hits": [],
+  "lit_query": null,
+  "content": {
+   "records": 2,
+   "with_content": 2,
+   "chars": 900,
+   "title_only": []
+  },
+  "progress": {
+   "seconds": 600,
+   "calls": 12,
+   "tokens": 1000
+  },
+  "differential": {
+   "note": "Synthetic note on where the case stands.",
+   "rows": [
+    {
+     "id": "D1",
+     "explanation": "Low iron",
+     "standing": "leading",
+     "for": "The results fell across three tests",
+     "for_claims": [
+      0,
+      1
+     ],
+     "against": "No cause is recorded",
+     "against_claims": [
+      2
+     ],
+     "confirm_or_exclude": "a repeat test",
+     "urgency_if_true": "routine",
+     "change": "updated",
+     "why": "the lab reader added a result",
+     "added_pass": 0,
+     "changed_pass": 1
+    },
+    {
+     "id": "D2",
+     "explanation": "Slow blood loss",
+     "standing": "possible",
+     "for": "",
+     "for_claims": [],
+     "against": "",
+     "against_claims": [],
+     "confirm_or_exclude": "",
+     "urgency_if_true": "soon",
+     "change": "unchanged",
+     "why": "",
+     "added_pass": 0,
+     "changed_pass": 0
+    },
+    {
+     "id": "D3",
+     "explanation": "An inherited blood trait",
+     "standing": "unlikely",
+     "for": "",
+     "for_claims": [],
+     "against": "",
+     "against_claims": [],
+     "confirm_or_exclude": "",
+     "urgency_if_true": "routine",
+     "change": "unchanged",
+     "why": "",
+     "added_pass": 0,
+     "changed_pass": 0
+    }
+   ],
+   "changes": [
+    {
+     "pass": 1,
+     "row": "D1",
+     "change": "updated",
+     "fields": [
+      "for"
+     ],
+     "why": "the lab reader added a result"
+    }
+   ]
+  },
+  "issues": [
+   {"id": "I1", "title": "Is the fall real?", "question": "Do the three results come from one laboratory?", "claims": [0], "seats": ["labs"], "status": "resolved", "resolution": "The reports name one laboratory.", "positions": [{"seat": "labs", "position": "one laboratory on all three", "cites": ["record:12"], "pass": 1}], "opened_pass": 0, "closed_pass": 1},
+   {"id": "I2", "title": "Synthetic point b", "question": "", "claims": [], "seats": [], "status": "left_open", "resolution": "Not settled in the rounds this review ran.", "positions": [], "opened_pass": 0, "closed_pass": 1},
+   {"id": "I3", "title": "Synthetic point c", "question": "", "claims": [], "seats": [], "status": "left_open", "resolution": "Not settled in the rounds this review ran.", "positions": [], "opened_pass": 0, "closed_pass": 1},
+   {"id": "I4", "title": "Synthetic point d", "question": "", "claims": [], "seats": [], "status": "left_open", "resolution": "Not settled in the rounds this review ran.", "positions": [], "opened_pass": 0, "closed_pass": 1},
+   {"id": "I5", "title": "Synthetic point e", "question": "", "claims": [], "seats": [], "status": "left_open", "resolution": "Not settled in the rounds this review ran.", "positions": [], "opened_pass": 0, "closed_pass": 1},
+   {"id": "I6", "title": "Synthetic point f", "question": "", "claims": [], "seats": [], "status": "left_open", "resolution": "Not settled in the rounds this review ran.", "positions": [], "opened_pass": 0, "closed_pass": 1},
+   {"id": "I7", "title": "Synthetic point g", "question": "", "claims": [], "seats": [], "status": "left_open", "resolution": "Not settled in the rounds this review ran.", "positions": [], "opened_pass": 0, "closed_pass": 1},
+   {"id": "I8", "title": "Synthetic point h", "question": "", "claims": [], "seats": [], "status": "left_open", "resolution": "Not settled in the rounds this review ran.", "positions": [], "opened_pass": 0, "closed_pass": 1},
+   {"id": "I9", "title": "Synthetic point i", "question": "", "claims": [], "seats": [], "status": "left_open", "resolution": "Not settled in the rounds this review ran.", "positions": [], "opened_pass": 0, "closed_pass": 1},
+   {"id": "I10", "title": "Synthetic point j", "question": "", "claims": [], "seats": [], "status": "left_open", "resolution": "Not settled in the rounds this review ran.", "positions": [], "opened_pass": 0, "closed_pass": 1}
+  ],
+  "minds": [
+   {
+    "seat": "labs",
+    "claim": 0,
+    "was": "Synthetic statement 0.",
+    "now": "The fall is steady.",
+    "because": "the third result",
+    "pass": 1
+   },
+   {
+    "seat": "historian",
+    "claim": 1,
+    "was": "Synthetic statement 1.",
+    "now": "The note does not say.",
+    "because": "the note was read again",
+    "pass": 1
+   }
+  ],
+  "advocate": {
+   "alternative": "Slow blood loss",
+   "case": "Synthetic case for the alternative.",
+   "unexplained": [
+    "the normal blood count"
+   ],
+   "decider": "a stool test",
+   "verdict": "weak",
+   "claims": 0
+  },
+  "seat_questions": {
+   "asked": [
+    {"id": "Q1", "from": "historian", "to": "labs", "question": "Was iron given before the second test?", "about": null, "asked_pass": 0, "status": "answered", "answered_pass": 1, "answer": 1, "tries": 0},
+    {"id": "Q2", "from": "labs", "to": "historian", "question": "Does the visit note mention bleeding?", "about": null, "asked_pass": 1, "status": "cannot_tell", "answered_pass": 1, "answer": 2, "tries": 0},
+    {"id": "Q3", "from": "labs", "to": "historian", "question": "Synthetic question c?", "about": null, "asked_pass": 1, "status": "left_open", "answered_pass": null, "answer": null, "tries": 1},
+    {"id": "Q4", "from": "labs", "to": "historian", "question": "Synthetic question d?", "about": null, "asked_pass": 1, "status": "left_open", "answered_pass": null, "answer": null, "tries": 1},
+    {"id": "Q5", "from": "labs", "to": "historian", "question": "Synthetic question e?", "about": null, "asked_pass": 1, "status": "left_open", "answered_pass": null, "answer": null, "tries": 1},
+    {"id": "Q6", "from": "labs", "to": "historian", "question": "Synthetic question f?", "about": null, "asked_pass": 1, "status": "left_open", "answered_pass": null, "answer": null, "tries": 1},
+    {"id": "Q7", "from": "labs", "to": "historian", "question": "Synthetic question g?", "about": null, "asked_pass": 1, "status": "left_open", "answered_pass": null, "answer": null, "tries": 1},
+    {"id": "Q8", "from": "labs", "to": "historian", "question": "Synthetic question h?", "about": null, "asked_pass": 1, "status": "left_open", "answered_pass": null, "answer": null, "tries": 1},
+    {"id": "Q9", "from": "labs", "to": "historian", "question": "Synthetic question i?", "about": null, "asked_pass": 1, "status": "left_open", "answered_pass": null, "answer": null, "tries": 1},
+    {"id": "Q10", "from": "labs", "to": "historian", "question": "Synthetic question j?", "about": null, "asked_pass": 1, "status": "left_open", "answered_pass": null, "answer": null, "tries": 1}
+   ],
+   "dropped": {}
+  },
+  "tournament": {
+   "status": "done",
+   "top": "D1",
+   "leading": "D1",
+   "agrees": true,
+   "contested": false,
+   "same_model": false,
+   "pairs": 3,
+   "comparisons": 6,
+   "verdicts": 6,
+   "no_verdict": 0,
+   "order_dependent": 0,
+   "note": "It cannot catch a mistake that every reviewer shares.",
+   "judgements": [
+    {
+     "a": "D1",
+     "b": "D2",
+     "prefer": "A",
+     "winner": "D1",
+     "why": "Synthetic reason of the judge."
+    }
+   ],
+   "rows": [
+    {
+     "id": "D1",
+     "explanation": "Low iron",
+     "won": 4,
+     "tied": 0,
+     "of": 4,
+     "rank": 1
+    },
+    {
+     "id": "D2",
+     "explanation": "Slow blood loss",
+     "won": 2,
+     "tied": 0,
+     "of": 4,
+     "rank": 2
+    },
+    {
+     "id": "D3",
+     "explanation": "An inherited blood trait",
+     "won": 0,
+     "tied": 0,
+     "of": 4,
+     "rank": 3
+    }
+   ]
+  },
+  "unused_records": [
+   {
+    "id": "16",
+    "title": "Clinic visit",
+    "card": "visit",
+    "content": true
+   }
+  ],
+  "sweep": {
+   "records": [
+    "16"
+   ],
+   "claims": 0,
+   "note": "Nothing in it bears on the table.",
+   "read": true
+  },
+  "synthesis": {
+   "text": "Not resolved — AI draft. Your results fell across three tests. When to seek care: at your next planned appointment.",
+   "points": [
+    "The fall is steady."
+   ],
+   "questions": [
+    "Should the test be repeated?"
+   ],
+   "gaps": [
+    "a result after treatment"
+   ],
+   "model": "synthetic-model",
+   "tokens_in": 1,
+   "tokens_out": 1,
+   "leading": {
+    "id": "D1",
+    "explanation": "Low iron"
+   },
+   "urgency": "routine",
+   "urgency_words": "at the next planned appointment",
+   "seek_care": "Raise it at your next planned appointment.",
+   "follow_up": {
+    "seat": "labs",
+    "question": "Is a later result on file?",
+    "claims": 0,
+    "error": null
+   },
+   "agreement": {
+    "runs": 2,
+    "summary": "2 independent write-ups of this review were compared. They gave the same leading explanation and the same timing.",
+    "differences": [
+     {
+      "topic": "the size of the fall",
+      "versions": [
+       "a third",
+       "a half"
+      ]
+     }
+    ],
+    "note": "",
+    "leading": {
+     "agreed": true,
+     "values": [
+      {
+       "value": "D1",
+       "words": "Low iron",
+       "count": 2
+      }
+     ]
+    },
+    "urgency": {
+     "agreed": true,
+     "values": [
+      {
+       "value": "routine",
+       "words": "at the next planned appointment",
+       "count": 2
+      }
+     ]
+    }
+   },
+   "drafts": [
+    {
+     "n": 1,
+     "text": "Synthetic write-up one.",
+     "leading": "D1",
+     "urgency": "routine",
+     "seek_care": "Raise it at the next visit.",
+     "model": "synthetic-model"
+    },
+    {
+     "n": 2,
+     "text": "Synthetic write-up two.",
+     "leading": "D1",
+     "urgency": "routine",
+     "seek_care": "",
+     "model": "synthetic-model"
+    }
+   ]
+  }
+ },
+ "runs": {"records_use_labels": {"records.0.title": "Started Vitamin D3 2000 IU", "claims.0.quote": "review in Q2", "memos.0.memo": "Lead I5 was not recorded on the first tracing."}},
+ "cases": [
+  {"text": "You take vitamin D3 2000 IU daily and vitamin D2 was stopped.", "reads": "You take vitamin D3 2000 IU daily and vitamin D2 was stopped.", "why": "a medicine, though rows D2 and D3 exist"},
+  {"text": "The visit note codes this as D50.9 (iron deficiency anaemia) and I10 (hypertension).", "reads": "The visit note codes this as D50.9 (iron deficiency anaemia) and I10 (hypertension).", "why": "codes: no row D50, and I10 on its own is the code for high blood pressure, though issue I10 exists"},
+  {"text": "A compression fracture of D12 was reported on the spine film.", "reads": "A compression fracture of D12 was reported on the spine film.", "why": "a vertebra: this review has no row D12"},
+  {"text": "Your ferritin fell over three tests: 14, 11, 9.", "reads": "Your ferritin fell over three tests: 14, 11, 9.", "why": "values, though claims 14, 11 and 9 exist"},
+  {"text": "Pain was rated 3, 5, 7 on the three visits.", "reads": "Pain was rated 3, 5, 7 on the three visits.", "why": "values"},
+  {"text": "Your pain was rated 2, 4, 6 at the three visits.", "reads": "Your pain was rated 2, 4, 6 at the three visits.", "why": "values"},
+  {"text": "Platelets were low twice (12, 16) before recovering.", "reads": "Platelets were low twice (12, 16) before recovering.", "why": "values, though 12 and 16 are records and claims of this review"},
+  {"text": "Radioactive iodine I131 was given in 2019; review in Q1 2027.", "reads": "Radioactive iodine I131 was given in 2019; review in Q1 2027.", "why": "an isotope and a quarter, though question Q1 exists"},
+  {"text": "Coded D50.9 and I10.", "reads": "Coded D50.9 and I10.", "why": "codes"},
+  {"text": "25-OH D3 was low and Vit. D2 was stopped; hydroxyvitamin D3 was not measured; vitamins D2 and D3 are both listed.", "reads": "25-OH D3 was low and Vit. D2 was stopped; hydroxyvitamin D3 was not measured; vitamins D2 and D3 are both listed.", "why": "vitamin D by its other names"},
+  {"text": "The disc at D2/3 bulges; D2-3 is narrowed; a D1.5 lens; D3 400 units daily.", "reads": "The disc at D2/3 bulges; D2-3 is narrowed; a D1.5 lens; D3 400 units daily.", "why": "a label is never followed by a number"},
+  {"text": "D1/D2 biopsies were normal; D1-D3 are fused; median 12 (Q1–Q3 8–15); heterogeneity I2 = 45%.", "reads": "D1/D2 biopsies were normal; D1-D3 are fused; median 12 (Q1–Q3 8–15); heterogeneity I2 = 45%.", "why": "a label is never joined to what stands beside it, nor followed by an equals sign"},
+  {"text": "Review is planned for Q2 of 2027 and again in Q3 2028.", "reads": "Review is planned for Q2 of 2027 and again in Q3 2028.", "why": "quarters of a year"},
+  {"text": "Coenzyme Q10 was started; I12 and I16 are on the problem list.", "reads": "Coenzyme Q10 was started; I12 and I16 are on the problem list.", "why": "Q10 and I10 to I16 on their own stay as written"},
+  {"text": "See D7, I14 and Q12.", "reads": "See D7, I14 and Q12.", "why": "no such row, issue or question in this review"},
+  {"text": "A fracture of D2 was seen at D3; the level D1 is spared and the D2 vertebra is wedged.", "reads": "A fracture of D2 was seen at D3; the level D1 is spared and the D2 vertebra is wedged.", "why": "vertebrae"},
+  {"text": "At the D2 level there is a D3 compression fracture; fractures at D1 and D2 are old.", "reads": "At the D2 level there is a D3 compression fracture; fractures at D1 and D2 are old.", "why": "vertebrae"},
+  {"text": "The biopsy was taken from D2 of the duodenum (second part, D2); D2 biopsies were normal and duodenal D1 was inflamed.", "reads": "The biopsy was taken from D2 of the duodenum (second part, D2); D2 biopsies were normal and duodenal D1 was inflamed.", "why": "parts of the duodenum"},
+  {"text": "He takes a D2 antagonist; dopamine D2 and D3 receptors are blocked, a D1 agonist is not used.", "reads": "He takes a D2 antagonist; dopamine D2 and D3 receptors are blocked, a D1 agonist is not used.", "why": "dopamine receptors"},
+  {"text": "A D2 gastrectomy with D2 lymphadenectomy was done; a D1 dissection had been planned.", "reads": "A D2 gastrectomy with D2 lymphadenectomy was done; a D1 dissection had been planned.", "why": "lymph-node dissection"},
+  {"text": "Bloods were taken on D1 of cycle 2 and on cycle 2, D3; day D2 was missed.", "reads": "Bloods were taken on D1 of cycle 2 and on cycle 2, D3; day D2 was missed.", "why": "days of a cycle"},
+  {"text": "The note says \"start D3, see claims 3 and 4, review Q2\" and nothing else.", "reads": "The note says \"start D3, see claims 3 and 4, review Q2\" and nothing else.", "why": "words in quotation marks stay as written"},
+  {"text": "The note says 'D2 biopsy normal (claims 3, 4)' and nothing else.", "reads": "The note says 'D2 biopsy normal (claims 3, 4)' and nothing else.", "why": "single quotation marks too"},
+  {"text": "The letter reads “D1 and D2 were sampled” in full.", "reads": "The letter reads “D1 and D2 were sampled” in full.", "why": "curly quotation marks too"},
+  {"text": "Scores were recorded; 4, 6, 19.", "reads": "Scores were recorded; 4, 6, 19.", "why": "a list with no word before it"},
+  {"text": "Three values are given (3, 7, 12) and one more [20].", "reads": "Three values are given (3, 7, 12) and one more [20].", "why": "a list in brackets with no word before it"},
+  {"text": "The records show platelets (12, 16).", "reads": "The records show platelets (12, 16).", "why": "not a list of records: it does not stand straight after the word"},
+  {"text": "She claims 20 cigarettes a day.", "reads": "She claims 20 cigarettes a day.", "why": "the verb and a quantity"},
+  {"text": "She claims 10-15 cigarettes a day and the patient claims 3, 4 and 5 drinks at weekends.", "reads": "She claims 10-15 cigarettes a day and the patient claims 3, 4 and 5 drinks at weekends.", "why": "the verb: somebody stands before it, and a range or a list of a thing being counted after it"},
+  {"text": "He also claims 2-3 beers a night; they claim 3 falls this year and want to claim 4 more.", "reads": "He also claims 2-3 beers a night; they claim 3 falls this year and want to claim 4 more.", "why": "the verb after an adverb, in the plural and after \"to\""},
+  {"text": "Smokes; claims 10-15 cigarettes daily and claims 3 and 4 drinks at weekends. Claims 10 to 15 on a bad day.", "reads": "Smokes; claims 10-15 cigarettes daily and claims 3 and 4 drinks at weekends. Claims 10 to 15 on a bad day.", "why": "the verb with its subject left out: the numbers are followed by a thing being counted"},
+  {"text": "She claims 3 and 4 are enough for her; the patient claims 10-15 that week.", "reads": "She claims 3 and 4 are enough for her; the patient claims 10-15 that week.", "why": "the verb: somebody stands before it, whatever follows the numbers"},
+  {"text": "Mr Synthetic claims 12-14 units a week, and claims 3 and 7 somehow.", "reads": "Mr Synthetic claims 12-14 units a week, and claims 3 and 7 somehow.", "why": "a word after the numbers that is not known to be said of claims: unsure, so as written"},
+  {"text": "Claims 20 cigarettes daily. Still claims 2 or 3 beers a night.", "reads": "Claims 20 cigarettes daily. Still claims 2 or 3 beers a night.", "why": "the verb and a quantity, the subject left out"},
+  {"text": "The person claims 2 years of pain and claims 3.5 mg helped.", "reads": "The person claims 2 years of pain and claims 3.5 mg helped.", "why": "the verb and a quantity"},
+  {"text": "Dropped (claims 98, 99); claim 99 says so; see claims 30 and 31.", "reads": "Dropped (claims 98, 99); claim 99 says so; see claims 30 and 31.", "why": "not claims of this review (it has claims 0 to 29)"},
+  {"text": "Records 3 and 4 of the clinic were not sent.", "reads": "Records 3 and 4 of the clinic were not sent.", "why": "not records of this review"},
+  {"text": "eGFR 92 (60-120), potassium 4.1 (3.5-5.1), pulse (88), MCV 71, 74, 76 fl.", "reads": "eGFR 92 (60-120), potassium 4.1 (3.5-5.1), pulse (88), MCV 71, 74, 76 fl.", "why": "values and ranges"},
+  {"text": "D2 says the opposite; D2 and D3 disagree; see D2. The fracture fits D1 better than D3 does.", "reads": "explanation 2 says the opposite; explanation 2 and explanation 3 disagree; see explanation 2. The fracture fits explanation 1 better than explanation 3 does.", "why": "a row followed by a verb, or named with no term of medicine around it, is a row"},
+  {"text": "D3 is the best alternative; D1 calls this indeterminate.", "reads": "explanation 3 is the best alternative; explanation 1 calls this indeterminate.", "why": "rows of this review"},
+  {"text": "This confirms issue I9; Q8 answered it; I1 settled it for D1.", "reads": "This confirms an issue; a question answered it; an issue settled it for explanation 1.", "why": "an issue, a question and a row of this review"},
+  {"text": "issue I10 stays open, as does question Q10.", "reads": "an issue stays open, as does a question.", "why": "I10 and Q10 with their word"},
+  {"text": "D2 lost ground after claim 4; vitamin D3 was not checked.", "reads": "explanation 2 lost ground after statement from \"Lab report\" (3 October 2026); vitamin D3 was not checked.", "why": "a label and a medicine in one sentence"},
+  {"text": "Reinforced by round-1 claims 3,4,13 that no later result is on file.", "reads": "Reinforced by round-1 statements from \"Lab report\" (3 October 2026) that no later result is on file.", "why": "a list after the word"},
+  {"text": "Supported by the report (claims 0, 1, and 2).", "reads": "Supported by the report (3 statements from \"Lab report\" (3 October 2026)).", "why": "a list after the word, in brackets"},
+  {"text": "Claims 0 and 5 confirm no later result.", "reads": "2 statements from \"Lab report\" (3 October 2026) and \"Clinic visit\" (2 October 2026) confirm no later result.", "why": "by the records the claims cite"},
+  {"text": "Claim 4 marks worsening. Claims 4.", "reads": "A statement from \"Lab report\" (3 October 2026) marks worsening. A statement from \"Lab report\" (3 October 2026).", "why": "one claim; and \"claims\" with one number where no word follows"},
+  {"text": "claims 0-3 restate values", "reads": "4 statements from \"Lab report\" (3 October 2026) restate values", "why": "a range of claims"},
+  {"text": "The advocate made D3 the strongest alternative and claims 9-15 restate the last values.", "reads": "The advocate made explanation 3 the strongest alternative and 7 statements from \"Lab report\" (3 October 2026) restate the last values.", "why": "the noun: a range followed by what claims do"},
+  {"text": "The table relies on claims 10-15 for its leading row; responding to claim 20.", "reads": "The table relies on 6 statements from \"Lab report\" (3 October 2026) for its leading row; responding to a statement from \"Lab report\" (3 October 2026).", "why": "the noun after \"on\"; and \"to claim 20\" where nothing is counted"},
+  {"text": "Added severity claims 0,1 and gap claims (2,3) to for; claims 3, 4 and 13 both confirm it.", "reads": "Added severity statements from \"Lab report\" (3 October 2026) and gap statements from \"Lab report\" (3 October 2026) to for; 3 statements from \"Lab report\" (3 October 2026) both confirm it.", "why": "the forms of real reviews"},
+  {"text": "the integrator's claims 4 stands", "reads": "the integrator's statement from \"Lab report\" (3 October 2026) stands", "why": "after a possessive \"claims\" is the noun"},
+  {"text": "Record 12 gives the values (record:16).", "first": "the record \"Lab report\" of 3 October 2026 gives the values.", "reads": "the record \"Lab report\" of 3 October 2026 gives the values.", "why": "a record by its title and day"},
+  {"text": "Records 12 and 16 are the only records; none of the two records (12, 16) gives it.", "first": "Records \"Lab report\" (3 October 2026) and \"Clinic visit\" (2 October 2026) are the only records; none of the two records (\"Lab report\" (3 October 2026) and \"Clinic visit\" (2 October 2026)) gives it.", "reads": "Records \"Lab report\" (3 October 2026) and \"Clinic visit\" (2 October 2026) are the only records; none of the two records (\"Lab report\" (3 October 2026) and \"Clinic visit\" (2 October 2026)) gives it.", "why": "this review's records, where the list stands straight after the word"},
+  {"text": "quote_check not_found on its only claim", "first": "the check of the quoted words not found on its only claim", "reads": "the check of the quoted words not found on its only claim", "why": "field names become words"},
+  {"text": "both reports give 6 mm (claims 0, 1, and 2); see claims 0-1", "hint": [0, 1, 2], "reads": "both reports give 6 mm; see 2 statements from \"Lab report\" (3 October 2026)", "why": "in a cell a bracketed list after the word is taken out"},
+  {"text": "The values are documented (0, 1, 2).", "hint": [0, 1, 2], "reads": "The values are documented (0, 1, 2).", "why": "in a cell too, a list with no word before it stays"},
+  {"run": "records_use_labels", "text": "D3 and D1 were compared; Q2 and Q1 were asked; I5 and I1 were settled.", "reads": "D3 and explanation 1 were compared; Q2 and a question were asked; I5 and an issue were settled.", "why": "an id the records also use cannot be told apart"}
+ ],
+ "fields": [
+  {"path": "question", "page": "as_written", "sheet": "as_written", "who": "the person"},
+  {"path": "records.0.title", "page": "as_written", "sheet": "as_written", "who": "the title of a record"},
+  {"path": "unused_records.0.title", "page": "as_written", "sheet": "as_written", "who": "the title of a record"},
+  {"path": "plan.note", "page": "as_written", "sheet": "as_written", "who": "the planner, before the review"},
+  {"path": "plan.gaps.0", "page": "as_written", "sheet": "as_written", "who": "the planner, before the review"},
+  {"path": "plan.focus.0", "page": "", "sheet": "", "who": "the planner, before the review"},
+  {"path": "plan.seats.0.why", "page": "", "sheet": "", "who": "the planner, before the review"},
+  {"path": "roster.0.reason", "page": "as_written", "sheet": "as_written", "who": "the planner or the rules"},
+  {"path": "roster.0.rules_reason", "page": "", "sheet": "", "who": "the rules"},
+  {"path": "sits_out.0.reason", "page": "as_written", "sheet": "as_written", "who": "the rules"},
+  {"path": "rounds.0.reason", "page": "as_written", "sheet": "as_written", "who": "the code"},
+  {"path": "rounds.0.steps.0.note", "page": "as_written", "sheet": "as_written", "who": "the code"},
+  {"path": "claims.0.text", "page": "as_written", "sheet": "as_written", "who": "a first read"},
+  {"path": "claims.0.quote", "page": "", "sheet": "", "who": "the record's own words, as the reviewer copied them"},
+  {"path": "claims.0.would_change", "page": "", "sheet": "", "who": "a reviewer"},
+  {"path": "claims.0.check_note", "page": "as_written", "sheet": "", "who": "the record's own words, as the check copied them"},
+  {"path": "claims.0.grade_note", "page": "as_written", "sheet": "", "who": "the grader, who saw no table"},
+  {"path": "memos.0.memo", "page": "as_written", "sheet": "", "who": "a first read"},
+  {"path": "memos.0.could_not_determine.0", "page": "as_written", "sheet": "", "who": "a first read"},
+  {"path": "minds.0.was", "page": "as_written", "sheet": "as_written", "who": "a claim of the first read, quoted"},
+  {"path": "seat_questions.asked.0.question", "page": "as_written", "sheet": "as_written", "who": "a question put in the first read"},
+  {"path": "differential.rows.0.explanation", "page": "as_written", "sheet": "as_written", "who": "the name of an explanation"},
+  {"path": "tournament.rows.0.explanation", "page": "as_written", "sheet": "as_written", "who": "the name of an explanation"},
+  {"path": "synthesis.leading.explanation", "page": "", "sheet": "as_written", "who": "the name of an explanation"},
+  {"path": "tournament.note", "page": "as_written", "sheet": "as_written", "who": "the code"},
+  {"path": "tournament.judgements.0.why", "page": "", "sheet": "", "who": "the model that compared the explanations"},
+  {"path": "synthesis.agreement.summary", "page": "as_written", "sheet": "as_written", "who": "the code"},
+  {"path": "synthesis.drafts.0.seek_care", "page": "", "sheet": "", "who": "the referee"},
+  {"path": "synthesis.agreement.differences.0.topic", "page": "words", "sheet": "words", "who": "the referee"},
+  {"path": "synthesis.agreement.differences.0.versions.0", "page": "words", "sheet": "words", "who": "the referee"},
+  {"path": "claims.1.text", "page": "words", "sheet": "words", "who": "a claim made in deliberation"},
+  {"path": "minds.1.was", "page": "words", "sheet": "words", "who": "a claim made in deliberation, quoted"},
+  {"path": "minds.0.now", "page": "words", "sheet": "words", "who": "a reviewer in deliberation"},
+  {"path": "minds.0.because", "page": "words", "sheet": "words", "who": "a reviewer in deliberation"},
+  {"path": "seat_questions.asked.1.question", "page": "words", "sheet": "words", "who": "a question put in deliberation"},
+  {"path": "differential.note", "page": "words", "sheet": "", "who": "the integrator"},
+  {"path": "differential.rows.0.for", "page": "words", "sheet": "words", "who": "the integrator"},
+  {"path": "differential.rows.0.against", "page": "words", "sheet": "words", "who": "the integrator"},
+  {"path": "differential.rows.0.confirm_or_exclude", "page": "words", "sheet": "words", "who": "the integrator"},
+  {"path": "differential.rows.0.why", "page": "words", "sheet": "words", "who": "the integrator"},
+  {"path": "differential.changes.0.why", "page": "words", "sheet": "", "who": "the integrator"},
+  {"path": "issues.0.title", "page": "words", "sheet": "words", "who": "the integrator"},
+  {"path": "issues.0.question", "page": "words", "sheet": "words", "who": "the integrator"},
+  {"path": "issues.0.resolution", "page": "words", "sheet": "words", "who": "the integrator"},
+  {"path": "issues.0.positions.0.position", "page": "words", "sheet": "words", "who": "a reviewer in deliberation"},
+  {"path": "advocate.alternative", "page": "words", "sheet": "words", "who": "the devil's advocate"},
+  {"path": "advocate.case", "page": "words", "sheet": "words", "who": "the devil's advocate"},
+  {"path": "advocate.unexplained.0", "page": "words", "sheet": "", "who": "the devil's advocate"},
+  {"path": "advocate.decider", "page": "words", "sheet": "words", "who": "the devil's advocate"},
+  {"path": "sweep.note", "page": "words", "sheet": "words", "who": "the integrator"},
+  {"path": "synthesis.text", "page": "words", "sheet": "words", "who": "the referee"},
+  {"path": "synthesis.points.0", "page": "words", "sheet": "words", "who": "the referee"},
+  {"path": "synthesis.questions.0", "page": "words", "sheet": "words", "who": "the referee"},
+  {"path": "synthesis.gaps.0", "page": "words", "sheet": "words", "who": "the referee"},
+  {"path": "synthesis.seek_care", "page": "", "sheet": "words", "who": "the referee"},
+  {"path": "synthesis.follow_up.question", "page": "words", "sheet": "words", "who": "the referee"},
+  {"path": "synthesis.drafts.0.text", "page": "words", "sheet": "", "who": "the referee"}
+ ]
+}

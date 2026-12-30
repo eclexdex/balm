@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline' data:; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>BALM · A record you can check</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --forest: #102d27;
+        --ink: #153a31;
+        --soft: #506861;
+        --teal: #0c674c;
+        --line: #cddbd2;
+        --paper: #f7f7f0;
+        --serif: Georgia, 'Times New Roman', serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.52 system-ui,
+          sans-serif;
+      }
+      main,
+      header > div,
+      footer {
+        width: min(1180px, 92%);
+        margin: auto;
+      }
+      header {
+        background: var(--forest);
+        color: #faf6e7;
+      }
+      header > div,
+      .brand,
+      nav,
+      .row,
+      .tabs,
+      footer,
+      .buttons {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      header > div,
+      footer,
+      .row {
+        justify-content: space-between;
+      }
+      header > div {
+        min-height: 76px;
+      }
+      .brand {
+        font: 30px var(--serif);
+        letter-spacing: 0.12em;
+        gap: 10px;
+      }
+      .brand img {
+        width: 50px;
+        height: 50px;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 10px;
+        padding: 10px 16px;
+        min-height: 46px;
+        line-height: 1.35;
+        font-weight: 550;
+        font-size: 15px;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--teal);
+        background: #e7f0e8;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #c7852c;
+        outline-offset: 3px;
+      }
+      button[aria-pressed='true'],
+      button.primary {
+        color: white;
+        background: var(--teal);
+        border-color: var(--teal);
+      }
+      button.primary:hover {
+        background: var(--forest);
+      }
+      nav {
+        gap: 6px;
+      }
+      nav button {
+        background: none;
+        border: 0;
+        color: #e0ebe5;
+      }
+      nav button:hover,
+      nav button[aria-pressed='true'] {
+        color: var(--forest);
+        background: #daf1dc;
+      }
+      main {
+        padding: 32px 0 18px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        font-weight: 400;
+        line-height: 1.11;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(33px, 4.1vw, 60px);
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        font-size: clamp(26px, 2.7vw, 38px);
+        letter-spacing: -0.02em;
+      }
+      p {
+        max-width: 66ch;
+      }
+      .eyebrow {
+        font:
+          650 12px/1.4 system-ui,
+          sans-serif;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--teal);
+      }
+      .intro {
+        color: #fcf8e8;
+        padding: clamp(24px, 4vw, 52px);
+        background:
+          linear-gradient(90deg, #0c2924 5%, #0c2924ef 35%, #0c29248c 63%, #0c292400 100%),
+          url('{{LAKE}}') right 42% / auto 155% no-repeat,
+          #102b26;
+        border-radius: 20px;
+      }
+      .intro .eyebrow {
+        color: #f1d49a;
+      }
+      .intro h1 {
+        margin: 14px 0;
+      }
+      .intro p {
+        max-width: 51ch;
+        color: #e1ede3;
+        font-size: 17px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 20px;
+        margin-top: 22px;
+      }
+      article {
+        background: #fff;
+        border: 1px solid #dbe3da;
+        border-radius: 18px;
+        padding: clamp(20px, 2.5vw, 32px);
+        min-width: 0;
+      }
+      article h2 {
+        margin: 10px 0 16px;
+      }
+      .tabs,
+      .buttons {
+        gap: 8px;
+      }
+      .values {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 22px 0;
+      }
+      .values > div {
+        border-top: 2px solid var(--line);
+        padding-top: 12px;
+      }
+      .values strong {
+        font: 36px var(--serif);
+        display: block;
+        margin-top: 4px;
+      }
+      .values small {
+        font-size: 17px;
+        color: var(--soft);
+      }
+      .hint,
+      .date,
+      footer {
+        color: var(--soft);
+        font-size: 14px;
+      }
+      .outcome {
+        padding: 19px 22px;
+        border-radius: 12px;
+        background: #e7f4e9;
+        color: #154e38;
+        margin: 20px 0 12px;
+      }
+      .outcome strong {
+        font: 30px/1.2 var(--serif);
+        display: block;
+        margin: 0 0 6px;
+      }
+      .warn {
+        background: #fff0d5;
+        color: #774619;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .actions > * {
+        flex: auto;
+      }
+      select {
+        max-width: 100%;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        padding: 12px 0;
+        min-height: 46px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font:
+          13px/1.52 ui-monospace,
+          monospace;
+        max-height: 360px;
+        overflow-y: auto;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 18px 0 26px;
+        gap: 8px;
+      }
+      footer details[open] {
+        width: 100%;
+      }
+      #gallery .row {
+        margin: 18px 0;
+      }
+      #gallery p {
+        margin: 8px 0 12px;
+      }
+      .viewer {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border-radius: 14px;
+        background: var(--forest);
+        overflow: hidden;
+      }
+      .viewer img {
+        display: block;
+        max-height: 65vh;
+        width: 100%;
+        object-fit: contain;
+      }
+      dialog {
+        max-width: 98vw;
+        max-height: 96vh;
+        border: none;
+        background: var(--forest);
+        padding: 10px;
+        border-radius: 12px;
+        color: white;
+        width: max-content;
+      }
+      dialog::backdrop {
+        background: #051c19ed;
+      }
+      dialog button {
+        background: #224c41;
+        color: white;
+        border-color: #568374;
+      }
+      dialog button:hover {
+        color: var(--forest);
+      }
+      dialog .row {
+        margin: 0 4px 8px;
+      }
+      #zoom {
+        overflow: auto;
+        max-height: 79vh;
+      }
+      #zoom img {
+        display: block;
+        max-width: 92vw;
+        max-height: 78vh;
+        margin: auto;
+      }
+      #zoom.enlarge img {
+        max-width: none;
+        max-height: none;
+        width: 1440px;
+      }
+      #zoom.enlarge {
+        max-width: 92vw;
+      }
+      #err {
+        padding: 12px;
+        background: #fff2d9;
+        color: #702400;
+      }
+      .casejob {
+        align-self: flex-start;
+      }
+      #scene:focus {
+        outline: none;
+      }
+      .viewer {
+        width: fit-content;
+        max-width: 100%;
+        margin: auto;
+      }
+      .viewer img {
+        width: auto;
+        max-width: 100%;
+      }
+      #viewPick {
+        flex: 1;
+        max-width: 340px;
+      }
+      .link {
+        background: none;
+        color: var(--teal);
+        border: 0;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        padding: 10px 0;
+      }
+      .link:hover {
+        background: none;
+      }
+      .casejob p {
+        color: var(--soft);
+      }
+      .casejob .outcome p {
+        color: inherit;
+      }
+      @media (max-width: 780px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .intro {
+          background-size: cover, cover;
+          background-position:
+            center,
+            right center;
+          background-image: linear-gradient(100deg, #0c2924f7, #0c2924a8), url('{{LAKE}}');
+        }
+        .intro p {
+          font-size: 16px;
+        }
+        header > div {
+          padding: 10px 0;
+          gap: 6px;
+        }
+        .brand {
+          font-size: 23px;
+        }
+        .brand img {
+          width: 37px;
+          height: 37px;
+        }
+        nav button {
+          padding: 10px;
+          font-size: 14px;
+        }
+        main {
+          padding-top: 18px;
+        }
+        .values strong {
+          font-size: 31px;
+        }
+        #gallery .row {
+          gap: 8px;
+        }
+        #gallery .buttons {
+          width: 100%;
+          flex-wrap: nowrap;
+        }
+        #gallery .buttons select {
+          min-width: 0;
+          max-width: 100%;
+          padding-inline: 8px;
+        }
+        #gallery .buttons button {
+          flex: 0 0 46px;
+          padding: 0;
+        }
+        #back {
+          width: 100%;
+        }
+        .tabs button {
+          flex: 1;
+          padding-inline: 8px;
+        }
+        .values small {
+          font-size: 15px;
+        }
+        #zoom img {
+          max-width: 89vw;
+        }
+        .viewer img {
+          max-height: none;
+        }
+        footer {
+          display: block;
+        }
+        .intro h1 {
+          font-size: 35px;
+        }
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+      #scan h1 {
+        margin: 10px 0;
+        font-size: clamp(32px, 3.7vw, 50px);
+      }
+      #scan > .grid {
+        grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+        align-items: stretch;
+      }
+      .lightbox {
+        background: #0b1d1a;
+        color: #e8f5eb;
+        border-radius: 20px;
+        margin: 0;
+        padding: 18px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+      }
+      .lightbox .row {
+        font-size: 13px;
+        letter-spacing: 0.03em;
+        gap: 6px;
+        color: #c3d5c9;
+      }
+      .lightbox .row b {
+        color: #f0d69d;
+        font-weight: 600;
+      }
+      .split {
+        position: relative;
+        width: 100%;
+        max-width: 475px;
+        margin: 14px auto;
+        overflow: hidden;
+        background: #000;
+        isolation: isolate;
+        border-radius: 12px;
+        --at: 42%;
+        line-height: 0;
+      }
+      .split canvas {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      #adjusted {
+        position: absolute;
+        inset: 0;
+        clip-path: inset(0 0 0 var(--at));
+      }
+      .split::after {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 var(--at);
+        width: 2px;
+        background: #a6f3cd;
+        box-shadow: 0 0 0 1px #0c2d24;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .grip {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        left: clamp(20px, var(--at), 100% - 20px);
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: #ddf9ec;
+        color: #10372c;
+        border: 1px solid #0f362c;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 22px;
+        font-family: system-ui, sans-serif;
+        pointer-events: none;
+        z-index: 2;
+      }
+      .split input {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        cursor: ew-resize;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        margin: 0;
+        touch-action: pan-y;
+        appearance: none;
+        -webkit-appearance: none;
+      }
+      .split input::-webkit-slider-thumb {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 1px;
+        height: 100%;
+      }
+      .split input::-moz-range-thumb {
+        width: 1px;
+        height: 100%;
+      }
+      .split:focus-within {
+        outline: 3px solid #f3ce88;
+        outline-offset: 4px;
+      }
+      .scan-controls h2 {
+        font-size: clamp(27px, 2.4vw, 34px);
+      }
+      .scan-controls output,
+      .lightbox output {
+        font-variant-numeric: tabular-nums;
+        font-weight: 650;
+      }
+      .scan-controls label {
+        font-weight: 550;
+        font-size: 15px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .scan-controls input {
+        accent-color: var(--teal);
+        min-height: 44px;
+        width: 100%;
+        margin: 0 0 4px;
+        cursor: pointer;
+      }
+      .scan-controls input:focus-visible {
+        outline: 2px solid #b98138;
+        outline-offset: 2px;
+      }
+      .scan-controls .tabs {
+        margin: 18px 0 22px;
+      }
+      .scan-controls .tabs button {
+        flex: 1;
+        white-space: nowrap;
+        padding: 10px 9px;
+      }
+      .scan-controls .actions {
+        margin: 0 0 12px;
+      }
+      .scan-controls .hint {
+        margin-top: 10px;
+      }
+      .sample {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px 16px;
+        background: #edf4ec;
+        border-radius: 9px;
+        padding: 15px;
+        margin: 4px 0;
+        font-size: 14px;
+      }
+      .sample span:first-child {
+        flex-basis: 100%;
+        font-weight: 600;
+      }
+      #sample-next {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        border-top: 1px solid var(--line);
+        padding: 17px 0 0;
+        margin-top: 20px;
+      }
+      #result:not(.warn) {
+        background: #edf2ef;
+      }
+      #scanTitle:focus {
+        outline: none;
+      }
+      .scan-controls input[type='range']:focus-visible {
+        outline: 2px solid var(--teal);
+      }
+      @media (max-width: 830px) {
+        #scan > .grid {
+          grid-template-columns: 1fr;
+        }
+        .lightbox {
+          padding: 14px;
+        }
+        .lightbox .row {
+          font-size: 12px;
+        }
+        .split {
+          max-width: 385px;
+        }
+        #scan > .grid {
+          gap: 14px;
+        }
+        .scan-controls {
+          padding: 18px;
+        }
+        .scan-controls .tabs button {
+          font-size: 14px;
+        }
+        .scan-controls .tabs {
+          flex-wrap: wrap;
+        }
+        .scan-controls .tabs button {
+          min-width: fit-content;
+        }
+        #goScan {
+          width: 100%;
+        }
+      }
+      @media (max-width: 600px) {
+        header > div {
+          justify-content: center;
+        }
+        nav {
+          width: 100%;
+          flex-wrap: nowrap;
+          gap: 3px;
+        }
+        nav button {
+          flex: 1;
+          white-space: nowrap;
+          padding-inline: 4px;
+          font-size: 14px;
+        }
+        .brand {
+          width: 100%;
+          justify-content: center;
+        }
+        .lightbox .row {
+          gap: 2px 10px;
+        }
+      }
+      .scrub {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 4px 0 14px;
+      }
+      .scrub button {
+        min-width: 46px;
+        padding: 6px;
+        line-height: 1;
+        font-size: 20px;
+      }
+      .scrub input {
+        margin: 0;
+        min-width: 0;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #scan h1 {
+        font-size: clamp(30px, 3.4vw, 49px);
+      }
+      #scan > .grid {
+        margin-top: 16px;
+      }
+      .lightbox {
+        justify-content: center;
+        gap: 8px;
+      }
+      .split {
+        max-width: 525px;
+      }
+      .scan-controls .tabs {
+        margin: 12px 0;
+      }
+      .scan-controls .hint {
+        margin: 8px 0 0;
+      }
+      .scan-controls h2 {
+        margin-bottom: 10px;
+      }
+      @media (max-width: 830px) {
+        .split {
+          max-width: 385px;
+          margin: 6px auto;
+        }
+        .lightbox {
+          gap: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="brand"><img alt="" src="{{SEAL}}" />BALM</div>
+        <nav aria-label="Tour">
+          <button id="compare" aria-pressed="true">Labs</button>
+          <button id="imaging" aria-pressed="false">Imaging</button>
+          <button id="browse" aria-pressed="false">Portal tour</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <p id="err" role="status">
+        Loading the offline example… If this persists, open the generated tour in a browser with
+        JavaScript enabled.
+      </p>
+      <section id="demo" hidden>
+        <div class="intro">
+          <div class="eyebrow">BALM Lens &nbsp; / &nbsp; Synthetic case</div>
+          <h1>What changed between visits?</h1>
+          <p>
+            Two reports, three months apart. Compare the readings, then see what happens when one
+            needs a second look.
+          </p>
+        </div>
+        <div class="grid">
+          <article>
+            <div class="eyebrow">01 &nbsp; / &nbsp; Compare results</div>
+            <h2>Metabolic panel</h2>
+            <div class="tabs" role="group" aria-label="Choose a test">
+              <button id="glucose" aria-pressed="true">Glucose</button
+              ><button id="a1c" aria-pressed="false">Hemoglobin A1c</button>
+            </div>
+            <div class="values">
+              <div>
+                <div class="date">Jun 2, 2026</div>
+                <strong id="v0"></strong>
+              </div>
+              <div>
+                <div class="date">Sep 8, 2026</div>
+                <strong id="v1"></strong>
+              </div>
+            </div>
+            <div class="outcome" id="diff" aria-live="polite">
+              <strong id="delta"></strong>
+              <p id="explain"></p>
+            </div>
+            <div class="actions"><button id="hold">Mark June as unconfirmed</button></div>
+          </article>
+          <article class="casejob">
+            <div class="eyebrow">02 &nbsp; / &nbsp; Check the export</div>
+            <h2>Does the export match?</h2>
+            <p>
+              Compare the September reading with a sample FHIR file. Change just the exported number
+              and run the same check again.
+            </p>
+            <div id="result" class="outcome" aria-live="polite">
+              <strong id="match"></strong>
+              <p id="status"></p>
+            </div>
+            <div class="actions">
+              <button id="change">Change exported value</button
+              ><button id="reset">Reset case</button>
+            </div>
+            <details>
+              <summary>Inspect the FHIR data</summary>
+              <pre id="json"></pre>
+            </details>
+            <button class="link" id="see">See the original Labs screen →</button>
+          </article>
+        </div>
+        <div id="sample-next">
+          <span class="hint">Independent sample &nbsp; · &nbsp; Public research MRI</span>
+          <button class="primary" id="goScan">Explore the MRI →</button>
+        </div>
+      </section>
+      <section id="scan" hidden>
+        <div class="eyebrow">Imaging Review &nbsp; / &nbsp; OpenNeuro ds000114 · CC0</div>
+        <h1 id="scanTitle" tabindex="-1">Brain MRI · T1-weighted</h1>
+        <p>
+          Move through 15 slices of a real research MRI. Drag the divider to compare two display
+          settings on the same slice.
+        </p>
+        <div class="grid">
+          <figure class="lightbox">
+            <div class="row"><b>Reference</b><span>Adjusted</span></div>
+            <div class="split" id="split">
+              <canvas
+                id="original"
+                width="204"
+                height="204"
+                role="img"
+                aria-label="Axial T1-weighted brain MRI from a CC0 OpenNeuro research dataset."
+              ></canvas>
+              <canvas id="adjusted" width="204" height="204" aria-hidden="true"></canvas>
+              <span class="grip" aria-hidden="true">↔</span>
+              <input
+                id="divider"
+                aria-label="Reference view percentage"
+                type="range"
+                min="0"
+                max="100"
+                value="42"
+              />
+            </div>
+            <figcaption class="row">
+              <span>Axial &nbsp; · &nbsp; 16-bit grayscale</span
+              ><output id="share" for="divider"></output>
+            </figcaption>
+          </figure>
+          <article class="scan-controls">
+            <div class="eyebrow">T1 &nbsp; / &nbsp; Axial series</div>
+            <h2>Explore the slices</h2>
+            <label for="slice">Slice <output id="sliceVal" for="slice"></output></label>
+            <div class="scrub">
+              <button id="before" aria-label="Previous slice">←</button
+              ><input id="slice" type="range" min="1" max="15" value="3" /><button
+                id="after"
+                aria-label="Next slice"
+              >
+                →
+              </button>
+            </div>
+            <p>
+              Try <strong>More contrast</strong>, then widen the window. The right side changes
+              while the reference stays fixed.
+            </p>
+            <div class="tabs" role="group" aria-label="Display presets">
+              <button id="broad" aria-pressed="false">Wide</button>
+              <button id="dark" aria-pressed="false">More contrast</button>
+              <button id="light" aria-pressed="false">Soft</button>
+            </div>
+            <label for="width">Window width <output for="width" id="widthVal"></output></label>
+            <input type="range" id="width" min="100" max="2600" value="680" />
+            <label for="center">Window center <output for="center" id="centerVal"></output></label>
+            <input type="range" id="center" min="0" max="2200" value="525" />
+            <div class="actions">
+              <button id="invert" aria-pressed="false">Invert tones</button
+              ><button id="resetImage">Reset view</button>
+            </div>
+            <div class="sample">
+              <span>Sample pixel · column 131, row 104</span
+              ><span>Stored: <output id="stored"></output></span
+              ><span>Displayed: <output id="displayed"></output> / 255</span>
+            </div>
+            <p class="hint">
+              Each slice has its own pixel values. Contrast changes the displayed shade, not the
+              stored value.
+            </p>
+            <button class="link" id="seeStudy">See this MRI in the portal →</button>
+          </article>
+        </div>
+      </section>
+      <section id="gallery" hidden>
+        <div class="eyebrow">Portal tour &nbsp; / &nbsp; Demo account</div>
+        <div class="row">
+          <h1 tabindex="-1" id="scene"></h1>
+          <div class="buttons">
+            <button id="prev" aria-label="Previous screen">←</button
+            ><select id="viewPick" aria-label="Screen"></select
+            ><button id="next" aria-label="Next screen">→</button>
+          </div>
+        </div>
+        <p id="caption"></p>
+        <button class="viewer" id="show" aria-label="Enlarge screenshot">
+          <img alt="" id="screen" />
+        </button>
+        <div class="row">
+          <p class="hint">
+            Eight captures of the deployed build plus two local portal views of the public MRI.
+            Select any image to enlarge it.
+          </p>
+          <button id="back" class="primary">Back to the lab example</button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Offline · Fictional labs and a separate public MRI · No clinical interpretation</span>
+      <details>
+        <summary>How this works &amp; licenses</summary>
+        <p>
+          Uses the portal’s Lens and imaging display code. The public MRI is separate from the
+          fictional lab case. It comes from Gorgolewski et al., A test-retest fMRI dataset for
+          motor, language and spatial attention functions (OpenNeuro ds000114, version 1.0.2, CC0,
+          DOI 10.18112/openneuro.ds000114.v1.0.2). This example shows 15 resampled near-axial planes
+          from the anatomical T1-weighted NIfTI volume, not a DICOM import. The surrounding controls
+          are a teaching example, not the signed-in app. No server, model or real export is
+          involved. The two dates and readings come from the portal self-check. Changing the export
+          changes only the sample in memory.
+        </p>
+        <pre>{{LICENSES}}</pre>
+      </details>
+    </footer>
+    <dialog aria-label="Screenshot detail">
+      <div class="row"><button id="larger">Zoom in</button><button id="close">Close</button></div>
+      <div id="zoom"><img alt="" id="big" /></div>
+    </dialog>
+    <script type="module">
+      import { plan, verifyBundle } from '{{LENS}}';
+      import { buildLUT, applyLUT, decodePNG } from '{{IMAGING}}';
+      import { study, side, indices } from '{{STUDY}}';
+      const shots = {{SCREENS}};
+      const mriFrames = {{MRI}};
+      const descriptions = {
+        labs: [
+          'Labs',
+          'Look at the Change column. The portal shows a relative change. The example compares the same readings in their original units.',
+        ],
+        timeline: [
+          'Timeline',
+          'Filter the case by date or source to place the lab reports, imaging and visit in order.',
+        ],
+        'imaging-viewer': [
+          'Imaging Review',
+          'BALM’s imaging module displaying slice 3 of a public T1-weighted MRI. The local demo supplies the frames and study list.',
+        ],
+        consents: [
+          'Consents',
+          'Storage and AI assistance are separate permissions. Check each switch before enabling a service.',
+        ],
+        home: [
+          'Today',
+          'The workspace groups tools by purpose. The DNA/RNA card here is marked “Coming soon.”',
+        ],
+        records: [
+          'Records',
+          'The condition was entered by hand. The list keeps that origin visible.',
+        ],
+        'imaging-list': [
+          'Imaging studies',
+          'This local portal fixture lists one public OpenNeuro series with 15 images. No acquisition date is supplied.',
+        ],
+        onboarding: [
+          'Getting started',
+          'The first screen introduces records, permissions and account history.',
+        ],
+        account: [
+          'Account',
+          'Profile, security, consent, downloads and access history live together.',
+        ],
+        login: ['Sign in', 'The deployed sign-in form. This is a screenshot, not a login prompt.'],
+      };
+      const $ = (id) => document.getElementById(id);
+      const tests = {
+        glucose: ['Glucose', '2345-7', 'mg/dL', 104, 112, 113],
+        a1c: ['Hemoglobin A1c', '4548-4', '%', 5.8, 6.1, 6.2],
+      };
+      let test = 'glucose',
+        pending = false,
+        altered = false;
+      function paint() {
+        const [name, code, unit, a, b, changed] = tests[test];
+        const rows = [a, b].map((n, i) => ({
+          group: test,
+          key: test,
+          loinc: code,
+          name_raw: name,
+          name,
+          fact_id: `${test}-${i}`,
+          report_id: `r${i}`,
+          confirm_status: 'human',
+          needs_confirm: !i && pending,
+          collected: ['2026-06-02', '2026-09-08'][i],
+          value_kind: 'number',
+          value_raw: String(n),
+          unit_raw: unit,
+          unit_ucum: unit,
+          number: n,
+          canonical_value: n,
+          canonical_unit: unit,
+        }));
+        const m = plan(rows),
+          value = altered ? changed : b;
+        const bundle = {
+          resourceType: 'Bundle',
+          type: 'collection',
+          entry: [
+            {
+              resource: {
+                resourceType: 'Observation',
+                identifier: [{ system: 'https://balm.example.com/labs', value: `${test}-1` }],
+                subject: { reference: 'Patient/self' },
+                status: 'final',
+                code: { text: name, coding: [{ system: 'http://loinc.org', code }] },
+                effectiveDateTime: '2026-09-08',
+                valueQuantity: { value, system: 'http://unitsofmeasure.org', code: unit, unit },
+              },
+            },
+          ],
+        };
+        const check = verifyBundle(rows[1], bundle);
+        for (const k of Object.keys(tests)) $(k).setAttribute('aria-pressed', String(test === k));
+        rows.forEach((r, i) => {
+          const el = document.createElement('small');
+          el.textContent = unit;
+          $('v' + i).replaceChildren(String(r.number) + ' ', el);
+        });
+        $('diff').classList.toggle('warn', m.delta === null);
+        $('delta').textContent =
+          m.delta === null
+            ? 'Comparison paused'
+            : m.delta + (unit === '%' ? ' percentage points' : ' ' + unit);
+        $('explain').textContent =
+          m.reason ||
+          'September minus June, using the collection dates. Both readings are confirmed.';
+        $('hold').textContent = pending ? 'Restore confirmed reading' : 'Mark June as unconfirmed';
+        $('result').classList.toggle('warn', !check.ok);
+        $('match').textContent = check.ok ? 'Observation matches' : 'Export mismatch';
+        $('status').textContent =
+          `${name} · record ${b} ${unit} · export ${value} ${unit}. ` +
+          (check.ok
+            ? 'Only this result was checked.'
+            : 'The exported number differs from the source.');
+        $('change').textContent = altered ? 'Restore export' : 'Change exported value';
+        $('json').textContent = JSON.stringify(bundle, null, 2);
+      }
+      for (const k of Object.keys(tests))
+        $(k).onclick = () => {
+          test = k;
+          pending = altered = false;
+          paint();
+        };
+      $('hold').onclick = () => {
+        pending = !pending;
+        paint();
+      };
+      $('change').onclick = () => {
+        altered = !altered;
+        paint();
+      };
+      $('reset').onclick = () => {
+        test = 'glucose';
+        altered = pending = false;
+        document.querySelector('article details').open = false;
+        paint();
+      };
+      const keys = Object.keys(shots),
+        pick = $('viewPick');
+      keys.forEach((k, i) =>
+        pick.add(new Option(`${i + 1} / ${keys.length}   ${descriptions[k][0]}`, k)),
+      );
+      function display(index) {
+        pick.selectedIndex = (index + keys.length) % keys.length;
+        const key = pick.value;
+        const [label, note] = descriptions[key];
+        $('scene').textContent = label;
+        $('caption').textContent = note;
+        $('screen').alt = 'BALM — ' + label;
+        $('screen').src = shots[key];
+      }
+      const planes = await study(mriFrames, decodePNG);
+      let inputs = planes[2];
+      const pixelIndex = 103 * side + 130;
+      const presets = { broad: [2000, 1020], dark: [520, 520], light: [1250, 640] };
+      const original = { width: 970, center: 555 };
+      function renderFrame(id, settings) {
+        const canvas = $(id);
+        const context = canvas.getContext('2d');
+        const frame = context.createImageData(side, side);
+        const map = buildLUT({ ...settings, maxStored: 4095 });
+        applyLUT(inputs, 1, map, frame.data);
+        context.putImageData(frame, 0, 0);
+        return frame.data[pixelIndex * 4];
+      }
+      function refreshImage() {
+        const width = $('width').valueAsNumber,
+          center = $('center').valueAsNumber;
+        const invert = $('invert').getAttribute('aria-pressed') === 'true';
+        for (const [id, [w, c]] of Object.entries(presets)) {
+          $(id).setAttribute('aria-pressed', String(w === width && c === center && !invert));
+        }
+        $('widthVal').value = width;
+        $('centerVal').value = center;
+        $('stored').value = inputs[pixelIndex];
+        $('displayed').value = renderFrame('adjusted', { width, center, invert });
+      }
+      function setWindow(width, center) {
+        $('width').value = width;
+        $('center').value = center;
+        $('invert').setAttribute('aria-pressed', 'false');
+        refreshImage();
+      }
+      function splitView() {
+        const amount = $('divider').value + '%';
+        $('split').style.setProperty('--at', amount);
+        $('share').value = amount + ' reference';
+        $('divider').setAttribute('aria-valuetext', $('share').value);
+      }
+      for (const [id, values] of Object.entries(presets))
+        $(id).onclick = () => setWindow(...values);
+      $('width').oninput = $('center').oninput = refreshImage;
+      $('divider').oninput = splitView;
+      $('invert').onclick = () => {
+        $('invert').setAttribute(
+          'aria-pressed',
+          String($('invert').getAttribute('aria-pressed') !== 'true'),
+        );
+        refreshImage();
+      };
+      function selectSlice(n) {
+        const i = Math.max(0, Math.min(planes.length - 1, n - 1));
+        inputs = planes[i];
+        $('slice').value = i + 1;
+        $('sliceVal').value = `${i + 1} of ${planes.length}`;
+        $('slice').setAttribute(
+          'aria-valuetext',
+          `${i + 1} of ${planes.length}, plane ${indices[i]}`,
+        );
+        $('before').disabled = i === 0;
+        $('after').disabled = i === planes.length - 1;
+        renderFrame('original', original);
+        refreshImage();
+      }
+      $('before').onclick = () => selectSlice($('slice').valueAsNumber - 1);
+      $('after').onclick = () => selectSlice($('slice').valueAsNumber + 1);
+      $('slice').oninput = () => selectSlice($('slice').valueAsNumber);
+      $('resetImage').onclick = () => {
+        $('slice').value = 3;
+        selectSlice(3);
+        setWindow(680, 525);
+        $('divider').value = 42;
+        splitView();
+      };
+      let returnTo = 'demo';
+      const destinations = { compare: 'demo', imaging: 'scan', browse: 'gallery' };
+      function visit(page) {
+        for (const [id, name] of Object.entries(destinations)) {
+          $(name).hidden = page !== name;
+          $(id).setAttribute('aria-pressed', String(page === name));
+        }
+        if (page !== 'gallery') returnTo = page;
+        $('back').textContent = returnTo === 'scan' ? 'Back to imaging' : 'Back to the lab example';
+        window.scrollTo(0, 0);
+      }
+      for (const [id, page] of Object.entries(destinations)) $(id).onclick = () => visit(page);
+      $('goScan').onclick = () => {
+        visit('scan');
+        $('scanTitle').focus({ preventScroll: true });
+      };
+      $('back').onclick = () => {
+        visit(returnTo);
+        $(returnTo === 'scan' ? 'imaging' : 'compare').focus();
+      };
+      function openScreen(key) {
+        display(keys.indexOf(key));
+        visit('gallery');
+        $('scene').focus({ preventScroll: true });
+      }
+      $('see').onclick = () => openScreen('labs');
+      $('seeStudy').onclick = () => openScreen('imaging-viewer');
+      $('prev').onclick = () => display(pick.selectedIndex - 1);
+      $('next').onclick = () => display(pick.selectedIndex + 1);
+      pick.onchange = () => display(pick.selectedIndex);
+      const dialog = document.querySelector('dialog');
+      $('show').onclick = () => {
+        $('big').src = $('screen').src;
+        $('big').alt = $('screen').alt;
+        dialog.showModal();
+        if (innerWidth < 760) {
+          $('larger').click();
+          $('zoom').scrollLeft = 320;
+          $('zoom').scrollTop = 150;
+        }
+      };
+      $('close').onclick = () => dialog.close();
+      $('larger').onclick = () => {
+        $('larger').textContent = $('zoom').classList.toggle('enlarge') ? 'Fit image' : 'Zoom in';
+      };
+      dialog.onclose = () => {
+        $('zoom').scrollTo(0, 0);
+        $('zoom').classList.remove('enlarge');
+        $('larger').textContent = 'Zoom in';
+        $('show').focus();
+      };
+      selectSlice(3);
+      splitView();
+      paint();
+      display(0);
+      $('err').hidden = true;
+      $('demo').hidden = false;
+    </script>
+  </body>
+</html>

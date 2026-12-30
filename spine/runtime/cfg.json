@@ -1,0 +1,5 @@
+{
+  "max_wetlab_rounds": 3,
+  "escalate_to_human_on": ["gate_fail", "ambiguity", "novel_resistance"],
+  "local_allowlist": ["127.0.0.1:4000", "127.0.0.1:8090"]
+}

@@ -1,0 +1,52 @@
+# secure-links private upstream side — nginx template (primary).
+#
+# Renders onto the PRIVATE host that fronts the AI gateway / literature
+# service. Terminate mutual TLS there, proxy to the service on its private
+# address. This template is documentation for the operator GO; the kit's
+# offline tests never run it against a real host.
+#
+# Invariants (checked by tests/deploy/test_secure_links.py):
+#   - client verification ON against the CA that signed the forwarder certs
+#   - TLS 1.2 minimum, no cipher/verification downgrades
+#   - no request/response body or header logging (audit only)
+#   - loopback-only listener unless the operator explicitly binds the private
+#     interface; never 0.0.0.0 without an operator decision
+#
+# Render: substitute {{PLACEHOLDERS}} at deploy time (operator GO required).
+
+server {
+    # Private listener. Bind the private interface only; the BALM side reaches
+    # it through its own dedicated tunnel/forward pair, never the public net.
+    listen {{PRIVATE_ADDR}}:{{PORT}} ssl;
+    server_name {{UPSTREAM_HOST}};
+
+    # --- mutual TLS -------------------------------------------------------
+    ssl_certificate     {{SERVER_CERT}};
+    ssl_certificate_key {{SERVER_KEY}};          # mode 0400, root-owned
+    ssl_client_certificate {{CLIENT_CA}};        # CA that signed forwarder certs
+    ssl_verify_client on;                        # required: no anonymous clients
+    ssl_verify_depth 2;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers on;
+    # No ssl_ciphers override here: use the distro's vetted list. Do not add
+    # EXPORT/NULL/RC4/3DES or any verify-off directive; none exists in this kit.
+
+    # --- hardening ---------------------------------------------------------
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    # Body/header logging off: the audit trail lives in the app, not nginx.
+    access_log off;
+    error_log {{ERROR_LOG}} warn;
+
+    # --- proxy to the private service --------------------------------------
+    location / {
+        proxy_pass {{SERVICE_UPSTREAM}};
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        # Forwarder identity travels in the verified client cert, not a header;
+        # do not add Authorization here — BALM's own key allow signs the call.
+        proxy_read_timeout 120s;
+        proxy_send_timeout 120s;
+        # Never buffer bodies to disk on this path.
+        proxy_request_buffering off;
+    }
+}

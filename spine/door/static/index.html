@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>BALM · Your case</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><span class="brand">BALM<span class="brand-dot" aria-hidden="true"> ●</span></span><span class="badge">Synthetic demo</span></header>
+  <main id="main" tabindex="-1">
+    <p class="demo-note">Practice only. Use fictional SYN- details. Do not enter real medical or personal information.</p>
+    <nav id="nav" aria-label="Your steps" hidden>
+      <button type="button" data-view="profile">Your details</button>
+      <button type="button" data-view="consent">Your choices</button>
+      <button type="button" data-view="interview">Interview</button>
+      <button type="button" data-view="status">Your case</button>
+    </nav>
+    <p id="message" role="status" aria-live="polite" hidden></p>
+    <section data-page="welcome">
+      <p class="eyebrow">A place to begin</p>
+      <h1>Your story.<br>Your choice.</h1>
+      <p class="lede">Make a place for your details, choose what you share, and see where your case stands.</p>
+      <ol class="welcome-steps"><li>Tell us a little about you.</li><li>Choose what you give permission for.</li><li>Open your interview and follow your case.</li></ol>
+      <button class="primary" type="button" data-view="register">Begin the demo</button>
+      <p class="quiet">Nothing runs just because you open this page.</p>
+    </section>
+    <section data-page="register" hidden>
+      <p class="eyebrow">Step 1 · A place for your details</p><h1>Welcome in.</h1>
+      <p>Use the demo access code from your operator. This does not send an email or start a review.</p>
+      <form id="register-form">
+        <label for="access-code">Demo access code</label><input id="access-code" type="password" autocomplete="off" required maxlength="256">
+        <label for="name">Fictional name</label><input id="name" name="name" placeholder="SYN-Demo-01" pattern="SYN-[A-Za-z0-9 _\-]+" maxlength="64" required autocomplete="off" aria-describedby="name-help">
+        <small id="name-help">Start with SYN-. Do not use a real name.</small>
+        <label for="email">Fictional email</label><input id="email" name="email" type="email" placeholder="SYN-demo-01@example.invalid" maxlength="72" required autocomplete="off" aria-describedby="email-help">
+        <small id="email-help">Start with SYN- and end with @example.invalid. No email will be sent.</small>
+        <label for="contact">How would you prefer updates?</label><select id="contact" name="preferred_contact"><option value="portal">Here, on this page</option><option value="email">Email (preference only; demo sends nothing)</option><option value="none">No contact</option></select>
+        <button class="primary" type="submit">Save and continue</button>
+      </form>
+    </section>
+    <section data-page="profile" hidden>
+      <p class="eyebrow">Step 2 · Your details</p><h1>A little about you.</h1>
+      <p id="greeting"></p><p>You can leave a question blank. Use made-up details for this demo.</p>
+      <form id="profile-form">
+        <div id="profile-first">
+          <label for="birth-date">Fictional date of birth <span>(optional)</span></label><input type="date" id="birth-date" min="1900-01-01">
+          <label for="gender">Gender in your record <span>(optional)</span></label><select id="gender"><option value="">Leave blank</option><option value="female">Female</option><option value="male">Male</option><option value="other">Another gender</option><option value="unknown">Prefer not to say</option></select>
+          <button type="button" class="primary" id="profile-next">Next: language</button>
+        </div>
+        <div id="profile-second" hidden>
+          <label for="language">Preferred language <span>(optional)</span></label><select id="language"><option value="">Leave blank</option><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option><option value="und">Not specified</option></select>
+          <p class="quiet">Your answers are saved only when you choose Save details. This is not permission to start a review.</p>
+          <div class="actions"><button type="button" id="profile-back">Back</button><button class="primary" type="submit">Save details</button></div>
+          <button type="button" class="text-button" data-view="consent">Skip details for now</button>
+        </div>
+      </form>
+    </section>
+    <section data-page="consent" hidden>
+      <p class="eyebrow">Step 3 · Your choices</p><h1>You choose what happens.</h1>
+      <p>Read the permission form and choose what you agree to. Opening it does not sign it.</p>
+      <p>The form opens in the local permission service. It may ask for a separate operator access code.</p>
+      <a id="consent-link" class="button primary" target="_blank" rel="noopener noreferrer" aria-disabled="true">Open permission form</a>
+      <p class="quiet">This page does not claim that you have signed. Return here when you are ready.</p>
+      <button type="button" data-view="interview">Continue to interview</button>
+    </section>
+    <section data-page="interview" hidden>
+      <p class="eyebrow">Step 4 · Your story</p><h1>One question at a time.</h1>
+      <p>The interview gives you space to share your story. You can say “I don’t know” or take a break.</p>
+      <button id="start-interview" type="button" class="primary">Open the interview</button>
+      <a id="interview-link" class="button primary" target="_blank" rel="noopener noreferrer" hidden>Go to your interview</a>
+      <p class="quiet">If the interview is not connected, we will tell you. We will not mark it as started.</p>
+      <button type="button" data-view="status">See your case</button>
+    </section>
+    <section data-page="status" hidden>
+      <p class="eyebrow">Your case</p><h1>Where things stand.</h1>
+      <p id="case-summary" role="status" aria-live="polite"></p>
+      <div id="case-list"></div>
+      <p id="timeline-note" class="quiet"></p>
+      <button type="button" id="refresh-status">Refresh case history</button>
+    </section>
+    <footer><span>Your pace. Your choices.</span><button id="logout" class="text-button" type="button" hidden>End demo session</button></footer>
+  </main>
+</body>
+</html>

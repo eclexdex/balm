@@ -1,0 +1,8 @@
+NOTICE — third-party components in this directory
+
+three.js — 3D graphics library
+  Copyright (c) 2010-2025 three.js authors
+  License: MIT (see THREE-LICENSE in this directory)
+  https://github.com/mrdoob/three.js
+  Files: three.core.min.js, three.module.min.js (unmodified distributions).
+  Used by the Swarm lane's spatial view (static/lanes/swarm/spatial.js).

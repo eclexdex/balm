@@ -1,0 +1,5 @@
+gene	acc	kind	ensembl
+KRAS	NM_033360.4	mane_select	ENST00000311936.9
+SYNG1	NM_999999.1	mane_select	
+SYNG2	NM_888888.1	mane_plus	
+BRAF	NM_004333.6	mane_select	ENST00000646891.2

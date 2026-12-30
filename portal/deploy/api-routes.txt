@@ -1,0 +1,387 @@
+# deploy/api-routes.txt — REGENERATED from the real app route table (OPS-C).
+# Source: tmp/OPS/dump_routes.py — imports balm.core.web.create_app with a test
+# Settings + all default lanes, lists every /api route, substitutes {params} with 1
+# (safe: the endpoint adapter answers 401 before any handler runs).
+# Format: METHOD PATH EXPECTED[,EXPECTED] # note
+#   * Expected = statuses accepted for an UNAUTHENTICATED request: 401/403 for
+#     authed routes; 400/401 for the five pre-auth endpoints (no CSRF pre-session
+#     per ERRATA E9, but Origin-checked). 200 unauth = FINDING. 404/5xx = FAIL.
+#   * Regenerated 2026-11-10 from the full app (every lane) by probing each route with NO
+#     session; tests/deploy/test_api_routes_list.py keeps this list equal to the route table
+#     and fails if any route outside the pre-auth set answers without a session.
+#   * The two link look-ups (invite, reset) answer 404 for an unknown link: that IS their
+#     expected unauthenticated answer.
+#   * OPS owns this file (deploy/ = OPS zone).
+DELETE /api/admin/invites/1 401,403 # params substituted for probing
+DELETE /api/advocacy/gaps/1 401,403 # params substituted for probing
+DELETE /api/advocacy/profile 401,403
+DELETE /api/advocacy/requests/1 401,403 # params substituted for probing
+DELETE /api/ask/history 401,403
+DELETE /api/ask/threads/1 401,403 # params substituted for probing
+DELETE /api/ask/turns/1 401,403 # params substituted for probing
+DELETE /api/careteam/people/1 401,403 # params substituted for probing
+DELETE /api/case/cases/1 401,403 # params substituted for probing
+DELETE /api/case/links/1 401,403 # params substituted for probing
+DELETE /api/case/notes/1 401,403 # params substituted for probing
+DELETE /api/case/sheets/1 401,403 # params substituted for probing
+DELETE /api/genomics/files/1 401,403 # params substituted for probing
+DELETE /api/genomics/pgx 401,403
+DELETE /api/genomics/pgx/1 401,403 # params substituted for probing
+DELETE /api/genomics/rna/comparisons/1 401,403 # params substituted for probing
+DELETE /api/genomics/rna/datasets/1 401,403 # params substituted for probing
+DELETE /api/helper/support/1 401,403 # params substituted for probing
+DELETE /api/helper/threads/1 401,403 # params substituted for probing
+DELETE /api/imaging/notes/1 401,403 # params substituted for probing
+DELETE /api/imaging/studies/1 401,403 # params substituted for probing
+DELETE /api/insights/explain/1 401,403 # params substituted for probing
+DELETE /api/labs/reports/1 401,403 # params substituted for probing
+DELETE /api/library/items/1 401,403 # params substituted for probing
+DELETE /api/library/notes/1 401,403 # params substituted for probing
+DELETE /api/lit/team-chat/1 401,403 # params substituted for probing
+DELETE /api/meds/meds/1 401,403 # params substituted for probing
+DELETE /api/meds/meds/1/checkin/1 401,403 # params substituted for probing
+DELETE /api/proof/packs/1 401,403 # params substituted for probing
+DELETE /api/records/documents/1 401,403 # params substituted for probing
+DELETE /api/records/items/1 401,403 # params substituted for probing
+DELETE /api/trials/cases/1 401,403 # params substituted for probing
+DELETE /api/trials/saved/1 401,403 # params substituted for probing
+DELETE /api/visit/followups/1 401,403 # params substituted for probing
+DELETE /api/visit/visits/1 401,403 # params substituted for probing
+DELETE /api/visit/visits/1/attachments/1 401,403 # params substituted for probing
+DELETE /api/watch/items/1 401,403 # params substituted for probing
+DELETE /api/watch/items/1/events/1 401,403 # params substituted for probing
+GET /api/account/consent-texts 401,403
+GET /api/account/consents 401,403
+GET /api/account/export/1 401,403 # params substituted for probing
+GET /api/account/export/status/1 401,403 # params substituted for probing
+GET /api/account/history 401,403
+GET /api/account/history/1/proof 401,403 # params substituted for probing
+GET /api/account/profile 401,403
+GET /api/account/sessions 401,403
+GET /api/account/summary 401,403
+GET /api/admin/audit/verify 401,403
+GET /api/admin/cards 401,403
+GET /api/admin/health 401,403
+GET /api/admin/invites 401,403
+GET /api/admin/users 401,403
+GET /api/advocacy/history 401,403
+GET /api/advocacy/letters/1/file 401,403 # params substituted for probing
+GET /api/advocacy/linkable 401,403
+GET /api/advocacy/overview 401,403
+GET /api/advocacy/profile 401,403
+GET /api/advocacy/requests 401,403
+GET /api/advocacy/requests/1 401,403 # params substituted for probing
+GET /api/anchor/anchors 401,403
+GET /api/anchor/proof/1 401,403 # params substituted for probing
+GET /api/anchor/status 401,403
+GET /api/ask/overview 401,403
+GET /api/ask/threads 401,403
+GET /api/ask/threads/1 401,403 # params substituted for probing
+GET /api/auth/invite/1 404 # unauth by design (link look-up; unknown link)
+GET /api/auth/reset/1 404 # unauth by design (link look-up; unknown link)
+GET /api/auth/session 401,403
+GET /api/careteam/contacts/1 401,403 # params substituted for probing
+GET /api/careteam/allows 401,403
+GET /api/careteam/allows/1 401,403 # params substituted for probing
+GET /api/careteam/allows/1/packs 401,403 # params substituted for probing
+GET /api/careteam/packs 401,403
+GET /api/careteam/packs/1 401,403 # params substituted for probing
+GET /api/careteam/people 401,403
+GET /api/careteam/people/1 401,403 # params substituted for probing
+GET /api/careteam/people/1/allows 401,403 # params substituted for probing
+GET /api/careteam/summary 401,403
+GET /api/case/cases 401,403
+GET /api/case/cases/1 401,403 # params substituted for probing
+GET /api/case/cases/1/history 401,403 # params substituted for probing
+GET /api/case/cases/1/links 401,403 # params substituted for probing
+GET /api/case/cases/1/notes 401,403 # params substituted for probing
+GET /api/case/cases/1/sheets 401,403 # params substituted for probing
+GET /api/case/sheets/1 401,403 # params substituted for probing
+GET /api/case/sheets/1/print 401,403 # params substituted for probing
+GET /api/case/summary 401,403
+GET /api/genomics/availability 401,403
+GET /api/genomics/export 401,403
+GET /api/genomics/files 401,403
+GET /api/genomics/files/1 401,403 # params substituted for probing
+GET /api/genomics/jobs/1 401,403 # params substituted for probing
+GET /api/genomics/pgx 401,403
+GET /api/genomics/rna/comparisons/1 401,403 # params substituted for probing
+GET /api/genomics/rna/datasets 401,403
+GET /api/genomics/rna/datasets/1 401,403 # params substituted for probing
+GET /api/genomics/variants 401,403
+GET /api/genomics/variants/1 401,403 # params substituted for probing
+GET /api/helper/support 401,403
+GET /api/helper/support/inbox 401,403
+GET /api/helper/threads 401,403
+GET /api/helper/threads/1 401,403 # params substituted for probing
+GET /api/home/cards 401,403
+GET /api/home/catalog 401,403
+GET /api/imaging/frame/1 401,403 # params substituted for probing
+GET /api/imaging/jobs/1 401,403 # params substituted for probing
+GET /api/imaging/studies 401,403
+GET /api/imaging/studies/1 401,403 # params substituted for probing
+GET /api/imaging/studies/1/export 401,403 # params substituted for probing
+GET /api/imaging/summary 401,403
+GET /api/imaging/thumb/1 401,403 # params substituted for probing
+GET /api/insights/analytes/1 401,403 # params substituted for probing
+GET /api/insights/cooccurrence 401,403
+GET /api/insights/explains/1 401,403 # params substituted for probing
+GET /api/insights/flags 401,403
+GET /api/insights/overview 401,403
+GET /api/insights/summary 401,403
+GET /api/interview/conversations 401,403
+GET /api/interview/sessions 401,403
+GET /api/interview/sessions/1 401,403 # params substituted for probing
+GET /api/interview/sessions/1/export 401,403 # params substituted for probing
+GET /api/interview/shared 401,403
+GET /api/interview/sharing 401,403
+GET /api/interview/sharing/code 401,403
+GET /api/interview/summary 401,403
+GET /api/labs/analytes/1 401,403 # params substituted for probing
+GET /api/labs/audit 401,403
+GET /api/labs/confirm-queue 401,403
+GET /api/labs/fhir 401,403
+GET /api/labs/jobs/1 401,403 # params substituted for probing
+GET /api/labs/prefs 401,403
+GET /api/labs/reports 401,403
+GET /api/labs/reports/1 401,403 # params substituted for probing
+GET /api/labs/reports/1/fhir 401,403 # params substituted for probing
+GET /api/labs/results 401,403
+GET /api/labs/summary 401,403
+GET /api/labs/table 401,403
+GET /api/labs/timeline 401,403
+GET /api/library/cite/1 401,403 # params substituted for probing
+GET /api/library/doc/1 401,403 # params substituted for probing
+GET /api/library/export 401,403
+GET /api/library/items 401,403
+GET /api/library/items/1 401,403 # params substituted for probing
+GET /api/library/items/1/notes 401,403 # params substituted for probing
+GET /api/library/stats 401,403
+GET /api/library/summary 401,403
+GET /api/lit/team-chat 401,403
+GET /api/lit/team-chat/1 401,403 # params substituted for probing
+GET /api/lit/team-chat/1/cite/1 401,403 # params substituted for probing
+GET /api/lit/team-chat/panel 401,403
+GET /api/meds/adherence 401,403
+GET /api/meds/export 401,403
+GET /api/meds/interactions 401,403
+GET /api/meds/interactions/jobs/1 401,403 # params substituted for probing
+GET /api/meds/meds 401,403
+GET /api/meds/meds/1 401,403 # params substituted for probing
+GET /api/meds/summary 401,403
+GET /api/onboard/progress 401,403
+GET /api/onboard/state 401,403
+GET /api/onboard/tuning 401,403
+GET /api/onboard/voice 401,403
+GET /api/proof/admin/chain 401,403
+GET /api/proof/anchors 401,403
+GET /api/proof/audit 401,403
+GET /api/proof/chain 401,403
+GET /api/proof/packs 401,403
+GET /api/proof/packs/1 401,403 # params substituted for probing
+GET /api/proof/proof/1 401,403 # params substituted for probing
+GET /api/proof/records 401,403
+GET /api/proof/summary 401,403
+GET /api/proof/verifier 401,403
+GET /api/records/atlas 401,403
+GET /api/records/documents 401,403
+GET /api/records/documents/1 401,403 # params substituted for probing
+GET /api/records/documents/1/file 401,403 # params substituted for probing
+GET /api/records/documents/1/preview 401,403 # params substituted for probing
+GET /api/records/documents/1/text 401,403 # params substituted for probing
+GET /api/records/export/fhir 401,403
+GET /api/records/items 401,403
+GET /api/records/items/1 401,403 # params substituted for probing
+GET /api/records/jobs/1 401,403 # params substituted for probing
+GET /api/records/proposals 401,403
+GET /api/records/search 401,403
+GET /api/records/summary 401,403
+GET /api/swarm/audit 401,403
+GET /api/swarm/records 401,403
+GET /api/swarm/runs 401,403
+GET /api/swarm/runs/1 401,403 # params substituted for probing
+GET /api/swarm/runs/1/export 401,403 # params substituted for probing
+GET /api/swarm/summary 401,403
+GET /api/timeline/events 401,403
+GET /api/timeline/export 401,403
+GET /api/timeline/summary 401,403
+GET /api/timeline/then-now 401,403
+GET /api/trials/cases 401,403
+GET /api/trials/export 401,403
+GET /api/trials/facets 401,403
+GET /api/trials/meta 401,403
+GET /api/trials/saved 401,403
+GET /api/trials/search 401,403
+GET /api/trials/summary 401,403
+GET /api/trials/trial/1 401,403 # params substituted for probing
+GET /api/visit/summary 401,403
+GET /api/visit/visits 401,403
+GET /api/visit/visits/1 401,403 # params substituted for probing
+GET /api/visit/visits/1/attachments 401,403 # params substituted for probing
+GET /api/visit/visits/1/attachments/1/file 401,403 # params substituted for probing
+GET /api/visit/visits/1/followups 401,403 # params substituted for probing
+GET /api/watch/board 401,403
+GET /api/watch/items 401,403
+GET /api/watch/items/1 401,403 # params substituted for probing
+GET /api/watch/summary 401,403
+PATCH /api/advocacy/letters/1 401,403 # params substituted for probing
+PATCH /api/advocacy/requests/1 401,403 # params substituted for probing
+PATCH /api/careteam/people/1 401,403 # params substituted for probing
+PATCH /api/case/cases/1 401,403 # params substituted for probing
+PATCH /api/case/notes/1 401,403 # params substituted for probing
+PATCH /api/case/sheets/1/lines/1 401,403 # params substituted for probing
+PATCH /api/library/items/1 401,403 # params substituted for probing
+PATCH /api/library/notes/1 401,403 # params substituted for probing
+PATCH /api/meds/meds/1 401,403 # params substituted for probing
+PATCH /api/records/documents/1 401,403 # params substituted for probing
+PATCH /api/records/items/1 401,403 # params substituted for probing
+PATCH /api/trials/saved/1 401,403 # params substituted for probing
+PATCH /api/visit/followups/1 401,403 # params substituted for probing
+PATCH /api/visit/visits/1 401,403 # params substituted for probing
+PATCH /api/watch/items/1 401,403 # params substituted for probing
+POST /api/account/delete 401,403
+POST /api/account/export 401,403
+POST /api/account/password 401,403
+POST /api/account/recovery/regenerate 401,403
+POST /api/account/sessions/1/revoke 401,403 # params substituted for probing
+POST /api/account/totp/confirm 401,403
+POST /api/account/totp/re-enroll 401,403
+POST /api/admin/invites 401,403
+POST /api/admin/users/1/disable 401,403 # params substituted for probing
+POST /api/admin/users/1/enable 401,403 # params substituted for probing
+POST /api/admin/users/1/reset-link 401,403 # params substituted for probing
+POST /api/admin/users/1/revoke-sessions 401,403 # params substituted for probing
+POST /api/advocacy/gaps 401,403
+POST /api/advocacy/gaps/dismiss 401,403
+POST /api/advocacy/gaps/restore 401,403
+POST /api/advocacy/requests 401,403
+POST /api/advocacy/requests/1/extension 401,403 # params substituted for probing
+POST /api/advocacy/requests/1/items/1/received 401,403 # params substituted for probing
+POST /api/advocacy/requests/1/letters 401,403 # params substituted for probing
+POST /api/advocacy/requests/1/notes 401,403 # params substituted for probing
+POST /api/advocacy/requests/1/sent 401,403 # params substituted for probing
+POST /api/advocacy/requests/1/status 401,403 # params substituted for probing
+POST /api/anchor/run 401,403
+POST /api/ask/context 401,403
+POST /api/ask/cortex 401,403
+POST /api/ask/desk/1 401,403 # params substituted for probing
+POST /api/ask/questions 401,403
+POST /api/ask/screen 401,403
+POST /api/ask/visit-clip 401,403
+POST /api/auth/enroll/confirm 400,401 # unauth by design (pre-auth endpoint)
+POST /api/auth/invite/accept 400,401 # unauth by design (pre-auth endpoint)
+POST /api/auth/login 400,401 # unauth by design (pre-auth endpoint)
+POST /api/auth/logout 401,403
+POST /api/auth/notices/seen 401,403
+POST /api/auth/reset/accept 400,401 # unauth by design (pre-auth endpoint)
+POST /api/auth/totp 400,401 # unauth by design (pre-auth endpoint)
+POST /api/careteam/allows/1/extend 401,403 # params substituted for probing
+POST /api/careteam/allows/1/packs 401,403 # params substituted for probing
+POST /api/careteam/allows/1/revoke 401,403 # params substituted for probing
+POST /api/careteam/packs/1/deliver 401,403 # params substituted for probing
+POST /api/careteam/people 401,403
+POST /api/careteam/people/1/allows 401,403 # params substituted for probing
+POST /api/case/cases 401,403
+POST /api/case/cases/1/links 401,403 # params substituted for probing
+POST /api/case/cases/1/notes 401,403 # params substituted for probing
+POST /api/case/cases/1/offers 401,403 # params substituted for probing
+POST /api/case/cases/1/plan 401,403 # params substituted for probing
+POST /api/case/cases/1/records 401,403 # params substituted for probing
+POST /api/case/cases/1/reviews 401,403 # params substituted for probing
+POST /api/case/cases/1/sheet 401,403 # params substituted for probing
+POST /api/case/cases/1/status 401,403 # params substituted for probing
+POST /api/case/cases/1/steps/1 401,403 # params substituted for probing
+POST /api/case/cases/1/steps/1/auto 401,403 # params substituted for probing
+POST /api/case/sheets/1/release 401,403 # params substituted for probing
+POST /api/case/sheets/1/tighten 401,403 # params substituted for probing
+POST /api/genomics/explain 401,403
+POST /api/genomics/pgx/run 401,403
+POST /api/genomics/rna/compare 401,403
+POST /api/genomics/rna/upload 401,403
+POST /api/genomics/seq 401,403
+POST /api/genomics/upload 401,403
+POST /api/helper/chat 401,403
+POST /api/helper/support 401,403
+POST /api/helper/support/1/reply 401,403 # params substituted for probing
+POST /api/helper/support/seen 401,403
+POST /api/imaging/drafts/1/reviewed 401,403 # params substituted for probing
+POST /api/imaging/studies/1/ai-read 401,403 # params substituted for probing
+POST /api/imaging/studies/1/concordance 401,403 # params substituted for probing
+POST /api/imaging/studies/1/notes 401,403 # params substituted for probing
+POST /api/imaging/upload 401,403
+POST /api/insights/explain 401,403
+POST /api/insights/flags/1/reopen 401,403 # params substituted for probing
+POST /api/insights/flags/1/resolve 401,403 # params substituted for probing
+POST /api/insights/run 401,403
+POST /api/interview/allows/1/revoke 401,403 # params substituted for probing
+POST /api/interview/sessions 401,403
+POST /api/interview/step 401,403
+POST /api/interview/sessions/1/case 401,403 # params substituted for probing
+POST /api/interview/sessions/1/close 401,403 # params substituted for probing
+POST /api/interview/sessions/1/finish 401,403 # params substituted for probing
+POST /api/interview/sessions/1/allows 401,403 # params substituted for probing
+POST /api/interview/sessions/1/next 401,403 # params substituted for probing
+POST /api/interview/sessions/1/review 401,403 # params substituted for probing
+POST /api/interview/sessions/1/turn 401,403 # params substituted for probing
+POST /api/interview/sharing/code 401,403
+POST /api/interview/sharing/lookup 401,403
+POST /api/interview/sharing/notice/seen 401,403
+POST /api/labs/explain 401,403
+POST /api/labs/facts/1/confirm 401,403 # params substituted for probing
+POST /api/labs/manual 401,403
+POST /api/labs/retry 401,403
+POST /api/labs/upload 401,403
+POST /api/library/items 401,403
+POST /api/library/items/1/notes 401,403 # params substituted for probing
+POST /api/library/search 401,403
+POST /api/library/similar 401,403
+POST /api/lit/team-chat 401,403
+POST /api/lit/team-chat/1/cancel 401,403 # params substituted for probing
+POST /api/meds/interactions/check 401,403
+POST /api/meds/meds 401,403
+POST /api/meds/meds/1/checkin 401,403 # params substituted for probing
+POST /api/onboard/advance 401,403
+POST /api/onboard/apply 401,403
+POST /api/onboard/drafts 401,403
+POST /api/onboard/preview 401,403
+POST /api/onboard/skip 401,403
+POST /api/onboard/step 401,403
+POST /api/onboard/transcribe 401,403
+POST /api/onboard/turn 401,403
+POST /api/onboard/undo 401,403
+POST /api/proof/packs 401,403
+POST /api/records/atlas 401,403
+POST /api/records/atlas/export 401,403
+POST /api/records/atlas/import 401,403
+POST /api/records/atlas/semantic 401,403
+POST /api/records/atlas/suggest 401,403
+POST /api/records/documents 401,403
+POST /api/records/documents/1/ocr 401,403 # params substituted for probing
+POST /api/records/documents/1/read 401,403 # params substituted for probing
+POST /api/records/fhir 401,403
+POST /api/records/items 401,403
+POST /api/records/proposals/1/confirm 401,403 # params substituted for probing
+POST /api/records/proposals/1/dismiss 401,403 # params substituted for probing
+POST /api/swarm/records/suggest 401,403
+POST /api/swarm/runs 401,403
+POST /api/swarm/runs/1/discard 401,403 # params substituted for probing
+POST /api/swarm/runs/1/release 401,403 # params substituted for probing
+POST /api/swarm/runs/1/variant 401,403 # params substituted for probing
+POST /api/trials/catalog 401,403
+POST /api/trials/gist 401,403
+POST /api/trials/saved 401,403
+POST /api/trials/saved/1/case 401,403 # params substituted for probing
+POST /api/visit/visits 401,403
+POST /api/visit/visits/1/attachments 401,403 # params substituted for probing
+POST /api/visit/visits/1/followups 401,403 # params substituted for probing
+POST /api/watch/demo-seed 401,403
+POST /api/watch/items 401,403
+POST /api/watch/items/1/done 401,403 # params substituted for probing
+POST /api/watch/items/1/snooze 401,403 # params substituted for probing
+PUT /api/account/consents 401,403
+PUT /api/account/profile 401,403
+PUT /api/admin/cards 401,403
+PUT /api/admin/users/1/role 401,403 # params substituted for probing
+PUT /api/advocacy/profile 401,403
+PUT /api/home/layout 401,403
+PUT /api/labs/prefs 401,403

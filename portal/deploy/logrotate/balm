@@ -1,0 +1,14 @@
+# logrotate: BALM app logs (uvicorn stdout goes to journald; this covers any
+# file logs the app writes under /var/log/balm). Journald is sized separately
+# via SystemMaxUse (see README-DEPLOY.md §ops).
+/var/log/balm/*.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    create 0640 balm balm
+    su balm balm
+}

@@ -1,0 +1,62 @@
+/* BALM Round Table — scoped under .rt-root. Kit tokens with safe fallbacks;
+ * dark and light follow the page's own color-scheme. Every control is at
+ * least 44 px tall for hands and gloves; the layout is one column and fits
+ * 390 px without horizontal scrolling. No remote fonts, no fixed colors that
+ * fight the kit theme. */
+.rt-root { display: flex; flex-direction: column; gap: 14px; padding: 4px 2px 24px;
+  max-width: 720px; color: var(--ink, inherit); }
+.rt-root h2 { margin: 0; font-size: 1.35rem; }
+.rt-root .rt-lead { margin: 0; opacity: .85; }
+.rt-root .rt-body { display: flex; flex-direction: column; gap: 14px; }
+.rt-sec { border: 1px solid var(--line, #d0d7de); border-radius: 12px; padding: 12px;
+  background: var(--panel, transparent); display: flex; flex-direction: column; gap: 8px; }
+.rt-sec h3 { margin: 0 0 2px; font-size: 1.02rem; }
+
+.rt-root .rt-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px;
+  padding: 4px 6px; border: 1px solid var(--line-soft, rgba(128,128,128,.25)); border-radius: 10px; }
+.rt-item-text { flex: 1 1 140px; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.rt-item-text.rt-done { text-decoration: line-through; opacity: .65; }
+.rt-src { font-size: .8rem; opacity: .7; }
+.rt-evidence { font-size: .82rem; flex-basis: 100%; padding-left: 2px; }
+.rt-link { color: var(--accent, #2f6fed); text-decoration: underline; }
+.rt-link-plain { opacity: .8; }
+
+.rt-root .rt-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.rt-btn { min-height: 44px; min-width: 44px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--line, #d0d7de); background: var(--btn-bg, rgba(128,128,128,.08));
+  color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+.rt-btn:focus-visible { outline: 3px solid var(--accent, #2f6fed); outline-offset: 2px; }
+.rt-btn.rt-on { border-color: var(--accent, #2f6fed); background: var(--accent-soft, rgba(47,111,237,.12)); }
+.rt-btn.rt-del, .rt-btn.rt-delclear { color: var(--danger, #b3261e); }
+.rt-btn.rt-confirm { border-color: var(--good, #187a44); }
+.rt-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
+.rt-input, .rt-area { flex: 1 1 180px; min-height: 44px; padding: 10px; border-radius: 10px;
+  border: 1px solid var(--line, #d0d7de); background: var(--field-bg, transparent); color: inherit;
+  font: inherit; }
+.rt-area { width: 100%; box-sizing: border-box; }
+.rt-due { flex: 0 0 auto; min-width: 150px; }
+
+.rt-phases { display: flex; gap: 6px; flex-wrap: wrap; }
+.rt-phase { flex: 1 1 90px; }
+
+.rt-empty, .rt-loading { opacity: .75; margin: 2px 0; }
+.rt-notice { padding: 8px 10px; border-radius: 10px; background: var(--warn-soft, rgba(180,140,20,.14));
+  margin: 0; }
+.rt-error { padding: 8px 10px; border-radius: 10px; background: var(--danger-soft, rgba(179,38,30,.12));
+  color: var(--danger, #b3261e); margin: 0; }
+.rt-hint { font-size: .84rem; opacity: .75; margin: 0; }
+.rt-cmp p { margin: 2px 0; }
+.rt-consent-row { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.rt-consent { width: 24px; height: 24px; }
+.rt-cortex-results { display: flex; flex-direction: column; gap: 4px; }
+.rt-danger { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+@media (max-width: 420px) {
+  .rt-row { align-items: stretch; }
+  .rt-root .rt-actions { margin-left: 0; width: 100%; }
+  .rt-btn { flex: 1 1 auto; }
+}
+@media (prefers-color-scheme: dark) {
+  .rt-root { color-scheme: dark; }
+}

@@ -1,0 +1,112 @@
+/* Interview page layout — additive, scoped under .lane-interview.
+ * E10: kit/V4 owns every color, font, button and card look; this file only
+ * arranges spacing/grid. No colors, no font-family, no restyles — except the
+ * emergency notice (ERRATA E41), which uses the kit's fail tokens exactly as
+ * Ask's notice does (static/lanes/ask/page.css), so it reads the same everywhere. */
+
+.lane-interview .iv-question .card-head h2 {
+  margin-block-start: 0.25rem;
+}
+
+.lane-interview .iv-turn {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 0.5rem;
+}
+
+.lane-interview .iv-turn + .iv-turn {
+  border-top: 1px solid var(--line);
+}
+
+.lane-interview .iv-answer-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.lane-interview .iv-transcript {
+  max-height: 26rem;
+  overflow-y: auto;
+}
+
+.lane-interview .iv-counter {
+  font-variant-numeric: tabular-nums;
+}
+
+.lane-interview .iv-new-error {
+  margin: 0;
+}
+
+.lane-interview .iv-listrow .card-body {
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* QA 2026-11-09: question first, facts as a small grid, folded "start another" */
+.lane-interview .page-head .sub { max-width: 72ch; }
+.lane-interview .iv-title { display: flex; flex-direction: column; gap: 0.35rem; }
+.lane-interview .iv-title h2 { font-size: 1.15rem; overflow-wrap: anywhere; }
+.lane-interview .iv-question .card-head { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+.lane-interview .iv-question .card-head h2 { font-size: 1.1rem; line-height: 1.4; overflow-wrap: anywhere; }
+.lane-interview .iv-hint { margin: 0; font-size: 0.85rem; }
+.lane-interview .iv-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; margin: 0; }
+.lane-interview .iv-fact { display: flex; flex-direction: column; gap: 0.1rem; }
+.lane-interview .iv-fact dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.lane-interview .iv-caserow .select { width: auto; max-width: 100%; min-width: min(100%, 16rem); appearance: auto; }
+.lane-interview .iv-case-msg { margin: 0; }
+.lane-interview .iv-q-text { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.lane-interview .iv-formlater > summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; }
+.lane-interview .iv-formlater[open] > summary { margin-bottom: 0.5rem; }
+.lane-interview .iv-new .select { appearance: auto; }
+.lane-interview .iv-listrow strong { overflow-wrap: anywhere; }
+
+/* 2026-11-10: the microphone under the answer box (styles: /static/shell/onboard.css) */
+.lane-interview .iv-mic:empty { display: none; }
+.lane-interview .iv-mic .onb-mic { margin-top: 0; }
+
+/* 2026-11-10: sharing one interview with one named person (sharing.js). Layout only. */
+.lane-interview .iv-share-intro { max-width: 72ch; margin: 0; }
+.lane-interview .iv-share-said:empty, .lane-interview .iv-share-noticebox:empty { display: none; }
+.lane-interview .iv-share-notice p, .lane-interview .iv-share-off p, .lane-interview .iv-shared-banner p { margin: 0; max-width: 72ch; }
+.lane-interview .iv-share-form .iv-share-code { max-width: 22rem; }
+.lane-interview .iv-share-form .iv-share-days { max-width: 14rem; }
+.lane-interview .iv-share-form .select { appearance: auto; }
+.lane-interview .iv-share-code, .lane-interview .iv-code { letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.lane-interview .iv-code { font-size: 1.25rem; overflow-wrap: anywhere; }
+.lane-interview .iv-share-person { margin: 0; overflow-wrap: anywhere; }
+.lane-interview .iv-share-allows { border: 0; padding: 0; margin: 0; min-width: 0; }
+.lane-interview .iv-share-allows .checkrow { min-height: 44px; align-items: center; }
+.lane-interview .iv-allow, .lane-interview .iv-allow-ended, .lane-interview .iv-inbox-row { flex-wrap: wrap; align-items: flex-start; padding-block: 0.5rem; }
+.lane-interview .iv-allow + .iv-allow, .lane-interview .iv-allow-ended + .iv-allow-ended, .lane-interview .iv-inbox-row + .iv-inbox-row { border-top: 1px solid var(--line); }
+.lane-interview .iv-allow strong, .lane-interview .iv-allow-ended strong, .lane-interview .iv-inbox-row strong { overflow-wrap: anywhere; }
+.lane-interview .iv-allow .stack, .lane-interview .iv-allow-ended .stack, .lane-interview .iv-inbox-row .stack, .lane-interview .iv-mycode { gap: 0.15rem; }
+.lane-interview .iv-looks-wrap { overflow-x: auto; }
+.lane-interview .iv-looks td { overflow-wrap: break-word; }
+.lane-interview .iv-ended > summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; }
+.lane-interview .iv-sharedwith { justify-content: space-between; align-items: center; }
+.lane-interview .iv-mycode p { margin: 0; max-width: 72ch; }
+
+/* ERRATA E41: the emergency notice comes first and is the one loud thing on the page
+ * (the same look as Ask's); the fixed 911 line under the intro; the paused card. */
+.lane-interview .iv-emergencybox:empty { display: none; }
+.lane-interview .iv-emergency {
+  display: grid; gap: var(--sp-4); padding: 16px 18px;
+  border: 2px solid var(--fail-line); border-left-width: 8px; border-radius: var(--r-3);
+  background: var(--fail-tint); color: var(--fail-fg);
+}
+.lane-interview .iv-emergency p { margin: 0; }
+.lane-interview .iv-emergency-flag { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.lane-interview .iv-emergency-head { font-size: 21px; line-height: 1.25; font-weight: 700; }
+.lane-interview .iv-emergency-line { max-width: 72ch; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.lane-interview .iv-emergency-calls { gap: var(--sp-4); }
+.lane-interview .iv-call { min-height: 48px; padding: 0 18px; font-size: 16px; font-weight: 700; text-decoration: none; }
+.lane-interview .iv-waiting .card-head { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+/* the quiet line for a sign named for an earlier time (laid out as Ask's .ask-safety) */
+.lane-interview .iv-safety { display: grid; gap: var(--sp-2); }
+.lane-interview .iv-safety p { margin: 0; max-width: 72ch; }
+@media (max-width: 560px) {
+  .lane-interview .iv-emergency { padding: 14px 14px; border-left-width: 6px; }
+  .lane-interview .iv-emergency-head { font-size: 19px; }
+  .lane-interview .iv-emergency-calls .iv-call { flex: 1 1 100%; justify-content: center; }
+}

@@ -1,0 +1,16 @@
+{
+  "provenance":{"kind":"synthetic","source":"hand-authored reducer scenarios; no patient source","identifiers":"invented fixture.test-only markers"},
+  "name":"negated and family mentions are not diagnoses",
+  "events":[
+    {"at":"conditions","send":{"type":"answer","text":"no cancer; my father had diabetes; asthma"}},
+    {"at":"medications","send":{"type":"answer","text":"no metformin; albuterol"}},
+    {"at":"history","send":{"type":"answer","text":"none"},"next":"worries"},
+    {"at":"worries","send":{"type":"answer","text":"not cancer; pain"}},
+    {"at":"tone","send":{"type":"answer","choice":"clinical"}},
+    {"at":"reading","send":{"type":"answer","choice":"8"}},
+    {"at":"focus","send":{"type":"answer","text":"Yes, use this order"}},
+    {"at":"reminder_date","send":{"type":"answer","text":"2028-02-29"}},
+    {"at":"reminder_repeat","send":{"type":"answer","choice":"weekly"}}
+  ],
+  "expected_profile":{"version":1,"conditions":["Lung note"],"medications":["albuterol"],"worries":["Pain worry"],"history_notes":[],"comfort":{"tone":"clinical","reading_level":8},"focus_cards":["visit","meds","imaging","records","timeline"],"reminders":[{"title":"Sort my health notes","due":"2028-02-29","every":{"n":1,"unit":"w"},"category":"visit","card":"visit","worry":"Pain worry"}]}
+}

@@ -1,0 +1,24 @@
+{
+  "provenance":{"kind":"synthetic","source":"hand-authored reducer scenarios; no patient source","identifiers":"invented fixture.test-only markers"},
+  "name": "cancer fear outranks heart worry and condition cards",
+  "events": [
+    {"at":"conditions", "send":{"type":"answer","text":["diabetes","BRCA gene note"]}, "next":"medications"},
+    {"at":"medications", "send":{"type":"answer","text":"metformin"}},
+    {"at":"history", "send":{"type":"answer","text":"a scan"}},
+    {"at":"history_date", "send":{"type":"answer","text":"2024-02-29"}},
+    {"at":"worries", "send":{"type":"answer","text":"my heart, cancer-fear"}},
+    {"at":"tone", "send":{"type":"answer","choice":"plain"}},
+    {"at":"reading", "send":{"type":"answer","choice":4}},
+    {"at":"focus", "send":{"type":"answer","choice":"yes"}},
+    {"at":"reminder_date", "send":{"type":"answer","text":"2027-03-12"}},
+    {"at":"reminder_repeat", "send":{"type":"answer","choice":"monthly"}, "next":"done"}
+  ],
+  "focus_prefix":["imaging","labs"],
+  "expected_profile": {
+    "version":1,"conditions":["Diabetes note","Gene note"],"medications":["metformin"],
+    "worries":["Cancer worry","Heart worry"],"history_notes":["Scan note","Event year: 2024"],
+    "comfort":{"tone":"plain","reading_level":4},
+    "focus_cards":["imaging","labs","meds","genomics","records","timeline"],
+    "reminders":[{"title":"Sort my health notes","due":"2027-03-12","every":{"n":1,"unit":"m"},"category":"imaging","card":"imaging","worry":"Cancer worry"}]
+  }
+}

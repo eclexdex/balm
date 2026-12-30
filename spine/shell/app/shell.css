@@ -1,0 +1,101 @@
+/* Lead integration only: preserve every V4 token and component rule. */
+#controller-mount { margin-bottom: 18px; }
+#agents-mount { overflow-x: hidden; }
+#ask-mount { min-height: 0; }
+#register-mount form, #consent-mount form, #interview-mount form { display: grid; gap: 14px; }
+#register-mount .panel, #consent-mount .panel, #interview-mount .panel { padding: 16px; }
+#register-mount input, #consent-mount input, #interview-mount textarea { font-size: 16px; }
+#connection-state { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+[data-stage] { min-width: 0; }
+#controller-mount, #timeline-mount, #doctor-mount, #tamper-mount { overflow-wrap: anywhere; }
+#layer:empty { display: none; }
+#source-content { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  .app { display: block !important; height: auto !important; }
+  .top, .rail, .stepbar, .swarm, .actionbar, .strip, #controller-mount, #layer { display: none !important; }
+  .stage, .stage-scroll, .stage-inner { display: block !important; height: auto; overflow: visible; padding: 0; margin: 0; max-width: none; }
+  [data-stage] { display: none !important; }
+  [data-stage="7"] { display: block !important; }
+  [data-stage="7"] > :not(#doctor-mount) { display: none !important; }
+  #doctor-mount { display: block !important; }
+}
+
+/* M4-CHROME polish (additive, scoped, tokens only; from qa/m2-design/TICKETS.md) */
+/* DZ-01 tamper metadata & hashes legible */
+#tamper-mount .tl-wrap .tl-meta, #tamper-mount .tl-wrap .tl-hash { font-size: 12px; }
+#tamper-mount .tl-wrap .tl-sub, #tamper-mount .tl-wrap .tl-note, #tamper-mount .tl-wrap .tl-sample { font-size: 12px; }
+/* DZ-02 phone touch targets */
+#consent-mount .checkrow { min-height: 44px; align-items: center; }
+#consent-mount .checkrow input { width: 22px; height: 22px; flex: none; }
+#controller-mount .ctl-follow input { width: 18px; height: 18px; }
+#controller-mount .ctl-follow { min-height: 44px; align-items: center; }
+/* DZ-03 body-copy measure */
+#register-mount .panel, #consent-mount .panel, #interview-mount .panel { max-width: 66ch; }
+#tamper-mount .tl-wrap { max-width: 60ch; }
+#doctor-mount .dsheet { max-width: 66ch; }
+/* DZ-05 doctor-sheet citation type */
+#doctor-mount .dsheet h1 .ds-chip { font-size: 12px; }
+#doctor-mount .dsheet li .src { font-size: 12px; }
+#doctor-mount .dsheet .dfoot { font-size: 12px; }
+/* DZ-07 consent receipt */
+#consent-mount .hashes, #consent-mount #consent-receipt { font-size: 12px; }
+/* DZ-09 agents-feed term rows */
+#agents-mount .ap-term-row { font-size: 12px; }
+/* IX-11 no fake breathing dot in live mode */
+html[data-mode="live"] #btn-sim .dot { animation: none; }
+
+/* SHELL-REAL append (G-1/G-2 wave, 2026-11-03): subject-mode UI + records upload.
+   Append-only per CSS LAW; v4.css above remains byte-immutable. Tokens inherited. */
+#register-mount #register-mode { width: 100%; }
+.brand .case .fict { font-size: 11px; }
+#records-panel .drop { display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; min-height: 96px; margin: 10px 0; padding: 14px; border: 1.5px dashed currentColor; border-radius: 12px; opacity: .85; cursor: pointer; text-align: center; }
+#records-panel .drop.over { opacity: 1; border-style: solid; }
+#records-panel .drop input[type="file"] { max-width: 100%; }
+#records-panel .filelist { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+#records-panel .filelist .file-row { padding: 8px 10px; border-radius: 8px; border: 1px solid currentColor; opacity: .9; overflow-wrap: anywhere; }
+#records-panel .filelist .file-row.bad { border-style: dashed; opacity: 1; }
+#records-panel .filelist .file-row span { font-variant-ligatures: none; }
+#records-panel #records-status { font-size: 13px; }
+
+/* VIEWER-UI (wave 5) — in-shell imaging viewer + then/now compare. Additive, scoped to
+   #imaging-mount, V4 tokens only. v4.css untouched (byte law). */
+#imaging-mount { margin-top: 28px; min-width: 0; }
+#imaging-mount .iv { display: grid; gap: 12px; min-width: 0; }
+#imaging-mount .iv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+#imaging-mount .iv-title { font-size: 20px; margin: 0; }
+#imaging-mount .iv-tabs { margin-left: auto; }
+#imaging-mount .iv-status, #imaging-mount .iv-note, #imaging-mount .iv-keys { font-size: 14px; color: var(--muted); margin: 0; overflow-wrap: anywhere; }
+#imaging-mount .iv-keys { font-size: 13px; }
+#imaging-mount .iv-pickers { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+#imaging-mount .iv-field { display: inline-grid; gap: 4px; font-size: 13px; font-weight: 650; color: var(--muted); min-width: 0; }
+#imaging-mount .iv-field select { min-height: 40px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: var(--r-2); background: var(--raised); color: var(--ink-strong); max-width: 100%; font-weight: 500; }
+#imaging-mount .iv-pickers .iv-field { flex: 1 1 220px; }
+#imaging-mount .iv-pickers .iv-field select { width: 100%; }
+#imaging-mount .iv-pane { margin: 0; display: grid; gap: 6px; min-width: 0; }
+#imaging-mount .iv-cap, #imaging-mount .iv-pane-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); min-width: 0; }
+#imaging-mount .iv-cap-l { color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#imaging-mount .iv-canvas { display: block; width: 100%; height: min(60vh, 520px); background: #000; border-radius: var(--r-2); border: 1px solid var(--line-strong); touch-action: none; cursor: crosshair; }
+#imaging-mount .iv-canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#imaging-mount .iv-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#imaging-mount .iv-split .iv-canvas { height: min(48vh, 420px); }
+#imaging-mount .iv-controls { display: grid; gap: 8px; }
+#imaging-mount .iv-frame-row, #imaging-mount .iv-tool-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#imaging-mount .iv-frame-row input[type="range"] { flex: 1 1 160px; min-width: 120px; min-height: 32px; accent-color: var(--resin-solid); }
+#imaging-mount .iv-fps { display: inline-flex; align-items: center; gap: 6px; }
+#imaging-mount .iv-sync { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); }
+#imaging-mount .iv-sync input { width: 18px; height: 18px; }
+#imaging-mount .iv-drag button { min-height: 34px; min-width: 0; padding: 0 10px; font-size: 14px; }
+#imaging-mount .iv-h3 { font-size: 15px; margin: 0 0 6px; }
+#imaging-mount .iv-obs-list, #imaging-mount .iv-delta-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+#imaging-mount .iv-obs-list li, #imaging-mount .iv-delta-list li { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--raised); font-size: 14px; }
+#imaging-mount .iv-obs-k, #imaging-mount .iv-d-i { color: var(--muted); font-size: 12px; }
+#imaging-mount .iv-d-l { font-weight: 600; }
+#imaging-mount .iv-delta { border-top: 1px solid var(--line); padding-top: 10px; }
+@media (max-width: 720px) {
+  #imaging-mount .iv-split { grid-template-columns: 1fr; }
+  #imaging-mount .iv-canvas, #imaging-mount .iv-split .iv-canvas { height: min(52vh, 340px); }
+  #imaging-mount .iv-tabs { margin-left: 0; }
+  #imaging-mount .iv-tool-row .btn.small, #imaging-mount .iv-frame-row .btn.small, #imaging-mount .iv-drag button { min-height: 44px; }
+}
+@media print { #imaging-mount { display: none !important; } }

@@ -1,0 +1,72 @@
+# balm-asr.service — local speech-to-text for BALM's microphones.
+#
+# Optional. BALM runs without it (typing always works). install.sh does not
+# copy or enable this unit: the operator does, once a speech runtime and a
+# model are on the host (README-DEPLOY.md, "Speech to text").
+#
+# The adapter listens on 127.0.0.1 only, keeps audio in memory, logs no
+# transcript text and transcribes one clip at a time. Its own settings are
+# optional and live in /etc/balm/asr.env (never in balm.env).
+[Unit]
+Description=BALM speech-to-text adapter (127.0.0.1 only)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=exec
+User=balm
+Group=balm
+UMask=0077
+WorkingDirectory=/opt/balm/current
+EnvironmentFile=-/etc/balm/asr.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=HF_HUB_OFFLINE=1
+# Says in plain words which runtime and model it found, and refuses to start
+# (exit 2, no restart loop) when neither is usable.
+ExecStartPre=/opt/balm-asr/venv/bin/python /opt/balm/current/deploy/voice/asr_server.py --check
+ExecStart=/opt/balm-asr/venv/bin/python /opt/balm/current/deploy/voice/asr_server.py
+Nice=5
+
+# ---- hardening ----
+# The speech process never needs BALM's records, keys or settings: they are
+# not visible to it at all. It can talk to this machine and nothing else.
+InaccessiblePaths=-/var/lib/balm -/etc/balm -/var/backups/balm -/var/backups/balm-store
+IPAddressDeny=any
+IPAddressAllow=localhost
+NoNewPrivileges=yes
+LimitCORE=0
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=no
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryMax=2G
+MemoryHigh=1500M
+MemorySwapMax=0
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+RemoveIPC=yes
+# No ProcSubset=pid here (the portal has it): the speech runtime's native
+# libraries may read /proc/cpuinfo to pick their CPU code path.
+
+Restart=on-failure
+RestartSec=5
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=multi-user.target

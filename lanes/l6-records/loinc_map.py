@@ -1,0 +1,25 @@
+# Shared LOINC/UCUM ground-truth map for S1-L6 (synthetic only).
+# code: (LOINC, display, UCUM, ref_low, ref_high)
+LAB_MAP = {
+  "White Blood Cell Count":            ("6690-2","Leukocytes [#/volume] in Blood by Automated count","10*3/uL",4.0,11.0),
+  "Hemoglobin":                        ("718-7","Hemoglobin [Mass/volume] in Blood","g/dL",12.0,15.5),
+  "Hematocrit":                        ("4544-3","Hematocrit [Volume Fraction] in Blood","%",36.0,45.0),
+  "Platelet Count":                    ("777-3","Platelets [#/volume] in Blood by Automated count","10*3/uL",150.0,400.0),
+  "Neutrophils, Absolute":             ("770-8","Neutrophils [#/volume] in Blood by Automated count","10*3/uL",1.8,7.7),
+  "Lymphocytes, Absolute":             ("731-2","Lymphocytes [#/volume] in Blood by Automated count","10*3/uL",1.0,3.3),
+  "Carcinoembryonic Antigen (CEA)":    ("6964-9","Carcinoma associated antigen, tumor, to CEA in Serum by Immunoassay","ng/mL",0.0,3.0),
+  "Sodium":                            ("2951-2","Sodium [Moles/volume] in Serum or Plasma","mmol/L",135.0,145.0),
+  "Potassium":                         ("2823-3","Potassium [Moles/volume] in Serum or Plasma","mmol/L",3.4,4.7),
+  "Chloride":                          ("2075-0","Chloride [Moles/volume] in Serum or Plasma","mmol/L",98.0,107.0),
+  "Carbon Dioxide, Total":             ("2028-9","Carbon dioxide [Mass/volume] in Serum or Plasma","mg/dL",22.0,29.0),
+  "Urea Nitrogen (BUN)":               ("30-0","Urea Nitrogen [Mass/volume] in Serum or Plasma","mg/dL",7.0,20.0),
+  "Creatinine":                        ("2160-0","Creatinine [Mass/volume] in Serum or Plasma","mg/dL",0.6,1.1),
+  "Glucose":                           ("2345-7","Glucose [Mass/volume] in Serum or Plasma by With hexokinase method","mg/dL",74.0,105.0),
+  "Calcium":                           ("17861-6","Calcium [Mass/volume] in Serum or Plasma","mg/dL",8.6,10.3),
+  "Total Protein":                     ("2885-2","Proteins [Mass/volume] in Serum or Plasma","g/dL",6.0,8.3),
+  "Albumin":                           ("1751-7","Albumin [Mass/volume] in Serum or Plasma","g/dL",3.5,5.0),
+  "Bilirubin, Total":                  ("1975-2","Bilirubin [Mass/volume] in Serum or Plasma","mg/dL",0.2,1.2),
+  "Alanine Aminotransferase (ALT)":    ("1742-7","Alanine aminotransferase [enzymatic] activity in Serum or Plasma","U/L",4.0,36.0),
+  "Aspartate Aminotransferase (AST)":  ("1920-8","Aspartate aminotransferase [enzymatic] activity in Serum or Plasma","U/L",5.0,40.0),
+  "Alkaline Phosphatase":              ("6768-6","Alkaline phosphatase [enzymatic] activity in Serum or Plasma","U/L",35.0,105.0),
+}

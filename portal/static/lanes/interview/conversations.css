@@ -1,0 +1,66 @@
+/* BALM Conversations panel (CONTRACT §8) — scoped under .lane-conversations.
+ * Light and dark; holds down to 320px. No inline styles anywhere: CSP is
+ * default-src 'self'. Colours ride the kit's custom properties with sane
+ * fallbacks so the section reads on any kit theme. */
+
+.lane-conversations { display: flex; flex-direction: column; gap: .75rem; }
+.lane-conversations .card { padding: .85rem 1rem; border-radius: 10px;
+  border: 1px solid var(--line, #d7d3cb); background: var(--surface, #fff); }
+.lane-conversations .card-head h2 { margin: 0 0 .15rem; font-size: 1.05rem; }
+.lane-conversations .muted { color: var(--muted, #6b675f); }
+.lane-conversations .stack { display: flex; flex-direction: column; gap: .5rem; }
+.lane-conversations .cluster { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.lane-conversations .row { padding: .5rem 0; border-top: 1px solid var(--line, #eee); }
+
+.lane-conversations .ivc-guide { margin: 0; padding-left: 1.2rem; }
+.lane-conversations .ivc-guide li { margin: .2rem 0; }
+
+.lane-conversations .ivc-starter-box { padding: .6rem .75rem; border-radius: 8px;
+  background: var(--surface-2, #f4f2ee); border: 1px dashed var(--line, #c9c5bd); }
+.lane-conversations .ivc-starter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .8rem; line-height: 1.5; word-break: break-all; user-select: all; }
+
+.lane-conversations .field { display: flex; flex-direction: column; gap: .25rem; }
+.lane-conversations .input { padding: .45rem .55rem; border-radius: 8px;
+  border: 1px solid var(--line, #c9c5bd); background: var(--surface, #fff); color: var(--ink, #1c1a17); }
+.lane-conversations .textarea { padding: .5rem .6rem; border-radius: 8px; min-height: 5.5rem;
+  border: 1px solid var(--line, #c9c5bd); background: var(--surface, #fff); color: var(--ink, #1c1a17);
+  font: inherit; resize: vertical; }
+.lane-conversations .select { padding: .4rem .5rem; border-radius: 8px;
+  border: 1px solid var(--line, #c9c5bd); background: var(--surface, #fff); color: var(--ink, #1c1a17); }
+.lane-conversations .ivc-fix:disabled { opacity: .55; }
+
+.lane-conversations .ivc-checkline { display: flex; gap: .5rem; align-items: flex-start; }
+.lane-conversations .ivc-checkline input { margin-top: .2rem; flex: none; }
+
+.lane-conversations .ivc-item { border: 1px solid var(--line, #e2ded7); border-radius: 8px;
+  padding: .6rem .75rem; margin: 0; }
+.lane-conversations .ivc-item legend { font-weight: 600; font-size: .85rem; padding: 0 .3rem; }
+
+.lane-conversations .ivc-readback { padding: .6rem .75rem; border-radius: 8px;
+  background: var(--surface-2, #f4f2ee); }
+.lane-conversations .ivc-degraded { padding: .6rem .75rem; border-radius: 8px;
+  border: 1px solid var(--danger, #a12b1e); color: var(--danger, #7a2018);
+  background: var(--danger-soft, #fdf1ef); }
+.lane-conversations .ivc-diff { padding: .5rem .6rem; border-radius: 8px;
+  border: 1px dashed var(--line, #c9c5bd); }
+.lane-conversations .ivc-status { min-height: 1.1rem; }
+.lane-conversations .ivc-pair-error { color: var(--danger, #a12b1e); margin: 0; }
+
+@media (prefers-color-scheme: dark) {
+  .lane-conversations .card { background: var(--surface, #1d2024); border-color: var(--line, #34393f); }
+  .lane-conversations .ivc-starter-box,
+  .lane-conversations .ivc-readback { background: var(--surface-2, #24282e); border-color: var(--line, #3a4046); }
+  .lane-conversations .input, .lane-conversations .textarea, .lane-conversations .select {
+    background: var(--surface, #171a1e); color: var(--ink, #e8e6e1); border-color: var(--line, #3a4046); }
+  .lane-conversations .ivc-pair-error { color: var(--danger, #f08e82); }
+}
+
+/* one-column everything at 320px: nothing overflows the viewport */
+@media (max-width: 320px) {
+  .lane-conversations .cluster { flex-direction: column; align-items: stretch; }
+  .lane-conversations .btn { width: 100%; }
+  .lane-conversations .ivc-starter { font-size: .68rem; }
+  .lane-conversations .card { padding: .6rem .7rem; }
+  .lane-conversations .ivc-item .cluster { flex-direction: column; align-items: stretch; }
+}

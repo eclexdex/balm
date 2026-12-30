@@ -1,0 +1,128 @@
+@import url("./review.css");
+@import url("./spatial.css");
+@import url("./challenge.css");
+@import url("./compare.css");
+/* Swarm lane page styles — scoped under .lane-swarm (never restyle kit classes). */
+
+.lane-swarm .sp { flex: 1; }
+
+.lane-swarm .sw-roster { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+
+.lane-swarm .sw-agent h3 { margin: 0; font-size: 14px; }
+
+/* A record in the picker: the tick box, then the title on a line of its own, with the
+ * card and the date under it. (Side by side, the label and date left the title a
+ * column a few letters wide, and it broke in the middle of words.) */
+.lane-swarm .sw-pick-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; row-gap: 2px; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--line-subtle, #e5e5e5); }
+.lane-swarm .sw-pick-row:last-child { border-bottom: 0; }
+.lane-swarm .sw-pick-row input { grid-column: 1; grid-row: 1 / span 2; align-self: start; margin-top: 5px; }
+.lane-swarm .sw-pick-title { grid-column: 2 / 4; min-width: 0; overflow-wrap: break-word; }
+.lane-swarm .sw-pick-row .chip { grid-column: 2; justify-self: start; max-width: 100%; }
+.lane-swarm .sw-pick-row .num { grid-column: 3; white-space: nowrap; }
+
+.lane-swarm .sw-meter { display: inline-flex; align-items: center; gap: 6px; }
+.lane-swarm .sw-meter-bar { display: inline-block; width: 90px; height: 8px; border-radius: 4px; background: var(--sunken, #eee); overflow: hidden; }
+.lane-swarm .sw-meter-bar i { display: block; height: 100%; width: 0; }
+.lane-swarm .sw-meter-fill.pass { background: var(--pass-fg, #2e7d32); }
+.lane-swarm .sw-meter-fill.hold { background: var(--hold-fg, #b26a00); }
+.lane-swarm .sw-meter-fill.fail { background: var(--fail-fg, #c62828); }
+
+.lane-swarm .sw-group { padding: 10px 0; border-bottom: 1px solid var(--line-subtle, #e5e5e5); }
+.lane-swarm .sw-group:last-child { border-bottom: 0; }
+.lane-swarm .sw-claim p { margin: 4px 0; }
+.lane-swarm .sw-cite { cursor: pointer; }
+.lane-swarm .sw-cite-pmid { font-family: var(--f-mono, monospace); }
+
+.lane-swarm .sw-sheet { background: var(--paper, #fff); }
+.lane-swarm .sw-sheet h3 { margin: 12px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.lane-swarm .sw-sheet ul { margin: 4px 0; padding-left: 18px; }
+.lane-swarm .sw-sheet li { margin-bottom: 6px; }
+
+@media print {
+  .lane-swarm .page-head, .lane-swarm .panel:not(.sw-sheet-panel), .lane-swarm .sw-print { display: none !important; }
+  .lane-swarm .sw-sheet-panel .card { border: 0; box-shadow: none; }
+  /* "Print this sheet" (body.sw-printing, set by the button): the sheet alone. The shell's bar, rail,
+     session line and helper button leave the paper by name, and so does every other part of this page:
+     the run's head card, its rounds and its steps were printed with it (bug hunt 2026-11-24). */
+  body.sw-printing .top, body.sw-printing .rail, body.sw-printing .rail-scrim, body.sw-printing #session-slot,
+  body.sw-printing .balm-helper, body.sw-printing .skip,
+  body.sw-printing .lane-swarm > :not(.sw-sheet-panel) { display: none !important; }
+  /* the shell's frame is a screen-high grid with a scrolling stage: on paper it flows, page after page */
+  body.sw-printing .portal { display: block; height: auto; }
+  body.sw-printing .stage-portal { overflow: visible; height: auto; }
+}
+.lane-swarm .sw-why { font-size: 12.5px; margin: 0; }
+.lane-swarm .sw-sits-out h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 6px; }
+.lane-swarm .sw-sits-out ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; }
+.lane-swarm .sw-rounds { gap: 8px 16px; margin: 4px 0 10px; }
+.lane-swarm .sw-round { gap: 6px; font-size: 13px; }
+.lane-swarm .sw-round + .sw-round::before { content: "→"; color: var(--muted); margin-right: 6px; }
+.lane-swarm .sw-gaps h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 6px 0 2px; }
+.lane-swarm .sw-plan h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 2px; }
+.lane-swarm .sw-run-error .cluster { gap: 8px 12px; align-items: center; }
+.lane-swarm .sw-seat-notice { margin: 0; }
+.lane-swarm .sw-seat-error, .lane-swarm .sw-plan-error { font-size: 12.5px; margin: 0; }
+.lane-swarm .sw-round[data-status="failed"] > span:first-child, .lane-swarm .sw-round[data-status="not_reached"] > span:first-child { color: var(--muted); }
+.lane-swarm .sw-title-only, .lane-swarm .sw-read-in-part { margin: 0; }
+.lane-swarm .sw-title-only ul, .lane-swarm .sw-read-in-part ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
+
+/* ERRATA E26: the answer first, then the work behind it */
+.lane-swarm .sw-answer-text { font-size: 15.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.lane-swarm .sw-urgency { gap: 8px; align-items: center; margin: 0; }
+.lane-swarm .sw-agreement { padding: 8px 12px; border-left: 3px solid var(--pass-fg, #2e7d32); background: var(--sunken, #f6f6f6); border-radius: 0 6px 6px 0; }
+.lane-swarm .sw-agreement.differ { border-left-color: var(--hold-fg, #b26a00); }
+.lane-swarm .sw-agreement p, .lane-swarm .sw-agreement ul { margin: 0; }
+.lane-swarm .sw-agreement ul { padding-left: 18px; }
+.lane-swarm .sw-progress .sw-now { margin: 0; padding-left: 18px; line-height: 1.6; }
+.lane-swarm .sw-doing { font-size: 12.5px; margin: 0; color: var(--run, #1565c0); }
+.lane-swarm .sw-steps { margin: 0 0 10px; font-size: 13.5px; }
+.lane-swarm .sw-steps summary, .lane-swarm .sw-deliberation summary, .lane-swarm .sw-drafts summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.lane-swarm .sw-steps h3, .lane-swarm .sw-deliberation h3, .lane-swarm .sw-drafts h3 { font-size: 13.5px; margin: 8px 0 2px; }
+.lane-swarm .sw-steps ul, .lane-swarm .sw-deliberation ul { margin: 2px 0; padding-left: 18px; line-height: 1.55; }
+.lane-swarm .sw-deliberation details { border-bottom: 1px solid var(--line-subtle, #e5e5e5); padding: 4px 0 8px; }
+.lane-swarm .sw-deliberation details:last-child { border-bottom: 0; }
+/* A wide table scrolls inside its own box. Every box above it may shrink below its content
+   (grid and flex items do not by default), or the table widens the whole page on a phone. */
+.lane-swarm, .lane-swarm .panel, .lane-swarm .card, .lane-swarm .card-body, .lane-swarm .card-head,
+.lane-swarm details, .lane-swarm .stack > *, .lane-swarm .grid > * { min-width: 0; }
+/* width 0 with min-width 100%: the box fills its place and counts for nothing when the page works
+   out how wide it must be, so the 720 px table inside it can never widen the page */
+.lane-swarm .sw-scroll { overflow-x: auto; width: 0; min-width: 100%; }
+.lane-swarm summary, .lane-swarm li, .lane-swarm p, .lane-swarm td, .lane-swarm h2, .lane-swarm h3 { overflow-wrap: anywhere; }
+.lane-swarm .sw-table table { min-width: 720px; font-size: 13.5px; }
+.lane-swarm .sw-table td { vertical-align: top; overflow-wrap: anywhere; }
+.lane-swarm .sw-table tr[data-standing="leading"] td:first-child { border-left: 3px solid var(--pass-fg, #2e7d32); }
+.lane-swarm .sw-table tr[data-standing="excluded"] td, .lane-swarm .sw-table tr[data-standing="unlikely"] td { color: var(--muted); }
+.lane-swarm .sw-changed { margin-left: 6px; }
+.lane-swarm .sw-issue { padding: 6px 0; }
+.lane-swarm .sw-issue h3 { margin: 0; }
+.lane-swarm .sw-resolution { margin: 2px 0 0; }
+.lane-swarm .sw-check { font-size: 12px; }
+
+/* what the picker does not offer yet, and the totals of a finished review */
+.lane-swarm .sw-unread { border-top: 1px solid var(--line-subtle, #e5e5e5); padding-top: 10px; }
+.lane-swarm .sw-unread h3 { margin: 0; font-size: 14px; }
+.lane-swarm .sw-unread ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; }
+.lane-swarm .sw-totals { margin: 0; font-size: 13.5px; }
+/* A chip never forces the page wider than the screen: a citation chip carries a record's whole title,
+   which can be longer than a phone is wide, so it wraps inside its row instead. */
+.lane-swarm .chip, .lane-swarm .sw-cite { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; height: auto; }
+.lane-swarm .sw-cites { min-width: 0; max-width: 100%; }
+.lane-swarm .sw-claim, .lane-swarm .sw-claim > * { min-width: 0; max-width: 100%; }
+
+/* the entries the picker does not offer, collapsed, grouped by why */
+.lane-swarm .sw-not-offered { border-top: 1px solid var(--line-subtle, #e5e5e5); padding-top: 10px; }
+.lane-swarm .sw-not-offered summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+.lane-swarm .sw-not-offered h3 { margin: 10px 0 2px; font-size: 13.5px; }
+.lane-swarm .sw-not-offered ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; }
+
+/* the run history: a list whose questions wrap (a five-column table was 1,002 px wide at 390 px) */
+.lane-swarm .sw-history { list-style: none; margin: 0; padding: 0; min-width: 0; }
+.lane-swarm .sw-history-row { padding: 8px 0; border-bottom: 1px solid var(--line-subtle, #e5e5e5); min-width: 0; }
+.lane-swarm .sw-history-row:last-child { border-bottom: 0; }
+.lane-swarm .sw-history-open { display: block; width: 100%; min-height: 44px; margin: 0; padding: 6px 0; border: 0; background: none; color: var(--ink-strong, inherit); font: inherit; font-weight: 600; line-height: 1.4; text-align: left; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
+.lane-swarm .sw-history-open:hover, .lane-swarm .sw-history-open:focus-visible { text-decoration: underline; }
+.lane-swarm .sw-history-meta { gap: 4px 12px; align-items: center; font-size: 13px; flex-wrap: wrap; }
+
+/* what a "for" or "against" cell of the table rests on: how many statements, from which records */
+.lane-swarm .sw-rests { font-size: 12.5px; margin-top: 4px; overflow-wrap: anywhere; }

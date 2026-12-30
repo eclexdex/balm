@@ -1,0 +1,1 @@
+{"private":true,"type":"module","name":"balm-v4-spine-shell","scripts":{"test":"bash tests/test_all.sh"}}

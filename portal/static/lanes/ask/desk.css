@@ -1,0 +1,43 @@
+
+@import url("./reconcile.css");
+@import url("./rewind.css");
+@import url("./guard.css");
+@import url("./roundtable.css");
+/* Shared task workspace. Inherit BALM's type, theme, and focus treatment. */
+.lane-ask.bd-wrap {display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0;overflow-wrap:anywhere}
+.lane-ask .bd-rail,.lane-ask .bd-foot,.lane-ask .bd-confirm,.lane-ask .bd-opt {display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.lane-ask .bd-rail h1 {font:500 clamp(32px,4.5vw,46px)/1.1 var(--font-doc);margin:0;letter-spacing:-.025em;color:var(--ink-strong)}
+.lane-ask .bd-switch {display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:6px}
+.lane-ask .bd-switch a {display:flex;flex-direction:column;gap:4px;justify-content:center;text-decoration:none;min-height:64px;padding:11px 13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-3);line-height:1.28}
+.lane-ask .bd-switch a[aria-current=page],.lane-ask .bd-switch a:hover {border-color:var(--resin-fg);background:color-mix(in srgb,var(--resin-fg) 9%,var(--surface))}
+.lane-ask .bd-switch a[aria-current=page] b {color:var(--resin-fg)}
+.lane-ask .bd-switch span {font-size:12px;color:var(--muted)}
+.lane-ask .bd-switch b {font-weight:640;font-size:15px}
+.lane-ask .bd-body,.lane-ask .bd-results,.lane-ask .bd-search,.lane-ask .bd-intro {display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.lane-ask .bd-intro {gap:5px}.lane-ask .bd-intro h2 {font:550 23px/1.3 var(--font-doc)}
+.lane-ask .bd-search {padding:clamp(14px,2vw,22px);gap:10px}
+.lane-ask .bd-search label {font-size:15px;color:var(--ink);font-weight:650}
+.lane-ask .bd-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,240px) auto;gap:9px;align-items:stretch}
+.lane-ask .bd-row :is(input,select) {min-width:0;width:100%;font-size:16px}
+.lane-ask .bd-row > *,.lane-ask.bd-wrap :is(button,.btn,summary,select,input:not([type=checkbox]):not([type=radio])) {min-height:44px}
+.lane-ask .bd-help,.lane-ask .bd-intro p,.lane-ask .bd-foot {color:var(--muted);font:400 14px/1.48 var(--font-ui)}
+.lane-ask .bd-feedback {color:var(--resin-fg);font-weight:600}
+.lane-ask :is(.bd-feedback,.bd-results,.bd-pair):empty {display:none}
+.lane-ask .bd-scope {padding:0 16px;border-block:1px solid var(--line);font-size:14px}
+.lane-ask .bd-scope summary {cursor:pointer;padding-block:12px;color:var(--ink);font-weight:610}
+.lane-ask .bd-scope a {display:inline-flex;align-items:center;min-height:44px;color:var(--resin-fg)}
+.lane-ask .bd-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;background:color-mix(in srgb,var(--resin-fg) 9%,var(--surface));border-radius:var(--r-3)}
+.lane-ask .bd-evidence {border:1px solid var(--line);background:var(--surface);border-radius:var(--r-3);padding:clamp(14px,2vw,22px);min-width:0;overflow-wrap:anywhere}
+.lane-ask .bd-evidence h3 {font:550 21px/1.32 var(--font-doc);color:var(--ink-strong)}
+.lane-ask .bd-kicker {text-transform:uppercase;letter-spacing:.07em;font-size:12px;font-weight:600;margin-bottom:6px;color:var(--resin-fg)}
+.lane-ask .bd-evidence blockquote {font:400 16px/1.48 var(--font-doc);border-left:2px solid var(--line-strong);margin:12px 0;padding-left:14px;white-space:pre-wrap}
+.lane-ask .bd-evidence mark {color:inherit;background:color-mix(in srgb,var(--resin-fg) 19%,var(--surface))}
+.lane-ask .bd-evidence :is(a,button) {margin:8px 8px 0 0;height:auto;white-space:normal}
+.lane-ask .bd-origin {font-size:14px;color:var(--resin-fg)}
+.lane-ask .bd-foot {padding:14px 0;border-top:1px solid var(--line)}
+.lane-ask .bd-confirm {flex-basis:100%;justify-content:start}.lane-ask .bd-confirm[hidden] {display:none}
+.lane-ask .bd-opt {flex-wrap:nowrap;justify-content:start;gap:12px;min-height:44px;line-height:1.4;font-size:14px;cursor:pointer}
+.lane-ask .bd-opt input {flex:none;width:20px;height:20px;accent-color:var(--resin-fg)}
+@media(max-width:740px){.lane-ask .bd-row,.lane-ask .bd-pair {grid-template-columns:minmax(0,1fr)}.lane-ask .bd-switch {display:flex;overflow-x:auto;scrollbar-width:thin;padding:3px}.lane-ask .bd-switch a {min-width:132px}.lane-ask .bd-rail h1 {font-size:30px}}
+@media print {.bd-wrap .bd-switch,.bd-wrap .bd-foot,.bd-wrap .bd-rail a {display:none!important}}
+.lane-ask .rewind-slider {width:100%;accent-color:var(--resin-fg)}

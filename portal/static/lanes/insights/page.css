@@ -1,0 +1,58 @@
+/* BALM Insights page layout only (E10: V4 owns colors/fonts/buttons via
+ * static/kit/v4.css + balm.css; nothing here restyles a kit class). */
+.lane-insights { gap: 14px; }
+
+.lane-insights .v-analyte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lane-insights .v-a-latest { align-items: flex-end; }
+
+.lane-insights .v-chart-wrap { overflow-x: auto; }
+.lane-insights canvas.v-chart {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+}
+.lane-insights .v-chart-off canvas.v-chart { display: none; }
+
+.lane-insights .v-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.lane-insights .v-kv { display: flex; flex-direction: column; gap: 2px; }
+
+.lane-insights .v-table-wrap { overflow-x: auto; }
+.lane-insights .v-points { max-width: 480px; }
+
+.lane-insights .v-resolved { opacity: 0.7; }
+
+.lane-insights .v-banner {
+  font-weight: 600;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .lane-insights .v-analyte { grid-template-columns: 1fr; }
+  .lane-insights .v-a-latest { align-items: flex-start; }
+}
+
+/* QA 2026-11-09: stats read as label + value pairs; long plain labels wrap */
+.lane-insights .v-stats { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.lane-insights .v-kv dd { margin: 0; font-weight: 600; }
+.lane-insights .v-kv dt { overflow-wrap: anywhere; }
+.lane-insights .v-analyte strong { overflow-wrap: anywhere; }
+.lane-insights .card.stack { padding: 14px 16px; }
+.lane-insights .page-head .sub { max-width: 72ch; }
+@media (max-width: 560px) {
+  .lane-insights .tabs { flex-wrap: wrap; }
+  .lane-insights .table td, .lane-insights .table th { overflow-wrap: anywhere; }
+}

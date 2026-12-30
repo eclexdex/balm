@@ -1,0 +1,1 @@
+"""Isolated namespaced integration witnesses."""

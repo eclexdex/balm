@@ -1,0 +1,909 @@
+{
+  "files": {
+    "A-portal-cmp.pdf": {
+      "meta": {
+        "collected": "2026-03-14",
+        "panel": "Metabolic Panel"
+      },
+      "rows": [
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": "H",
+          "group": "glu_serum",
+          "high": 99,
+          "low": 70,
+          "name": "Glucose",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "102"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "na",
+          "high": 145,
+          "low": 135,
+          "name": "Sodium",
+          "panel": null,
+          "range_text": null,
+          "unit": "mmol/L",
+          "value": "140"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "k",
+          "high": 5.1,
+          "low": 3.5,
+          "name": "Potassium",
+          "panel": null,
+          "range_text": null,
+          "unit": "mmol/L",
+          "value": "4.2"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "creat_serum",
+          "high": 1.0,
+          "low": 0.57,
+          "name": "Creatinine",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "0.92"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "ca",
+          "high": 10.3,
+          "low": 8.6,
+          "name": "Calcium",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "9.4"
+        },
+        {
+          "cmp": "<",
+          "collected": null,
+          "flag": null,
+          "group": "ldl",
+          "high": 99,
+          "low": 0,
+          "name": "LDL Cholesterol",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "<40"
+        }
+      ]
+    },
+    "B-labcorp-cbc.pdf": {
+      "meta": {
+        "collected": "2026-03-14",
+        "panel": "CBC"
+      },
+      "rows": [
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "wbc",
+          "high": 11.0,
+          "low": 4.5,
+          "name": "WBC",
+          "panel": null,
+          "range_text": null,
+          "unit": "10*3/uL",
+          "value": "6.1"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "rbc",
+          "high": 5.1,
+          "low": 4.1,
+          "name": "RBC",
+          "panel": null,
+          "range_text": null,
+          "unit": "10*6/uL",
+          "value": "4.88"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "hgb",
+          "high": 15.5,
+          "low": 12.0,
+          "name": "Hemoglobin",
+          "panel": null,
+          "range_text": null,
+          "unit": "g/dL",
+          "value": "14.2"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "hct",
+          "high": 46.0,
+          "low": 36.0,
+          "name": "Hematocrit",
+          "panel": null,
+          "range_text": null,
+          "unit": "%",
+          "value": "42.1"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "mcv",
+          "high": 100,
+          "low": 80,
+          "name": "MCV",
+          "panel": null,
+          "range_text": null,
+          "unit": "fL",
+          "value": "86"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "mch",
+          "high": 33,
+          "low": 27,
+          "name": "MCH",
+          "panel": null,
+          "range_text": null,
+          "unit": "pg",
+          "value": "29.1"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "mchc",
+          "high": 36,
+          "low": 32,
+          "name": "MCHC",
+          "panel": null,
+          "range_text": null,
+          "unit": "g/dL",
+          "value": "33.9"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "footnote": "1",
+          "group": "rdw_cv",
+          "high": 14.5,
+          "low": 11.5,
+          "name": "RDW",
+          "panel": null,
+          "range_text": null,
+          "unit": "%",
+          "value": "12.4"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "plt",
+          "high": 400,
+          "low": 150,
+          "name": "Platelets",
+          "panel": null,
+          "range_text": null,
+          "unit": "10*3/uL",
+          "value": "247"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "neut_pct",
+          "high": 75,
+          "low": 40,
+          "name": "Neutrophils",
+          "panel": null,
+          "range_text": null,
+          "unit": "%",
+          "value": "45"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "lymph_pct",
+          "high": 45,
+          "low": 20,
+          "name": "Lymphocytes",
+          "panel": null,
+          "range_text": null,
+          "unit": "%",
+          "value": "41"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "mono_pct",
+          "high": 10,
+          "low": 2,
+          "name": "Monocytes",
+          "panel": null,
+          "range_text": null,
+          "unit": "%",
+          "value": "8"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "eos_pct",
+          "high": 6,
+          "low": 1,
+          "name": "Eosinophils",
+          "panel": null,
+          "range_text": null,
+          "unit": "%",
+          "value": "4"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "baso_pct",
+          "high": 2,
+          "low": 0,
+          "name": "Basophils",
+          "panel": null,
+          "range_text": null,
+          "unit": "%",
+          "value": "2"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "rdw_sd",
+          "high": null,
+          "low": null,
+          "name": "RDW-SD",
+          "panel": null,
+          "range_text": "Not Estab.",
+          "unit": "fL",
+          "value": "41.0"
+        }
+      ]
+    },
+    "C-ehr-ua.pdf": {
+      "meta": {
+        "collected": "2026-03-14",
+        "panel": "Urinalysis"
+      },
+      "rows": [
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "glu_serum",
+          "high": 99,
+          "low": 70,
+          "name": "Glucose (mg/dL)",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "98"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "na",
+          "high": 145,
+          "low": 135,
+          "name": "Sodium (mmol/L)",
+          "panel": null,
+          "range_text": null,
+          "unit": "mmol/L",
+          "value": "139"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "creat_serum",
+          "high": 1.0,
+          "low": 0.57,
+          "name": "Creatinine (mg/dL)",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "0.92"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "ua_color",
+          "high": null,
+          "low": null,
+          "name": "Color",
+          "panel": null,
+          "range_text": "YELLOW",
+          "unit": null,
+          "value": "YELLOW"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "ua_clarity",
+          "high": null,
+          "low": null,
+          "name": "Clarity",
+          "panel": null,
+          "range_text": "Clear",
+          "unit": null,
+          "value": "Clear"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "ua_glu",
+          "high": null,
+          "low": null,
+          "name": "Glucose, Urine",
+          "panel": null,
+          "range_text": "Negative",
+          "unit": null,
+          "value": "Negative"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "ua_sg",
+          "high": 1.03,
+          "low": 1.005,
+          "name": "Specific Gravity",
+          "panel": null,
+          "range_text": null,
+          "unit": null,
+          "value": "1.015"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "ua_ph",
+          "high": 8.0,
+          "low": 5.0,
+          "name": "pH",
+          "panel": null,
+          "range_text": null,
+          "unit": null,
+          "value": "6.0"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "ua_prot",
+          "high": null,
+          "low": null,
+          "name": "Protein, Urine",
+          "panel": null,
+          "range_text": "Negative",
+          "unit": null,
+          "value": "Negative"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "ua_wbc",
+          "high": 5,
+          "low": 0,
+          "name": "WBC (/hpf)",
+          "panel": null,
+          "range_text": null,
+          "unit": "/hpf",
+          "value": "2"
+        }
+      ]
+    },
+    "D-portal-trend.pdf": {
+      "meta": {
+        "collected": null,
+        "panel": "Trends"
+      },
+      "rows": [
+        {
+          "cmp": null,
+          "collected": "2026-03-14",
+          "flag": "H",
+          "group": "glu_serum",
+          "high": null,
+          "low": null,
+          "name": "Glucose",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "102"
+        },
+        {
+          "cmp": null,
+          "collected": "2026-06-15",
+          "flag": null,
+          "group": "glu_serum",
+          "high": null,
+          "low": null,
+          "name": "Glucose",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "95"
+        },
+        {
+          "cmp": null,
+          "collected": "2026-09-28",
+          "flag": null,
+          "group": "glu_serum",
+          "high": null,
+          "low": null,
+          "name": "Glucose",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "88"
+        },
+        {
+          "cmp": null,
+          "collected": "2026-03-14",
+          "flag": null,
+          "group": "na",
+          "high": null,
+          "low": null,
+          "name": "Sodium",
+          "panel": null,
+          "range_text": null,
+          "unit": "mmol/L",
+          "value": "140"
+        },
+        {
+          "cmp": null,
+          "collected": "2026-06-15",
+          "flag": null,
+          "group": "na",
+          "high": null,
+          "low": null,
+          "name": "Sodium",
+          "panel": null,
+          "range_text": null,
+          "unit": "mmol/L",
+          "value": "138"
+        },
+        {
+          "cmp": null,
+          "collected": "2026-09-28",
+          "flag": null,
+          "group": "na",
+          "high": null,
+          "low": null,
+          "name": "Sodium",
+          "panel": null,
+          "range_text": null,
+          "unit": "mmol/L",
+          "value": "141"
+        },
+        {
+          "cmp": null,
+          "collected": "2026-03-14",
+          "flag": null,
+          "group": "creat_serum",
+          "high": null,
+          "low": null,
+          "name": "Creatinine",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "1.42"
+        },
+        {
+          "cmp": null,
+          "collected": "2026-06-15",
+          "flag": null,
+          "group": "creat_serum",
+          "high": null,
+          "low": null,
+          "name": "Creatinine",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "1.30"
+        },
+        {
+          "cmp": null,
+          "collected": "2026-09-28",
+          "flag": null,
+          "group": "creat_serum",
+          "high": null,
+          "low": null,
+          "name": "Creatinine",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "1.15"
+        },
+        {
+          "cmp": null,
+          "collected": "2026-03-14",
+          "flag": null,
+          "group": "hgb",
+          "high": null,
+          "low": null,
+          "name": "Hemoglobin",
+          "panel": null,
+          "range_text": null,
+          "unit": "g/dL",
+          "value": "14.2"
+        },
+        {
+          "cmp": null,
+          "collected": "2026-06-15",
+          "flag": null,
+          "group": "hgb",
+          "high": null,
+          "low": null,
+          "name": "Hemoglobin",
+          "panel": null,
+          "range_text": null,
+          "unit": "g/dL",
+          "value": "13.8"
+        },
+        {
+          "cmp": null,
+          "collected": "2026-09-28",
+          "flag": null,
+          "group": "hgb",
+          "high": null,
+          "low": null,
+          "name": "Hemoglobin",
+          "panel": null,
+          "range_text": null,
+          "unit": "g/dL",
+          "value": "14.0"
+        }
+      ]
+    },
+    "E-si-molar.pdf": {
+      "meta": {
+        "collected": "2026-03-14",
+        "panel": "Metabolic Panel"
+      },
+      "rows": [
+        {
+          "canonical_value": 100.8896,
+          "cmp": null,
+          "collected": null,
+          "flag": "H",
+          "group": "glu_serum",
+          "high": 5.5,
+          "low": 3.9,
+          "name": "Glucose",
+          "panel": null,
+          "range_text": null,
+          "unit": "mmol/L",
+          "value": "5.6"
+        },
+        {
+          "canonical_value": 185.616,
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "chol",
+          "high": 5.2,
+          "low": null,
+          "name": "Cholesterol, Total",
+          "panel": null,
+          "range_text": null,
+          "unit": "mmol/L",
+          "value": "4.8"
+        },
+        {
+          "canonical_value": 1.153846,
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "creat_serum",
+          "high": 106,
+          "low": 62,
+          "name": "Creatinine",
+          "panel": null,
+          "range_text": null,
+          "unit": "umol/L",
+          "value": "102"
+        },
+        {
+          "canonical_value": 14.18032,
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "hgb",
+          "high": 10.9,
+          "low": 8.4,
+          "name": "Hemoglobin",
+          "panel": null,
+          "range_text": null,
+          "unit": "mmol/L",
+          "value": "8.8"
+        }
+      ]
+    },
+    "F-corrected.pdf": {
+      "meta": {
+        "collected": "2026-03-14",
+        "panel": "Metabolic Panel"
+      },
+      "rows": [
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": "H",
+          "group": "creat_serum",
+          "high": 1.0,
+          "low": 0.57,
+          "name": "Creatinine",
+          "note": "previously reported 1.12; corrected",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "1.42"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": "H",
+          "group": "glu_serum",
+          "high": 99,
+          "low": 70,
+          "name": "Glucose",
+          "note": "corrected",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "101"
+        }
+      ]
+    },
+    "M-portal-export.csv": {
+      "meta": {
+        "collected": "2026-03-14",
+        "panel": "Metabolic Panel"
+      },
+      "rows": [
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": "H",
+          "group": "glu_serum",
+          "high": 99,
+          "low": 70,
+          "name": "Glucose",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "102"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "na",
+          "high": 145,
+          "low": 135,
+          "name": "Sodium",
+          "panel": null,
+          "range_text": null,
+          "unit": "mmol/L",
+          "value": "140"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "k",
+          "high": 5.1,
+          "low": 3.5,
+          "name": "Potassium",
+          "panel": null,
+          "range_text": null,
+          "unit": "mmol/L",
+          "value": "4.2"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "creat_serum",
+          "high": 1.0,
+          "low": 0.57,
+          "name": "Creatinine",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "0.92"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "ca",
+          "high": 10.3,
+          "low": 8.6,
+          "name": "Calcium",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "9.4"
+        },
+        {
+          "cmp": "<",
+          "collected": null,
+          "flag": null,
+          "group": "ldl",
+          "high": 99,
+          "low": 0,
+          "name": "LDL Cholesterol",
+          "panel": null,
+          "range_text": null,
+          "unit": "mg/dL",
+          "value": "<40"
+        }
+      ]
+    },
+    "P-photo-cbc.png": {
+      "meta": {
+        "collected": "2026-03-14",
+        "panel": "CBC"
+      },
+      "rows": [
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "wbc",
+          "high": 11.0,
+          "low": 4.5,
+          "name": "WBC",
+          "panel": null,
+          "range_text": null,
+          "unit": "10*3/uL",
+          "value": "6.1"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "rbc",
+          "high": 5.1,
+          "low": 4.1,
+          "name": "RBC",
+          "panel": null,
+          "range_text": null,
+          "unit": "10*6/uL",
+          "value": "4.88"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "hgb",
+          "high": 15.5,
+          "low": 12.0,
+          "name": "Hemoglobin",
+          "panel": null,
+          "range_text": null,
+          "unit": "g/dL",
+          "value": "14.2"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "hct",
+          "high": 46.0,
+          "low": 36.0,
+          "name": "Hematocrit",
+          "panel": null,
+          "range_text": null,
+          "unit": "%",
+          "value": "42.1"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "mcv",
+          "high": 100,
+          "low": 80,
+          "name": "MCV",
+          "panel": null,
+          "range_text": null,
+          "unit": "fL",
+          "value": "86"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "mch",
+          "high": 33,
+          "low": 27,
+          "name": "MCH",
+          "panel": null,
+          "range_text": null,
+          "unit": "pg",
+          "value": "29.1"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "mchc",
+          "high": 36,
+          "low": 32,
+          "name": "MCHC",
+          "panel": null,
+          "range_text": null,
+          "unit": "g/dL",
+          "value": "33.9"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "footnote": "1",
+          "group": "rdw_cv",
+          "high": 14.5,
+          "low": 11.5,
+          "name": "RDW",
+          "panel": null,
+          "range_text": null,
+          "unit": "%",
+          "value": "12.4"
+        },
+        {
+          "cmp": null,
+          "collected": null,
+          "flag": null,
+          "group": "plt",
+          "high": 400,
+          "low": 150,
+          "name": "Platelets",
+          "panel": null,
+          "range_text": null,
+          "unit": "10*3/uL",
+          "value": "247"
+        }
+      ]
+    }
+  },
+  "generated_by": "tests.lanes.labs.corpus (by construction)"
+}

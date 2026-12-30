@@ -1,0 +1,80 @@
+/* CHALLENGE lane styles — scoped under .lane-swarm / .sw-ch; kit tokens only,
+ * light + dark through the tokens, touch targets >= 44px, 320/390 friendly. */
+
+.sw-ch { min-width: 0; }
+.sw-ch-head h2 { margin: 0 0 4px; font-size: 18px; color: var(--ink-strong, inherit); }
+.sw-ch-head p { margin: 0; }
+
+/* objection flags */
+.sw-ch-flags h3 { margin: 8px 0 4px; font-size: 15px; color: var(--ink-strong, inherit); }
+.sw-ch-flag {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  min-height: 44px; padding: 8px 12px; margin: 0;
+  background: var(--raised, transparent); color: var(--ink, inherit);
+  border: 1px solid var(--line, #ccc); border-left-width: 4px; border-radius: 8px;
+  font: inherit;
+}
+.sw-ch-flag:hover { border-color: var(--line-strong, #999); }
+.sw-ch-flag:focus-visible { outline: 2px solid var(--resin-fg, #333); outline-offset: 2px; }
+.sw-ch-flag[aria-pressed="true"] { border-color: var(--resin-solid, #444); box-shadow: inset 0 0 0 1px var(--resin-solid, #444); }
+.sw-ch-flag .cluster { gap: 8px; flex-wrap: wrap; }
+.sw-ch-flag b { color: var(--ink-strong, inherit); }
+.sw-ch-flag-fail { border-left-color: var(--badge-fail, #b3261e); }
+.sw-ch-flag-hold { border-left-color: var(--badge-hold, #9a6700); }
+.sw-ch-flag-pass { border-left-color: var(--badge-pass, #1e7e34); }
+.sw-ch-flag-detail { margin: 4px 0 0; font-size: 13px; color: var(--muted, #666); }
+
+/* filters */
+.sw-ch-filters { gap: 12px; flex-wrap: wrap; margin: 10px 0 4px; }
+.sw-ch-filters label { min-width: 0; flex: 1 1 220px; }
+.sw-ch-filters label span { font-size: 12px; margin-bottom: 2px; }
+.sw-ch-filters .select { width: 100%; min-height: 44px; }
+.sw-ch-counts { margin: 2px 0 8px; font-size: 12px; }
+
+/* graph */
+.sw-ch-graphwrap { min-width: 0; overflow-x: auto; border: 1px solid var(--line, #ddd); border-radius: 10px; background: var(--surface, #fff); }
+.sw-ch-graph { display: block; width: 100%; min-width: 0; height: auto; }
+.sw-ch-graph .sw-ch-column {font-weight:700;}
+.sw-ch-graph text { font-size: 16px; fill: var(--ink, #222); }
+.sw-ch-graph rect { fill: var(--raised, #fafafa); stroke: var(--line-strong, #bbb); stroke-width: 1; }
+.sw-ch-source-node rect { fill: var(--surface, #f4f1ea); }
+.sw-ch-row-node rect { fill: var(--resin-tint, #f6efe6); }
+.sw-ch-node { cursor: pointer; }
+.sw-ch-node:focus-visible { outline: 2px solid var(--resin-fg, #333); }
+.sw-ch-node:focus-visible rect, .sw-ch-claim-node.sw-ch-active rect { stroke: var(--resin-solid, #444); stroke-width: 2; }
+.sw-ch-claim-node.sw-ch-dim { opacity: 0.35; }
+.sw-ch-edge { stroke: var(--line-strong, #aaa); stroke-width: 3; cursor: pointer; }
+.sw-ch-edge:hover { stroke: var(--resin-fg, #555); stroke-width: 2.5; }
+.sw-ch-edge[data-side="against"] { stroke-dasharray: 4 3; }
+.sw-ch-more { min-height: 44px; margin: 8px; }
+
+/* textual alternative */
+.sw-ch-alt { border-top: 1px dashed var(--line, #ccc); margin-top: 10px; padding-top: 8px; }
+.sw-ch-alt h3 { margin: 0 0 6px; font-size: 14px; color: var(--ink-strong, inherit); }
+.sw-ch-alt ol, .sw-ch-alt ul { margin: 0; padding-left: 20px; }
+.sw-ch-alt li { margin: 0 0 6px; font-size: 13px; color: var(--ink, inherit); overflow-wrap: anywhere; }
+
+/* focused claim details */
+.sw-ch-detail { border: 1px solid var(--line, #ddd); border-radius: 10px; background: var(--raised, #fff); padding: 10px 12px; margin-top: 10px; }
+.sw-ch-detail h3 { margin: 0 0 6px; font-size: 15px; color: var(--ink-strong, inherit); }
+.sw-ch-detail p { margin: 6px 0; }
+.sw-ch-quote { font-style: italic; color: var(--ink-strong, inherit); }
+.sw-ch-qnf { color: var(--badge-fail, #b3261e); }
+.sw-ch-cites { gap: 6px; flex-wrap: wrap; }
+.sw-ch-cite { min-height: 32px; cursor: pointer; }
+button.sw-ch-cite:hover { border-color: var(--resin-solid, #444); }
+.sw-ch-foot { margin-top: 10px; font-size: 12px; }
+
+/* empty state */
+.sw-ch-empty { border: 1px dashed var(--line, #ccc); border-radius: 10px; padding: 16px; text-align: center; }
+
+/* phone: stack the columns of labels, keep everything reachable */
+@media (max-width: 480px) {
+  .sw-ch-filters label { flex-basis: 100%; }
+  .sw-ch-graph { min-width: 900px; }
+  .sw-ch-flag { padding: 10px 12px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sw-ch-flag, .sw-ch-node rect, .sw-ch-edge { transition: border-color 120ms ease, stroke 120ms ease, opacity 120ms ease; }
+}

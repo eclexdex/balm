@@ -1,0 +1,9 @@
+{
+  "Name": "balm-l1-orthanc",
+  "RegistrationAllowed": false,
+  "RemoteAuthDisabled": true,
+  "DatabaseStorage": "/var/lib/orthanc/db",
+  "IndexStorage": "/var/lib/orthanc/db",
+  "Compression": "None",
+  "SteadyStorageTimeInSeconds": 0
+}

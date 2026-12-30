@@ -1,0 +1,4 @@
+{
+  "max_wetlab_rounds": 3,
+  "escalate_to_human_on": ["gate_fail", "ambiguity", "novel_resistance"]
+}

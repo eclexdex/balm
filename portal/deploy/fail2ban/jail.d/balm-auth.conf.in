@@ -1,0 +1,14 @@
+# fail2ban jail: BALM auth endpoints (rendered by install.sh; @LAN_CIDR@ and
+# @TAILNET_CIDR@ substituted from /etc/balm/balm.env).
+# 5 auth failures in 15 min from one IP -> ban 1h via ufw (all ports).
+[balm-auth]
+enabled  = true
+filter   = balm-auth
+backend  = auto
+logpath  = /var/log/nginx/balm.access.log
+maxretry = 5
+findtime = 15m
+bantime  = 1h
+banaction = ufw
+port     = any
+ignoreip = 127.0.0.1/8 ::1 @LAN_CIDR@ @TAILNET_CIDR@

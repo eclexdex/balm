@@ -1,0 +1,15 @@
+{
+  "_purpose": "Gene-calibrated BS1: the maximum credible population allele frequency (maxAF) above which a variant in this gene is too common to be the disease allele (Whiffin et al. 2017, Genet Med 19:1151). A variant whose gnomAD faf95 (or popmax fallback) is >= maxAF and < BA1 (0.05) fires a CALIBRATED BS1 that the Arbiter may RESOLVE (vs the crude default, which escalates).",
+  "_method": "SEED. maxAF here is an inheritance-class conservative default (autosomal-recessive rare disease: 0.005; autosomal-dominant rare disease: 0.001) — NOT a per-gene Whiffin computation. Inheritance/rarity were checked to exclude genes with common pathogenic carrier alleles (CFTR/HFE/HBB/SERPINA1 are deliberately ABSENT). PRODUCTION must replace this with per-gene Whiffin maxAF (Orphanet prevalence + ClinGen MOI) AND a comprehensive common-pathogenic-allele exception list (the F508del problem). Until then, calibrated BS1 + the BA1/BS1 exception list together are the safety net.",
+  "_citation": "Whiffin 2017 (DOI 10.1038/gim.2017.26); inheritance from GeneReviews/OMIM. maxAF defaults are conservative, not VCEP-published per-gene values.",
+  "genes": {
+    "PAH":    {"maxAF": 0.005, "inheritance": "AR", "disease": "Phenylketonuria (rare)"},
+    "ACADVL": {"maxAF": 0.005, "inheritance": "AR", "disease": "VLCAD deficiency (rare)"},
+    "SLC2A2": {"maxAF": 0.005, "inheritance": "AR", "disease": "Fanconi-Bickel syndrome (rare)"},
+    "ALS2":   {"maxAF": 0.005, "inheritance": "AR", "disease": "Juvenile ALS / spastic paraplegia (rare)"},
+    "CIB2":   {"maxAF": 0.005, "inheritance": "AR", "disease": "Usher syndrome / deafness (rare)"},
+    "COL6A2": {"maxAF": 0.005, "inheritance": "AR", "disease": "Ullrich/Bethlem myopathy (rare)"},
+    "ZNF423": {"maxAF": 0.005, "inheritance": "AR", "disease": "Joubert / nephronophthisis (rare)"},
+    "RUNX1":  {"maxAF": 0.001, "inheritance": "AD", "disease": "Familial platelet disorder (rare)"}
+  }
+}

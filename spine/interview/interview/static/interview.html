@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>BALM intake</title>
+<style>
+  :root { --ink:#1d2430; --soft:#5b6575; --bg:#f6f4ef; --card:#ffffff; --me:#dff0e6; --line:#d9d4c7; --warn:#fff1e0; --accent:#2f6b4f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:14px 16px; border-bottom:1px solid var(--line); background:var(--card); position:sticky; top:0; }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:2px 0 0; color:var(--soft); font-size:15px; }
+  main { max-width:640px; margin:0 auto; padding:12px 12px 180px; }
+  .msg { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin:10px 0; white-space:pre-wrap; }
+  .me { background:var(--me); margin-left:15%; }
+  .alert { background:var(--warn); border-color:#e8b77a; }
+  .why { display:block; color:var(--soft); font-size:16px; margin-top:6px; }
+  form { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); padding:10px 12px; }
+  .wrap { max-width:640px; margin:0 auto; }
+  textarea { width:100%; min-height:64px; font:inherit; padding:10px; border-radius:10px; border:1px solid var(--line); resize:vertical; }
+  .row { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  button, a.btn { font:inherit; padding:10px 14px; border-radius:10px; border:1px solid var(--accent); background:var(--accent); color:#fff; text-decoration:none; }
+  button.ghost { background:#fff; color:var(--accent); }
+  button:disabled { opacity:.5; }
+  .help { display:flex; gap:8px; margin-top:8px; }
+</style>
+</head>
+<body>
+<header><h1>Your health intake</h1><p>One question at a time. You can stop and come back.</p></header>
+<main id="log" aria-live="polite"></main>
+<form id="f" autocomplete="off">
+  <div class="wrap">
+    <label for="a" class="why">Your answer</label>
+    <textarea id="a" maxlength="2000" required></textarea>
+    <div class="row">
+      <button type="submit" id="send">Send</button>
+      <button type="button" class="ghost" data-say="I don't know.">I don't know</button>
+      <button type="button" class="ghost" data-say="I'd rather not say.">Skip</button>
+    </div>
+  </div>
+</form>
+<script>
+(function () {
+  "use strict";
+  var sid = (location.pathname.match(/\/i\/(IVS-\d{8}-[0-9a-f]{6})$/) || [])[1];
+  var tok = (location.hash.match(/[#&]t=([A-Za-z0-9_\-]+)/) || [])[1];
+  try {  // keep the key per-tab so a reload works, but take it out of the address bar + history
+    if (sid && tok) { sessionStorage.setItem("ivt:" + sid, tok); history.replaceState(null, "", location.pathname); }
+    else if (sid) { tok = sessionStorage.getItem("ivt:" + sid) || undefined; }
+  } catch (e) { /* storage blocked: key stays in memory only */ }
+  var log = document.getElementById("log"), form = document.getElementById("f");
+  var box = document.getElementById("a"), send = document.getElementById("send");
+  function add(text, cls) {
+    var d = document.createElement("div");
+    d.className = "msg " + (cls || "");
+    var m = String(text).split("(Why we ask:");
+    d.textContent = m[0].trim();
+    if (m.length > 1) { var w = document.createElement("span"); w.className = "why"; w.textContent = "Why we ask:" + m[1].replace(/\)\s*$/, ""); d.appendChild(w); }
+    log.appendChild(d); d.scrollIntoView({ behavior: "smooth", block: "end" });
+    return d;
+  }
+  function crisisButtons(d) {
+    var h = document.createElement("div"); h.className = "help";
+    var c = document.createElement("a"); c.className = "btn"; c.href = "tel:988"; c.textContent = "Call 988";
+    var t = document.createElement("a"); t.className = "btn"; t.href = "sms:988"; t.textContent = "Text 988";
+    h.appendChild(c); h.appendChild(t); d.appendChild(h);
+  }
+  function lock(on) { send.disabled = on; box.disabled = on; }
+  function show(r) {
+    if (!r || r.error) { add(r && r.error === "session_completed" ? "This session is finished. Thank you!" : "Something went wrong. Please try again in a moment.", "alert"); return; }
+    var d = add(r.message, r.type === "crisis_notice" ? "alert" : "");
+    if (r.type === "crisis_notice") { d.setAttribute("role", "alert"); crisisButtons(d); }
+    if (r.type === "all_sections_complete" || r.status === "completed") { lock(true); }
+  }
+  function call(path, body) {
+    return fetch(path, { method: "POST", headers: { "Content-Type": "application/json", "X-Session-Token": tok },
+                         body: JSON.stringify(body || {}), credentials: "omit", cache: "no-store" })
+      .then(function (res) { return res.json(); })
+      .catch(function () { return { error: "network" }; });
+  }
+  if (!sid || !tok) { add("This link is missing its key. Please use the full link you were given.", "alert"); lock(true); return; }
+  lock(true);
+  call("/sessions/" + sid + "/resume").then(function (r) { show(r); if (!r.error && r.status !== "completed") lock(false); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = box.value.trim(); if (!text) return;
+    add(text, "me"); box.value = ""; lock(true);
+    call("/sessions/" + sid + "/turn", { answer: text }).then(function (r) { show(r); if (!r.error && r.type !== "all_sections_complete") lock(false); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-say]"), function (b) {
+    b.addEventListener("click", function () { box.value = b.getAttribute("data-say"); form.requestSubmit(); });
+  });
+})();
+</script>
+</body>
+</html>

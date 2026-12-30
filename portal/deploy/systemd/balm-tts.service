@@ -1,0 +1,49 @@
+# Optional. No activation by the BALM application; provision the OS speech runtime separately.
+[Unit]
+Description=BALM local English speech synthesis
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=exec
+DynamicUser=yes
+UMask=0077
+WorkingDirectory=/opt/balm/current
+Environment=BALM_TTS_HOST=127.0.0.1
+Environment=BALM_TTS_VOICE=en
+Environment=BALM_TTS_BIN=/usr/bin/espeak-ng
+ExecStartPre=/usr/bin/python3 -IB /opt/balm/current/deploy/voice/tts_server.py --check
+ExecStart=/usr/bin/python3 -IB /opt/balm/current/deploy/voice/tts_server.py
+InaccessiblePaths=-/var/lib/balm -/etc/balm -/var/backups -/run/credentials
+IPAddressDeny=any
+IPAddressAllow=localhost
+NoNewPrivileges=yes
+LimitCORE=0
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX AF_INET
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryMax=256M
+MemorySwapMax=0
+CapabilityBoundingSet=
+AmbientCapabilities=
+TasksMax=32
+Restart=on-failure
+RestartSec=5
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,33 @@
+# Root-only encrypted snapshot to an operator-mounted store. No implicit SSH.
+[Unit]
+Description=BALM consistent DB/mirror/blob encrypted snapshot
+After=balm-portal.service
+
+
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+EnvironmentFile=/etc/balm/balm.env
+ExecStart=/usr/local/lib/balm-ops/backup.sh
+TimeoutStartSec=2h
+
+NoNewPrivileges=yes
+LimitCORE=0
+ProtectSystem=strict
+ReadWritePaths=/var/backups/balm /var/backups/balm-store /var/lib/balm
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryMax=1G
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE
+SystemCallArchitectures=native

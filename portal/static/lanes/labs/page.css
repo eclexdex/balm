@@ -1,0 +1,235 @@
+/* static/lanes/labs/page.css — scoped under .lane-labs (never restyle kit).
+ * Colours come from the V4 tokens only (the chart has its own --viz-* set);
+ * the earlier names (--bg-raised, --accent, --ok…) are not V4 tokens, so
+ * their light-theme hex fallbacks were what would have shown. */
+
+.lane-labs .lane-labs-chartwrap {
+  overflow-x: auto;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  padding: 4px;
+}
+
+.lane-labs .lane-labs-chart { width: 100%; height: auto; display: block; max-height: 22rem; }
+
+.lane-labs .lane-labs-grid {
+  stroke: var(--viz-grid, var(--line-subtle));
+  stroke-width: 1;
+}
+
+.lane-labs .lane-labs-tick {
+  font: 10px var(--font-mono);
+  fill: var(--muted);
+}
+
+.lane-labs .lane-labs-band {
+  fill: var(--viz-band, var(--pass-tint));
+  stroke: none;
+}
+
+.lane-labs .lane-labs-bandlabel {
+  font: 9px var(--font-ui);
+  fill: var(--pass-fg);
+  letter-spacing: 0.04em;
+}
+
+.lane-labs .lane-labs-line {
+  fill: none;
+  stroke: var(--viz-line, var(--run-solid));
+  stroke-width: 2;
+}
+
+.lane-labs .lane-labs-pt { fill: var(--viz-line, var(--run-solid)); stroke: var(--surface); stroke-width: 1.5; }
+.lane-labs .lane-labs-pt-flag { fill: var(--hold-fg); }
+.lane-labs .lane-labs-pt-open {
+  fill: var(--surface);
+  stroke: var(--hold-fg);
+  stroke-width: 2;
+}
+
+.lane-labs .lane-labs-pt:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  r: 6;
+}
+
+.lane-labs .lane-labs-intro { max-width: 72ch; }
+.lane-labs .lane-labs-emptyacts { justify-content: center; }
+.lane-labs .card-head h2 { margin: 0; }
+
+/* results: real columns (the kit .row is a flex line, which does not align) */
+.lane-labs .lane-labs-table .row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 2.2fr) minmax(5rem, 1.1fr) minmax(6rem, 1.3fr) minmax(5.5rem, 1fr) minmax(4.5rem, 0.9fr) minmax(6rem, 1fr);
+  gap: 4px 12px;
+  align-items: center;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+.lane-labs .lane-labs-table .row:last-child { border-bottom: 0; }
+.lane-labs .lane-labs-table .row[tabindex] { cursor: pointer; }
+.lane-labs .lane-labs-table .row[tabindex]:hover { background: var(--hover); }
+.lane-labs .lane-labs-table .row-head { font-weight: 650; color: var(--muted); }
+.lane-labs .lane-labs-table .row > span { min-width: 0; overflow-wrap: anywhere; }
+/* a status can be a short sentence ("No unit, so not compared"): it wraps inside its column */
+.lane-labs .lane-labs-table .badge { white-space: normal; }
+.lane-labs details .lane-labs-table .row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.lane-labs details > summary { font-weight: 650; text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
+
+/* upload progress and report outcomes: a sentence that wraps */
+.lane-labs .lane-labs-upline { align-items: flex-start; flex-wrap: wrap; justify-content: flex-start; }
+.lane-labs .lane-labs-upname { overflow-wrap: anywhere; font-weight: 650; }
+.lane-labs .lane-labs-upmsg { margin: 0; padding-left: 10px; border-left: 3px solid var(--line-strong); }
+.lane-labs .lane-labs-upline > .lane-labs-upmsg { flex: 1 1 16rem; }
+.lane-labs .lane-labs-upmsg.pass { border-left-color: var(--pass-line); }
+.lane-labs .lane-labs-upmsg.hold { border-left-color: var(--hold-line); }
+.lane-labs .lane-labs-upmsg.fail { border-left-color: var(--fail-line); }
+.lane-labs .lane-labs-upmsg.run { border-left-color: var(--run-line); }
+
+/* values to check */
+.lane-labs .lane-labs-check { gap: 8px; }
+.lane-labs .lane-labs-fix { width: 8rem; flex: 0 0 8rem; }
+
+/* typing results in: name, result, unit side by side */
+.lane-labs .lane-labs-manualdate { max-width: 14rem; }
+.lane-labs .lane-labs-manualrows { gap: 8px; }
+.lane-labs .lane-labs-manualrow { flex-wrap: nowrap; }
+.lane-labs .lane-labs-manualrow > .input { width: auto; min-width: 0; }
+.lane-labs .lane-labs-manualrow > .input:nth-child(1) { flex: 2 1 10rem; }
+.lane-labs .lane-labs-manualrow > .input:nth-child(2) { flex: 1 1 5rem; }
+.lane-labs .lane-labs-manualrow > .input:nth-child(3) { flex: 1 1 6rem; }
+
+.lane-labs .lane-labs-report { gap: 8px; }
+/* the report a link from another card asked for */
+.lane-labs .lane-labs-report.lane-labs-linked { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  /* six columns do not fit a phone: name + status, result + date, range + change */
+  .lane-labs .lane-labs-table .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .lane-labs .lane-labs-table .row-head { display: none; }
+  .lane-labs .lane-labs-table .row > span:nth-child(1) { grid-area: 1 / 1; font-weight: 650; }
+  .lane-labs .lane-labs-table .row > span:nth-child(4) { grid-area: 1 / 2; justify-self: end; }
+  .lane-labs .lane-labs-table .row > span:nth-child(2) { grid-area: 2 / 1; }
+  .lane-labs .lane-labs-table .row > span:nth-child(6) { grid-area: 2 / 2; justify-self: end; }
+  .lane-labs .lane-labs-table .row > span:nth-child(3) { grid-area: 3 / 1; }
+  .lane-labs .lane-labs-table .row[role="row"] > span:nth-child(3)::before { content: "Usual range "; }
+  .lane-labs .lane-labs-table .row > span:nth-child(5) { grid-area: 3 / 2; justify-self: end; }
+  .lane-labs details .lane-labs-table .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .lane-labs details .lane-labs-table .row > span:nth-child(1) { grid-area: 1 / 1; }
+  .lane-labs details .lane-labs-table .row > span:nth-child(2) { grid-area: 1 / 2; }
+  .lane-labs details .lane-labs-table .row > span:nth-child(3) { grid-area: 2 / 1; font-weight: 400; }
+  .lane-labs details .lane-labs-table .row > span:nth-child(4) { grid-area: 2 / 2; }
+  .lane-labs details .lane-labs-table .row > span:nth-child(5) { grid-area: 3 / 1 / 4 / 3; justify-self: start; }
+  .lane-labs .lane-labs-manualrow { flex-wrap: wrap; }
+  .lane-labs .lane-labs-manualrow > .input:nth-child(1) { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lane-labs * { transition: none !important; animation: none !important; }
+}
+
+/* Lens · use BALM's V4 semantic colours in light and dark modes. */
+.lane-labs .bl-launch:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; width:100%; border-radius:var(--r-4); border:1px solid var(--line); background:var(--raised); text-align:left; padding:18px 20px; color:var(--ink); cursor:pointer }
+.lane-labs .bl-launch:hover {border-color:var(--resin-line)}
+.lane-labs .bl-stamp { color:var(--resin-fg); font-size:13px; font-weight:700;letter-spacing:.06em }
+.lane-labs .bl-invite { flex:1 1 270px; font:600 20px/1.25 var(--font-doc) }
+.lane-labs .bl-arrow {color:var(--ink-strong);font-size:14px;font-weight:650}
+.lane-labs .bl-dialog {padding:0;margin:auto;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:var(--surface);width:min(1096px,96vw);max-width:96vw;max-height:94dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 94px var(--scrim);font:15px/1.5 var(--font-ui);font-variant-numeric:tabular-nums;text-align:left;overflow-wrap:anywhere}
+.lane-labs .bl-dialog::backdrop {background:var(--scrim)}
+.lane-labs .bl-dialog * {box-sizing:border-box;min-width:0}
+.lane-labs .bl-dialog :is(button,select,textarea) {color:var(--ink);font:inherit;min-height:44px;cursor:pointer;border-radius:var(--r-3);border:1px solid var(--line);background:var(--raised);padding:9px 12px;max-width:100%}
+.lane-labs .bl-dialog :is(button,select):hover {background:var(--hover)}
+.lane-labs .bl-dialog button:disabled {cursor:not-allowed;opacity:.58}
+.lane-labs .bl-dialog :focus-visible,.lane-labs .bl-launch:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+.lane-labs .bl-dialog :is(h2,h3,h4,p,dl,dd,dt){margin:0}
+.lane-labs .bl-dialog :is(h2,h3,h4) {font:600 26px/1.17 var(--font-doc);color:var(--ink-strong);letter-spacing:-.02em}
+.lane-labs .bl-dialog h3 {font-size:clamp(28px,4vw,40px);margin:0 0 15px}
+.lane-labs .bl-dialog h4 {font-size:24px}
+.lane-labs .bl-top,.lane-labs .bl-tools,.lane-labs .bl-brand,.lane-labs .bl-nav,.lane-labs .bl-summary,.lane-labs .bl-key,.lane-labs .bl-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lane-labs .bl-top,.lane-labs .bl-tools {padding:18px 32px;justify-content:space-between}
+.lane-labs .bl-top {background:var(--raised);border-bottom:1px solid var(--line-subtle)}
+.lane-labs .bl-tools {padding-block:14px;border-bottom:1px solid var(--line)}
+.lane-labs .bl-brand svg,.lane-labs .bl-brand em {color:var(--resin-fg)}
+.lane-labs .bl-demo {font-size:12px;color:var(--hold-fg);background:var(--hold-tint);border-radius:var(--r-pill);padding:5px 10px;margin-right:auto}
+.lane-labs .bl-dialog :is(.bl-close,.bl-tab,.bl-link) {border:0;background:transparent;font-weight:600;font-size:14px;color:var(--muted)}
+.lane-labs .bl-nav {gap:3px}
+.lane-labs .bl-dialog .bl-tab[aria-pressed=true] {background:var(--ink-strong);color:var(--raised)}
+.lane-labs .bl-test {width:min(290px,100%);font-weight:600}
+.lane-labs .bl-body {padding:28px 32px 32px}
+.lane-labs .bl-notice:not(:empty) {padding:12px 32px;background:var(--resin-tint);color:var(--ink)}
+.lane-labs .bl-columns,.lane-labs .bl-records {display:grid;grid-template-columns:minmax(0,1.95fr) minmax(260px,1fr);align-items:start;gap:32px}
+.lane-labs .bl-aside,.lane-labs .bl-source,.lane-labs .bl-paper {background:var(--raised);border:1px solid var(--line-subtle);border-radius:var(--r-4);display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:23px}
+.lane-labs .bl-aside {background:var(--sunken)}
+.lane-labs .bl-dialog .bl-muted {color:var(--muted);font-size:14px;line-height:1.5}
+.lane-labs .bl-dialog .bl-kicker {font:650 11px/1.45 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lane-labs .bl-dialog dl {display:grid;grid-template-columns:1fr auto;gap:0;font-size:14px}
+.lane-labs .bl-dialog :is(dt,dd) {padding:10px 0;border-top:1px solid var(--line)}
+.lane-labs .bl-dialog dd {font-weight:650;text-align:right}
+.lane-labs .bl-dialog .bl-primary {background:var(--resin-solid);color:var(--resin-on);border-color:transparent;font-weight:680;padding:12px 16px}
+.lane-labs .bl-dialog .bl-primary:hover {background:var(--resin-hover)}
+.lane-labs .bl-dialog .bl-link {text-decoration:underline;text-underline-offset:4px;padding:6px 3px;color:var(--ink)}
+.lane-labs .bl-summary {gap:18px 44px;align-items:flex-start}
+.lane-labs .bl-delta {display:flex;gap:8px;align-items:baseline;color:var(--run-fg)}
+.lane-labs .bl-delta b {font:600 34px/1.2 var(--font-doc)}
+.lane-labs .bl-scale strong {display:block;font-size:17px;line-height:2.3}
+.lane-labs .bl-chart {display:block;width:100%;margin:12px 0 0;overflow:visible}
+.lane-labs .bl-chart .bl-grid {stroke:var(--viz-grid);stroke-width:1}
+.lane-labs .bl-chart .bl-med {stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 6}
+.lane-labs .bl-chart .bl-path {stroke:var(--viz-line);stroke-width:2.8;fill:none;stroke-linejoin:round}
+.lane-labs .bl-dot {cursor:pointer}
+.lane-labs .bl-point {fill:var(--surface);stroke:var(--viz-line);stroke-width:2.2}
+.lane-labs .bl-halo {fill:var(--resin-tint)}
+.lane-labs .bl-end,.lane-labs .bl-dot:hover .bl-point {fill:var(--resin-fg);stroke:var(--raised);stroke-width:2}
+.lane-labs .bl-key {color:var(--muted);font-size:13px;margin:0 0 18px;justify-content:space-between;gap:4px}
+.lane-labs .bl-dates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:16px}
+.lane-labs .bl-when select {width:100%;margin-top:6px;font-size:14px;text-overflow:ellipsis}
+.lane-labs .bl-hold,.lane-labs .bl-match {background:var(--hold-tint);color:var(--hold-fg);padding:16px;border-radius:var(--r-3);margin-bottom:14px}
+.lane-labs .bl-match {background:var(--pass-tint);color:var(--pass-fg)}
+.lane-labs .bl-records {margin-top:18px;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:24px}
+.lane-labs .bl-list {max-height:47vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:4px}
+.lane-labs .bl-dialog .bl-row {display:grid;grid-template-columns:1fr 1fr auto;gap:6px;text-align:left;align-items:center;border:none;background:transparent;flex-shrink:0;padding:13px 10px;font-size:14px}
+.lane-labs .bl-dialog .bl-row[aria-pressed=true] {background:var(--resin-tint);box-shadow:inset 0 0 0 1px var(--resin-line)}
+.lane-labs .bl-row small {color:var(--muted);font-size:12px}
+.lane-labs .bl-reading {font:500 21px/1.25 var(--font-doc)}
+.lane-labs .bl-reading mark {background:var(--resin-tint);color:var(--ink-strong);padding:1px 4px}
+.lane-labs .bl-output:empty {display:none}
+.lane-labs .bl-paper textarea {width:100%;display:block;margin-top:8px;cursor:text}
+.lane-labs .bl-paper h3 {margin:0}
+@media (max-width:800px){
+  .lane-labs .bl-dialog {width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:none;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+  .lane-labs .bl-top,.lane-labs .bl-tools,.lane-labs .bl-body,.lane-labs .bl-notice:not(:empty) {padding:14px 18px}
+  .lane-labs .bl-tools {gap:8px;flex-direction:column;align-items:stretch}
+  .lane-labs .bl-top {gap:8px;padding-block:8px}
+  .lane-labs .bl-brand {gap:6px}
+  .lane-labs .bl-dialog h2 {font-size:21px}
+  .lane-labs .bl-demo {font-size:11px;padding:4px 6px}
+  .lane-labs .bl-dialog .bl-close {padding-inline:6px}
+  .lane-labs .bl-dialog .bl-nav {justify-content:space-between;flex-wrap:nowrap;gap:1px}
+  .lane-labs .bl-dialog .bl-tab {font-size:13px;padding:7px 9px}
+  .lane-labs .bl-dialog .bl-test {width:100%}
+  .lane-labs .bl-columns,.lane-labs .bl-records {grid-template-columns:1fr;gap:18px}
+  .lane-labs .bl-aside,.lane-labs .bl-source,.lane-labs .bl-paper {padding:16px;gap:12px}
+  .lane-labs .bl-summary {gap:8px 20px}
+  .lane-labs .bl-scale strong {font-size:15px;line-height:2}
+  .lane-labs .bl-dates {grid-template-columns:1fr;gap:6px;padding-top:10px}
+  .lane-labs .bl-when {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center}
+  .lane-labs .bl-when .bl-kicker {grid-column:1/-1}
+  .lane-labs .bl-when select {margin-top:0;font-size:14px;padding:6px}
+  .lane-labs .bl-dialog .bl-link {font-size:13px}
+  .lane-labs .bl-source {grid-row:1}
+  .lane-labs .bl-dialog .bl-row {grid-template-columns:1fr 1fr}
+  .lane-labs .bl-row small {grid-column:1/-1}
+  .lane-labs .bl-key {margin-bottom:9px;font-size:12px}
+}
+
+.lane-labs .bl-figure {margin:12px 0 10px}
+.lane-labs .bl-plane {display:flex;align-items:stretch;gap:3px}
+.lane-labs .bl-yaxis,.lane-labs .bl-figure figcaption {display:flex;justify-content:space-between;color:var(--muted);font:500 13px/1.15 var(--font-ui);font-variant-numeric:tabular-nums}
+.lane-labs .bl-yaxis {flex:0 0 auto;flex-direction:column;padding:calc(4.3% - 6px) 0;max-width:23%;text-align:right}
+.lane-labs .bl-plane .bl-chart {margin:0;flex:1 1 auto;width:1%;height:auto;min-height:1px}
+.lane-labs .bl-figure figcaption {margin:0 0 12px 6%;gap:6px}
+.lane-labs .bl-dialog .bl-paper textarea {resize:vertical;cursor:text}
+.lane-labs .bl-dialog .bl-key {font-size:13px;color:var(--muted)}
+.lane-labs .bl-dialog .bl-row[aria-pressed=true] small {color:var(--ink)}
+@media (max-width:480px){.lane-labs .bl-dates .bl-when {gap:4px}.lane-labs .bl-dates .bl-when select {font-size:13px;padding-inline:4px}}

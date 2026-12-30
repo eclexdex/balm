@@ -1,0 +1,145 @@
+/* Account lane styles — scoped under .lane-account (never restyle kit classes
+ * globally). CSP: no inline styles anywhere; all sizing here. */
+.lane-account .consent-row {
+  padding: 0.75rem 1rem;
+}
+.lane-account .qr-holder {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+/* A QR code must be dark squares on a light ground to scan. The server's
+ * SVG is black squares with no background of its own, so the ground is the
+ * paper token (light in both themes), never the dark page surface. */
+.lane-account .qr-svg {
+  width: 168px;
+  height: 168px;
+  background: var(--paper, #fff);
+  border: 1px solid var(--paper-edge, #d0d4dd);
+  border-radius: 8px;
+  padding: 8px;
+}
+.lane-account .secret-value {
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+}
+.lane-account .codes-list li {
+  margin-left: 1.25rem;
+  letter-spacing: 0.06em;
+}
+/* History rows are list items that happen to share the class name of V4's
+ * inline evidence chip (.ev): inside this lane they are full-width blocks —
+ * one plain line (who, what, when, Proof) over one small technical line. */
+.lane-account li.ev {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-height: 0;
+  max-width: none;
+  border: 1px solid var(--line, #d0d4dd);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.lane-account li.ev:hover { background: transparent; border-color: var(--line, #d0d4dd); }
+.lane-account .ev-head [data-proof] { margin-left: auto; }
+.lane-account .ev-head {
+  justify-content: flex-start;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.lane-account .ev-who {
+  font-weight: 600;
+}
+.lane-account .ev-group {
+  border: 1px dashed var(--line, #d0d4dd);
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+}
+.lane-account .ev-group summary {
+  cursor: pointer;
+  color: var(--muted, #5b6472);
+}
+.lane-account .rule-fail {
+  color: var(--fail-fg, #b3261e);
+}
+.lane-account meter {
+  width: 100%;
+  max-width: 420px;
+}
+.lane-account .proof-result .mono li {
+  overflow-wrap: anywhere;
+}
+
+/* ---- 2026-11-09 QA pass: readable facts, labelled filters, calmer lists ---- */
+.lane-account .acct-facts { display: grid; gap: 0.6rem; margin: 0; }
+.lane-account .acct-facts dt { font-size: 13px; font-weight: 650; color: var(--muted); }
+.lane-account .acct-facts dd { margin: 0; overflow-wrap: anywhere; }
+.lane-account .consent-fx { margin-top: 0.25rem; }
+.lane-account .consent-control { align-items: flex-start; gap: 0.6rem; cursor: pointer; }
+.lane-account .consent-control input { margin-top: 0.3rem; flex: none; }
+.lane-account .consent-row { display: flex; flex-direction: column; gap: 0.5rem; }
+.lane-account .acct-version { font-size: 12.5px; margin: 0; }
+.lane-account .acct-form { max-width: 34rem; }
+.lane-account .acct-form .btn { align-self: flex-start; }
+.lane-account .acct-msg { margin: 0; font-size: 14px; }
+.lane-account .acct-msg:empty,
+.lane-account .acct-status:empty { display: none; }
+.lane-account .acct-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 13.5px; }
+.lane-account .rule-ok { color: var(--pass-fg); }
+.lane-account .acct-progress { width: 100%; max-width: 420px; }
+.lane-account .acct-progress[hidden] { display: none; }
+
+/* sign-ins: one compact line each instead of a tall box per session */
+.lane-account .acct-sessions { list-style: none; margin: 0; padding: 0; }
+.lane-account .acct-session {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem;
+  padding: 0.5rem 0; border-bottom: 1px solid var(--line-subtle);
+}
+.lane-account .acct-session:last-child { border-bottom: 0; }
+.lane-account .acct-sid { font-size: 12px; }
+
+/* access history */
+.lane-account .acct-filters {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem; align-items: end;
+}
+@media (max-width: 640px) {
+  .lane-account .acct-filters { grid-template-columns: minmax(0, 1fr); }
+}
+.lane-account .ev-group > ul,
+.lane-account .stack > ul.stack { list-style: none; margin: 0; padding: 0; }
+.lane-account .ev-group > ul { margin-top: 0.5rem; }
+.lane-account .ev-group summary,
+.lane-account .ev-explain summary { display: flex; align-items: baseline; gap: 0.5rem; }
+.lane-account .ev-group summary .chev,
+.lane-account .ev-explain summary .chev { display: inline-block; }
+.lane-account .ev-group-hint { font-size: 12.5px; text-decoration: underline; margin-left: auto; }
+.lane-account .ev-group[open] .ev-group-hint { display: none; }
+.lane-account .ev-meta { font-size: 12.5px; gap: 0.3rem 0.75rem; margin-top: 2px; }
+.lane-account .ev-explain-list { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 14px; }
+.lane-account .ev-more-note { font-size: 13px; margin: 0; }
+.lane-account .ev-proof-for { font-weight: 650; margin: 0; }
+
+/* tabs and wide tables stay inside a phone screen: tabs tighten and wrap to
+ * a second row when they must (never hidden off the edge), tables scroll */
+.lane-account .tabs { flex: none; }
+@media (max-width: 480px) {
+  .lane-account .tabs { flex-wrap: wrap; }
+  .lane-account .tabs [role="tab"] { flex: 0 1 auto; padding: 0 7px; font-size: 13.5px; }
+}
+.lane-admin .card-body { overflow-x: auto; }
+.lane-admin details.panel > summary { display: flex; align-items: baseline; gap: 0.5rem; font-weight: 650; }
+.lane-admin details.panel > summary .chev { display: inline-block; }
+.lane-admin details.panel[open] > form { margin-top: 0.75rem; }
+.lane-account .consent-control { flex-wrap: nowrap; }
+.lane-account .consent-control strong { min-width: 0; overflow-wrap: anywhere; }
+.lane-admin .table select { min-width: 7.5rem; }
+.lane-admin .table .btn { white-space: nowrap; }
+.lane-account .card-body > .btn { align-self: flex-start; }

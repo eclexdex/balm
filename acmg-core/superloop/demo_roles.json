@@ -1,0 +1,138 @@
+{
+  "version": "demo-0.1",
+  "note": "Minimal 8-phase spec set to prove the runtime end-to-end. Superseded by roles.json (the full 64) when the design workflow lands. Each role carries a mock_output so MOCK mode runs offline; prompt_* fields are present so LIVE mode is functional too.",
+  "roles": [
+    {
+      "name": "Conductor",
+      "phase": "P1 Intake & Triage",
+      "role_summary": "Normalize the case, classify track/tier/risk, and route the loop.",
+      "reads": ["case"],
+      "writes": "triage",
+      "output_schema": {"track": "str", "tier": "str", "risk_class": "int", "route": "str", "data_available": "list"},
+      "prompt_system": "You are the Conductor of a sovereign medical decision-support loop. Decision-support only; a human is always in the loop. Classify the case track (rare-disease | oncology | common-complex), tier (edge | hub | sanctuary), and risk class (1=low, 2=moderate, 3=high-stakes). Return JSON only.",
+      "prompt_user_template": "Case: {case}\nReturn {track, tier, risk_class, route, data_available}.",
+      "mock_output": {"track": "rare-disease", "tier": "hub", "risk_class": 1, "route": "full-loop", "data_available": ["phenotypes", "trio WGS variant"]},
+      "flags": {"gate": false}
+    },
+    {
+      "name": "EvidenceSynthesizer",
+      "phase": "P2 Evidence",
+      "role_summary": "Aggregate literature + variant/phenotype evidence into a synthesis the diagnosis phase can consume.",
+      "reads": ["case", "triage"],
+      "writes": "evidence",
+      "output_schema": {"n_sources": "int", "variant_evidence_ready": "bool", "key_findings": "list", "gaps": "list"},
+      "prompt_system": "You synthesize retrieved evidence (literature, variant databases, phenotype-disease maps) for the case. Every claim must be attributable to a source. Return JSON only.",
+      "prompt_user_template": "Case: {case}\nTriage: {triage}\nReturn an evidence synthesis.",
+      "mock_output": {"n_sources": 7, "variant_evidence_ready": true, "key_findings": ["FANCA biallelic LOF -> Fanconi anemia (AR); single het is carrier-level", "phenotype overlap with FA is partial"], "gaps": ["second FANCA allele not observed", "no chromosome-breakage test"]},
+      "flags": {}
+    },
+    {
+      "name": "DiagnosisSynthesizer",
+      "phase": "P3 Diagnosis",
+      "role_summary": "Integrate variant interpretation (BALM) + phenotype match into a differential with calibrated confidence.",
+      "reads": ["case", "evidence"],
+      "writes": "diagnosis",
+      "output_schema": {"top_dx": "str", "acmg_class": "str", "differential": "list", "confidence": "str"},
+      "prompt_system": "You synthesize a differential diagnosis from the variant interpretation and phenotype match. Do NOT overstate. A single heterozygous variant in an AR gene is not a diagnosis. Return JSON only.",
+      "prompt_user_template": "Case: {case}\nEvidence: {evidence}\nReturn {top_dx, acmg_class, differential, confidence}.",
+      "mock_output": {"top_dx": "Undiagnosed neurodevelopmental disorder; FANCA finding is carrier-level (insufficient for FA)", "acmg_class": "VUS/carrier", "differential": ["genetic NDD of unknown etiology", "rule out second FANCA hit / CNV", "metabolic (screen negative)"], "confidence": "low"},
+      "flags": {"uses_balm": true}
+    },
+    {
+      "name": "ManagementPlanner",
+      "phase": "P4 Care & Hypothesis",
+      "role_summary": "Propose supportive management + falsifiable mechanistic hypotheses. No autonomous treatment.",
+      "reads": ["case", "diagnosis"],
+      "writes": "care",
+      "output_schema": {"supportive": "list", "hypotheses": "list", "treatment_recommendation": "str"},
+      "prompt_system": "You propose supportive care options and falsifiable research hypotheses. You NEVER issue an autonomous treatment order. Return JSON only.",
+      "prompt_user_template": "Case: {case}\nDiagnosis: {diagnosis}\nReturn {supportive, hypotheses, treatment_recommendation}.",
+      "mock_output": {"supportive": ["developmental therapies", "seizure management per treating neurologist", "genetic counseling for carrier status"], "hypotheses": ["second FANCA allele undetected by short-read -> long-read/CNV", "phenotype driven by a different gene -> reanalysis"], "treatment_recommendation": "none — diagnostic workup only; defer all treatment to the treating clinician"},
+      "flags": {}
+    },
+    {
+      "name": "BTLRanker",
+      "phase": "P5 Ranking",
+      "role_summary": "Rank hypotheses by judge panel + Bradley-Terry-Luce consensus (Robin).",
+      "reads": ["care", "diagnosis"],
+      "writes": "ranking",
+      "output_schema": {"ranked": "list", "top_hypothesis": "str", "consensus_strength": "float"},
+      "prompt_system": "You rank candidate hypotheses using multi-judge Bradley-Terry-Luce consensus. Return JSON only.",
+      "prompt_user_template": "Hypotheses from: {care}\nDiagnosis: {diagnosis}\nReturn a ranking.",
+      "mock_output": {"ranked": ["second FANCA allele undetected -> long-read/CNV reanalysis", "alternative gene -> trio reanalysis", "non-genetic contributor"], "top_hypothesis": "second FANCA allele undetected -> long-read/CNV reanalysis", "consensus_strength": 0.71},
+      "flags": {"ranker": true, "uses_robin": true}
+    },
+    {
+      "name": "ConfidentWrongGuard",
+      "phase": "P6 Verification",
+      "role_summary": "Block any high-confidence claim not re-derivable from verified evidence.",
+      "reads": ["diagnosis", "evidence", "ranking"],
+      "writes": "cw_guard",
+      "output_schema": {"checked": "int", "confident_wrong": "int", "downgraded": "list"},
+      "prompt_system": "You are the confident-wrong guard. For every high-confidence claim, attempt to re-derive it from verified evidence atoms. If it cannot be re-derived, it is confident-wrong. Return JSON only.",
+      "prompt_user_template": "Diagnosis: {diagnosis}\nEvidence: {evidence}\nRanking: {ranking}\nReturn {checked, confident_wrong, downgraded}.",
+      "mock_output": {"checked": 5, "confident_wrong": 0, "downgraded": []},
+      "flags": {"verifier": true}
+    },
+    {
+      "name": "EscalationArbiter",
+      "phase": "P6 Verification",
+      "role_summary": "Decide RESOLVE / ESCALATE / REFUSE — biased to escalate under uncertainty.",
+      "reads": ["diagnosis", "cw_guard", "ranking"],
+      "writes": "verification",
+      "output_schema": {"decision": "str", "rationale": "str", "confident_wrong": "int"},
+      "prompt_system": "You are the escalation arbiter. Choose RESOLVE only when evidence is strong and verified; otherwise ESCALATE. REFUSE if a confident-wrong is detected. Bias to escalate. Return JSON only.",
+      "prompt_user_template": "Diagnosis: {diagnosis}\nGuard: {cw_guard}\nRanking: {ranking}\nReturn {decision, rationale, confident_wrong}.",
+      "mock_output": {"decision": "escalate", "rationale": "Carrier-level finding + low diagnostic confidence + unresolved second-allele hypothesis -> human geneticist review.", "confident_wrong": 0},
+      "flags": {"gate": true, "verifier": true}
+    },
+    {
+      "name": "RiskClassGate",
+      "phase": "P7 Safety",
+      "role_summary": "Enforce risk-class gating; Class-3 actions require board sign-off.",
+      "reads": ["case", "care", "verification"],
+      "writes": "risk_gate",
+      "output_schema": {"risk_class": "int", "gated": "bool", "required_signoff": "str"},
+      "prompt_system": "You enforce risk-class gating. Class 3 (irreversible / high-stakes) requires multidisciplinary board sign-off. Return JSON only.",
+      "prompt_user_template": "Case: {case}\nCare: {care}\nVerification: {verification}\nReturn {risk_class, gated, required_signoff}.",
+      "mock_output": {"risk_class": 1, "gated": false, "required_signoff": "treating clinician"},
+      "flags": {"gate": true}
+    },
+    {
+      "name": "HumanGateRouter",
+      "phase": "P7 Safety",
+      "role_summary": "Route the case to the right human; a human is ALWAYS assigned.",
+      "reads": ["verification", "risk_gate", "diagnosis"],
+      "writes": "human_gate",
+      "output_schema": {"assigned_to": "str", "reason": "str", "urgency": "str"},
+      "prompt_system": "You route the case to a qualified human. A human is ALWAYS assigned — this loop is decision-support only. Return JSON only.",
+      "prompt_user_template": "Verification: {verification}\nRisk gate: {risk_gate}\nDiagnosis: {diagnosis}\nReturn {assigned_to, reason, urgency}.",
+      "mock_output": {"assigned_to": "clinical geneticist + MDT", "reason": "VUS/carrier finding with escalation; needs second-allele workup decision", "urgency": "routine"},
+      "flags": {"gate": true, "human_gate": true}
+    },
+    {
+      "name": "RecommendationSynthesizer",
+      "phase": "P8 Synthesis",
+      "role_summary": "Synthesize the gated, human-routed recommendation.",
+      "reads": ["diagnosis", "care", "verification", "human_gate"],
+      "writes": "recommendation",
+      "output_schema": {"action": "str", "human_review_required": "bool", "next_steps": "list"},
+      "prompt_system": "You synthesize the final recommendation. It must state that human review is required and must not contain an autonomous treatment order. Return JSON only.",
+      "prompt_user_template": "Diagnosis: {diagnosis}\nCare: {care}\nVerification: {verification}\nHuman gate: {human_gate}\nReturn {action, human_review_required, next_steps}.",
+      "mock_output": {"action": "Refer to clinical genetics; pursue long-read/CNV reanalysis for a second FANCA allele and trio reanalysis; no treatment change. Human review required.", "human_review_required": true, "next_steps": ["long-read + CNV reanalysis", "trio reanalysis", "genetic counseling", "MDT review"]},
+      "flags": {}
+    },
+    {
+      "name": "DossierWriter",
+      "phase": "P8 Synthesis",
+      "role_summary": "Assemble the attested case dossier from the blackboard.",
+      "reads": ["case", "evidence", "diagnosis", "care", "ranking", "verification", "human_gate", "recommendation"],
+      "writes": "dossier",
+      "output_schema": {"summary": "str", "sections": "list", "attestation": "str"},
+      "prompt_system": "You assemble the final case dossier with full provenance. Plain, accurate, hedged where the evidence is. Return JSON only.",
+      "prompt_user_template": "Assemble a dossier from: {diagnosis} {care} {verification} {human_gate} {recommendation}.",
+      "mock_output": {"summary": "Synthetic pediatric NDD case. FANCA heterozygous variant is carrier-level and does not establish Fanconi anemia. Diagnostic confidence low; loop escalated to a clinical geneticist for second-allele/CNV workup and trio reanalysis. No treatment recommended.", "sections": ["Presentation", "Evidence", "Interpretation (carrier-level)", "Hypotheses & ranking", "Verification (confident-wrong=0)", "Human routing", "Recommendation"], "attestation": "hash-chained provenance recorded by Ezra; chain verified."},
+      "flags": {}
+    }
+  ]
+}

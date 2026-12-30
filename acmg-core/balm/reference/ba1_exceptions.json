@@ -1,0 +1,9 @@
+{
+  "_source": "ClinGen SVI BA1 exception list — Ghosh et al. 2018, Hum Mutat 39(11):1525 (PMID 30311383, DOI 10.1002/humu.23642); live list maintained at clinicalgenome.org.",
+  "_status": "SEED ONLY. The full ClinGen list (9 variants: 4 pathogenic, 5 VUS) and its live updates MUST be loaded for production use. Full-text/table access was captcha-blocked at build time (2026-06-19); seeded with the verified canonical entry that BALM's own eval flagged as a confident-wrong.",
+  "_mechanism": "A variant matching this list is exempted from BA1/BS1: high population allele frequency does NOT imply benign (common recessive disorders, reduced penetrance, founder effects). Matching suppresses the benign-AF criteria so the case ESCALATES rather than resolving Benign.",
+  "variants": [
+    {"gene": "HFE", "protein": "p.Cys282Tyr", "hgvs": "NM_000410.4:c.845G>A", "rsid": "rs1800562", "clinvar_significance": "Pathogenic", "note": "Hereditary hemochromatosis; ~6% MAF in Europeans, reduced penetrance. The canonical BA1 exception. Empirically caught as a confident-wrong by the BALM eval (2026-06-19)."},
+    {"gene": "HFE", "protein": "p.His63Asp", "hgvs": "NM_000410.4:c.187C>G", "rsid": "rs1799945", "note": "Common HFE variant; included conservatively — escalate rather than auto-benign."}
+  ]
+}

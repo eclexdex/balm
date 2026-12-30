@@ -1,0 +1,23 @@
+/* shell-append.css — INTAKE-WIRE seat appendices only (byte-law: v4.css f9111b9f… is frozen;
+   all new shell styling appends here). */
+
+/* Adaptive intake panel (stage 3) */
+.intake-panel h2{margin:0 0 .35rem}
+.intake-panel #intake-seed-form,.intake-panel #intake-static,.intake-panel #intake-question,.intake-panel #intake-finish{margin-top:.75rem}
+.intake-q{font-size:1.06rem;font-weight:600;line-height:1.45;margin:.35rem 0 .65rem}
+#intake-question-region{outline:none}
+#intake-lane-badge{font-size:.82rem;letter-spacing:.01em}
+
+/* Degradation must be loud and never silent (B6 lesson) */
+.intake-degraded{border-left:4px solid #b45309;background:rgba(180,83,9,.09);padding:.55rem .7rem;border-radius:.35rem;margin:.6rem 0}
+#intake-degraded .btn{margin-left:.4rem}
+#intake-static{border:1px dashed color-mix(in srgb,currentColor 35%,transparent);border-radius:.5rem;padding:.6rem .7rem}
+#intake-finish{border-left:4px solid #15803d;background:rgba(21,128,61,.08);padding:.55rem .7rem;border-radius:.35rem}
+
+@media (prefers-color-scheme:dark){
+  .intake-degraded{border-left-color:#f59e0b;background:rgba(245,158,11,.12)}
+  #intake-finish{border-left-color:#4ade80;background:rgba(74,222,128,.10)}
+}
+@media (prefers-reduced-motion:no-preference){
+  #intake-question-region{transition:opacity .15s ease}
+}
