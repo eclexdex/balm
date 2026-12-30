@@ -12,9 +12,19 @@
 
 **BALM is a self-hosted personal health record.** Put lab reports, scans, medicines and visits on one timeline. Follow a result back to its source, choose when AI can help and see who accessed your records.
 
-**[Download BALM.html](https://github.com/eclexdex/balm/raw/refs/heads/main/examples/BALM.html)** and open it in your browser. Explore a real brain MRI and a separate fictional lab case. No account, server or installation required.
+## Inside the portal
+
+**Today** is your BALM dashboard. From here you can add a report, compare lab results or prepare questions for your next visit.
+
+[![BALM’s Today dashboard with the All tools sidebar, Add records and Ask my records buttons, and shortcuts for reviewing evidence and preparing for a visit.](docs/screenshots/home.png)](docs/screenshots/home.png)
+
+*BALM portal shown with a fictional account.* [Enlarge the dashboard](docs/screenshots/home.png)
+
+[Trace a visit on the timeline](docs/screenshots/README.md#timeline) · [Review permissions](docs/screenshots/README.md#permissions) · [Follow a case to a human decision](docs/case-review.md)
 
 ## One MRI, fifteen slices
+
+On the dashboard, choose **Records → Imaging Review** to open a scan. To explore a sample MRI without an account or server, [download BALM.html](https://github.com/eclexdex/balm/raw/refs/heads/main/examples/BALM.html) and open it in your browser.
 
 [![Three axial views from the same T1-weighted brain MRI, rendered by BALM: planes 144, 156 and 174. Open the full portal viewer.](docs/art/mri.png)](docs/screenshots/imaging-viewer.png)
 
@@ -31,12 +41,6 @@ In this fictional lab case, glucose rose 7.7% and A1c rose 5.2%. Open **Labs** t
 [![September metabolic panel. Glucose: 112 mg/dL, up 7.7%. A1c: 6.1%, up 5.2%. Open the full Labs screen.](docs/art/panel.png)](docs/screenshots/labs.png)
 
 The export is a separate question. Choose **Change exported value**. BALM catches a mismatch in the sample FHIR file without changing the original reading. [Follow the numbers →](docs/start.md#compare-the-reports)
-
-## Inside the portal
-
-[![Today: shortcuts for finding evidence, comparing results, preparing for a visit and searching the literature. Open the full workspace.](docs/art/workspace.png)](docs/screenshots/home.png)
-
-[Trace a visit on the timeline](docs/screenshots/README.md#timeline) · [Review permissions](docs/screenshots/README.md#permissions) · [Follow a case to a human decision](docs/case-review.md)
 
 ## What the engine was tested against
 
